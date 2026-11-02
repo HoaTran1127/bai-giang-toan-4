@@ -11,7 +11,7 @@ const che = muc => `<style>
   body > header, #hero, .hero, nav, footer, #co-dock { display:none !important; }
   body > div > section { display:none !important; }
   body > div > section#${muc} { display:block !important; }
-  ${muc === "muc-7" ? "#name-gate, .lvl-head, #level-tabs, #progress-line { display:none !important; }" : ""}
+  ${muc === "muc-2" ? "#name-gate, .lvl-head, #level-tabs, #progress-line { display:none !important; }" : ""}
 </style>`;
 
 // chạy ĐÚNG máy của bé: bấm thẻ rồi bấm ô / nhập thật rồi chấm — ảnh là thứ bé sẽ thấy
@@ -37,6 +37,21 @@ function chiDat(k, D, tu, den) {
   CO_TAT = true; UTAB[k].set(String(D), tu, den);
   CH(k).click(); O(k, tu).click(); keo(document.getElementById('bn-' + k));
 }
+/* lược đồ MỘT flow: bật từng chiều rồi chụp — ảnh phải hiện đúng nhãn ×10/÷10 và đường bay của ếch */
+function DIR(d) {
+  CO_TAT = true;
+  var b = document.querySelector('#flow-dir [data-dir="' + d + '"]');
+  if (b) b.click();
+  keo(document.getElementById('flow-dir'));
+}
+function chayKep(i) {
+  CO_TAT = true;
+  document.querySelectorAll('#tabs-1 .demo')[i].click();
+  var e = EX1[i], k = e.fam, huong = e.to > e.from ? 1 : -1, vi = e.from;
+  CH(k).click(); O(k, e.from).click();
+  for (var j = e.from; j !== e.to; j += huong) { NH(k).click(); vi += huong; O(k, vi).click(); }
+  keo(document.getElementById('bn-' + k));
+}
 /* mở MỤC 7: nhập câu thật, bấm Kiểm tra, rồi cuộn tới khung phản hồi có sơ đồ nhảy */
 function fb(cap, j, sai) {
   CO_TAT = true;
@@ -60,9 +75,16 @@ const danh_sach = [
   { ten: "4-len-nguoc-xoa-0", muc: "muc-1", goi: "chay('len',5000,3,0,false)", w: 760 },
   { ten: "5-co-sai-do", muc: "muc-1", goi: "chay('mass',3,0,3,'tat')", w: 760 },
   { ten: "6-dien-thoai-390", muc: "muc-1", goi: "chay('len',5,0,3,'cot')", w: 390 },
-  { ten: "7-pb-dung-cap2", muc: "muc-7", goi: "fb(2,0,false)", w: 760 },
-  { ten: "8-pb-sai-kep-3kg45g", muc: "muc-7", goi: "fb(5,2,true)", w: 760 },
-  { ten: "9-pb-sai-dien-tich", muc: "muc-7", goi: "fb(6,3,true)", w: 390 },
+  { ten: "7-pb-dung-cap2", muc: "muc-2", goi: "fb(2,0,false)", w: 760 },
+  { ten: "8-pb-sai-kep-3kg45g", muc: "muc-2", goi: "fb(5,2,true)", w: 760 },
+  { ten: "9-pb-sai-dien-tich", muc: "muc-2", goi: "fb(6,3,true)", w: 390 },
+  { ten: "10-flow-xuong", muc: "muc-1", goi: "DIR('xuong')", w: 760 },
+  { ten: "11-flow-nguoc", muc: "muc-1", goi: "DIR('nguoc')", w: 760 },
+  { ten: "12-kep-cong-dong", muc: "muc-1", goi: "chayKep(5)", w: 760 },
+  { ten: "13-bang-0-buoc-cap1", muc: "muc-2", goi: "fb(1,2,false)", w: 760 },
+  { ten: "14-bang-hai-nhanh-760", muc: "muc-2", goi: "fb(7,0,false)", w: 760 },
+  { ten: "15-bang-hai-nhanh-390", muc: "muc-2", goi: "fb(7,0,false)", w: 390 },
+  { ten: "16-bang-ngoai-thang", muc: "muc-2", goi: "fb(7,2,true)", w: 760 },
 ];
 
 const chon = process.argv.length > 2 ? +process.argv[2] : 0, ep = +process.argv[3] || 0;

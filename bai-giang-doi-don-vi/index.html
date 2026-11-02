@@ -542,12 +542,26 @@
   .nh-mini h5 { font-size: 12.5px; font-weight: 900; letter-spacing: .4px; color: #7A6E5C; margin-bottom: 8px; }
   .nh-leg + .nh-leg { margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--line); }
   .nh-leg em { display: block; font-style: normal; font-weight: 900; font-size: 14px; color: var(--purple); margin-bottom: 4px; }
-  .nh-mini-row { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; justify-content: center; font-weight: 900; }
-  .nh-mini-row .c { padding: 3px 9px; border: 2px solid var(--blue); border-radius: 9px; background: #EAF2FB; font-size: 14.5px; }
-  .nh-mini-row .c.dau { background: var(--blue); border-color: #0F3A68; color: #fff; }
-  .nh-mini-row .c.den { background: var(--orange); border-color: #B45309; color: #fff; }
-  .nh-mini-row i { font-style: normal; color: var(--green); font-size: 15px; padding: 0 2px; }
-  .nh-mini-row i b { font-size: 11px; vertical-align: 2px; }
+  /* BẢNG MINH HOẠ kèm phản hồi TỪNG CÂU — dựng lại ĐÚNG cái thang bé vừa vẽ ở Mục 1: các cột kề
+     nhau, vòng cung đánh số 1·2·3 bay trên đầu cột (máy vẽ cung chung `veCung`), chip đếm bước bên dưới.
+     Trong bảng KHÔNG ghi "thêm/bớt mấy chữ số 0" — con số đó để ở dòng giải thích, để hình chỉ nói
+     một việc: bé vừa nhảy mấy cú. */
+  .nh-bang { position: relative; display: inline-block; max-width: 100%; text-align: center; overflow-x: auto; }
+  /* DÒNG CỘT KHÔNG ĐƯỢC XUỐNG DÒNG: cung vẽ bằng tọa độ điểm ảnh, hai cột ở hai hàng là
+     cung bay ngược và bé chỉ sai cột. Tên dài tự gấp trong ô (gạch nối ngắt được). */
+  .nh-cots { display: inline-flex; flex-wrap: nowrap; gap: 4px; justify-content: center; }
+  .nh-cot { flex: 0 1 auto; min-width: 46px; padding: 4px 5px 5px; border: 2px solid var(--blue); border-radius: 10px;
+    background: #EAF2FB; text-align: center; }
+  .nh-cot b { display: block; font-size: 15px; font-weight: 900; color: var(--blue); }
+  .nh-cot small { display: block; font-size: 9.5px; font-weight: 700; color: #7A6E5C; }
+  .nh-cot.dau { background: var(--blue); border-color: #0F3A68; }
+  .nh-cot.dau b { color: #fff; }
+  .nh-cot.dau small { color: #DCE9F7; }
+  .nh-cot.den { background: var(--orange); border-color: #B45309; }
+  .nh-cot.den b { color: #fff; }
+  .nh-cot.den small { color: #FDE8CB; }
+  .nh-mini .dem-buoc { display: inline-block; margin-top: 8px; min-width: 0; font-size: 14px; }
+  .nh-mini .dem-buoc.ngoai { color: var(--red); background: #FDF2F2; border-color: var(--red); }
   .nh-mini p { margin: 6px 0 0; font-size: 14px; font-weight: 800; color: #5B5347; }
   .nh-mini p b { color: var(--blue); }
   @media (max-width: 560px) { .dem-buoc { min-width: 0; width: 100%; } .nhay { width: 100%; justify-content: center; } }
@@ -557,13 +571,8 @@
 <body>
 
 <nav class="sticky-nav" aria-label="Điều hướng bài học">
-  <a href="#muc-1" class="nav-chip">1. Bảng đơn vị</a>
-  <a href="#muc-2" class="nav-chip">2. Hàng ngang · ×10</a>
-  <a href="#muc-3" class="nav-chip">3. Hệ 10 · Ếch nhảy</a>
-  <a href="#muc-4" class="nav-chip">4. Vuông trong vuông</a>
-  <a href="#muc-5" class="nav-chip">5. Tính từng bước</a>
-  <a href="#muc-6" class="nav-chip">6. Ngoài hệ 10</a>
-  <a href="#muc-7" class="nav-chip">7. Luyện tập</a>
+  <a href="#muc-1" class="nav-chip">1. Thang đơn vị · một flow</a>
+  <a href="#muc-2" class="nav-chip">2. Luyện tập 7 cấp</a>
 </nav>
 
 <div class="wrap">
@@ -576,18 +585,32 @@
 
   <div id="self-test-alert" class="selftest hidden"></div>
 
-  <!-- ================= MỤC 1: BẢNG ĐƠN VỊ — VẼ TỪNG CÚ NHẢY ================= -->
+  <!-- ============ MỤC 1: THANG ĐƠN VỊ — MỘT FLOW, HAI CHIỀU ============ -->
   <section id="muc-1" class="card">
     <div class="card-head">
       <span class="num purple">1</span>
       <div>
-        <h2 class="h2 purple">BẢNG ĐƠN VỊ — VẼ TỪNG CÚ NHẢY</h2>
-        <p class="hint">Viết số vào cột của nó trước, rồi kéo <b>cú nhảy</b> sang cột kề. Mỗi cú nhảy là một bước.</p>
+        <h2 class="h2 purple">THANG ĐƠN VỊ — MỘT FLOW, HAI CHIỀU</h2>
+        <p class="hint">Cả bài chỉ đi trên <b>một cái thang</b> này: chiều <b>xuôi</b> thì <b>thêm</b> chữ số 0,
+          chiều <b>ngược</b> thì <b>bớt</b> chữ số 0.</p>
       </div>
     </div>
 
-    <p class="utab-cap"><span class="chi xuong">Đi xuống (trái → phải): mỗi cú nhảy <b>viết thêm</b> chữ số 0.</span>
-      <span class="chi len">Đi lên (phải → trái): mỗi cú nhảy <b>xoá</b> một chữ số 0.</span></p>
+    <div class="demo-bar" aria-label="Chọn chiều đi trên thang" id="flow-dir">
+      <button type="button" class="demo active" data-dir="xuong">➡ Chiều xuôi · THÊM chữ số 0</button>
+      <button type="button" class="demo" data-dir="nguoc">⬅ Chiều ngược · BỚT chữ số 0</button>
+    </div>
+
+    <div class="viewport" id="flow-stage" style="background:#FFF7ED;border-color:#F8C07A"></div>
+    <p class="utab-cap" id="flow-cap"></p>
+
+    <div class="predict" id="pred-1">
+      <div class="q">Dự đoán: Bao xi măng 50 kg đổi ra yến thì số to lên hay co lại?</div>
+      <div class="btns">
+        <button class="choice" data-p="1" data-v="more">To lên (thêm 0)</button>
+        <button class="choice" data-p="1" data-v="less">Co lại (bớt 0)</button>
+      </div>
+    </div>
 
     <div class="steps3" style="margin-bottom:16px">
       <div class="step-col"><div><span class="sb b">Bước 1</span>
@@ -597,305 +620,24 @@
       <div class="step-col"><div><span class="sb o">Bước 2</span>
         <div style="font-weight:900;font-size:15px;margin-bottom:6px">Kéo từng cú nhảy, đếm bước</div>
         <div class="body"><div class="bignum math">km → hm → dam → m</div></div>
-      </div><p class="foot">Kéo <b>cú nhảy</b> sang cột ngay bên cạnh, mỗi lần một cột. Nhảy tới đâu vẽ cung tới đó.</p></div>
+      </div><p class="foot">Kéo <b>cú nhảy</b> sang cột ngay bên cạnh, mỗi lần một cột. Xuôi thì thêm, ngược thì bớt.</p></div>
       <div class="step-col"><div><span class="sb g">Bước 3</span>
-        <div style="font-weight:900;font-size:15px;margin-bottom:6px">Đọc cả hàng ngang</div>
+        <div style="font-weight:900;font-size:15px;margin-bottom:6px">Đọc ra đáp số</div>
         <div class="body"><div class="mini"><span class="v math">5 000</span><span class="k">m</span></div></div>
       </div><p class="foot">Qua 3 cột là viết thêm 3 chữ số 0 → đọc từ cột <b>km</b> sang cột <b>m</b> ra <b>5 000</b>.</p></div>
     </div>
 
-    <div class="demo-bar" aria-label="Chọn đề để đổi" id="tabs-1">
-      <button type="button" class="demo active">5 km → m</button>
-      <button type="button" class="demo">3 tấn → kg</button>
-      <button type="button" class="demo">4 m² → dm²</button>
-      <button type="button" class="demo">5 000 m → km (ngược)</button>
-      <button type="button" class="demo">500 dm² → m² (ngược)</button>
-    </div>
+    <div class="demo-bar" aria-label="Chọn đề để đổi" id="tabs-1"></div>
 
     <div class="utabs" id="u-tables"></div>
 
-    <div class="note"><span class="tag5">Nhánh lớp 5</span>1 ha = 10 000 m² · 1 km² = 100 ha = 1 000 000 m².
-      Hai đơn vị này <b>không nằm trên thang</b> (m² → ha là 4 chữ số 0), chỉ đổi được ở máy đổi nhanh.</div>
+    <div class="note"><span class="tag5">Ngoài thang</span>Thời gian đi nhịp khác: 1 giờ = 60 phút,
+      1 phút = 60 giây — <b>không thêm hay bớt chữ số 0</b> được.</div>
     <div class="keo-tin" id="keo-tin" role="status" aria-live="polite"></div>
   </section>
 
-  <!-- ================= MỤC 2: THANG NGANG + NHÂN CHIA 10 ================= -->
+  <!-- ================= MỤC 2: LUYỆN TẬP ================= -->
   <section id="muc-2" class="card">
-    <div class="card-head">
-      <span class="num">2</span>
-      <div>
-        <h2 class="h2">ĐI HÀNG NGANG — BẤM 2 CỘT ĐỂ ĐẾM</h2>
-        <p class="hint">Cùng một bộ cột với Mục 1, đọc từ trái sang phải. Bấm 2 cột để đếm, hay bấm <b>▶ Đi hết hàng ngang</b> để xem đi từng bước.</p>
-      </div>
-    </div>
-
-    <div class="steps3" style="margin-bottom:16px">
-      <div class="step-col"><div><span class="sb b">Bước 1</span>
-        <div style="font-weight:900;font-size:15px;margin-bottom:6px">Bấm cột đi từ</div>
-        <div class="body"><div class="mini"><span class="v math">km</span><span class="k">đi từ đây</span></div></div>
-      </div><p class="foot">Đọc tên hai đơn vị trong đề, tìm hai cột đó trên hàng ngang.</p></div>
-      <div class="step-col"><div><span class="sb o">Bước 2</span>
-        <div style="font-weight:900;font-size:15px;margin-bottom:6px">Đếm số cột đi qua</div>
-        <div class="body"><div class="bignum math">3 cột</div></div>
-      </div><p class="foot">Qua 1 cột là ×10, qua 2 cột là ×100, qua 3 cột là ×1 000.</p></div>
-      <div class="step-col"><div><span class="sb g">Bước 3</span>
-        <div style="font-weight:900;font-size:15px;margin-bottom:6px">Thêm 0 hay bớt 0?</div>
-        <div class="body"><div class="mini"><span class="v math">5 → 5 000</span><span class="k">đi xuống: thêm 0</span></div></div>
-      </div><p class="foot">Đi xuống (trái → phải) thì THÊM 0. Đi lên (phải → trái) thì BỚT 0.</p></div>
-    </div>
-
-    <div class="ladders">
-      <div class="ladder-col len">
-        <h4 style="color:var(--blue)">📏 ĐỘ DÀI</h4>
-        <div id="ladder-len"></div>
-        <div class="ladder-out" id="out-len">👆 Bấm 2 cột để đếm.</div>
-      </div>
-      <div class="ladder-col mass">
-        <h4 style="color:var(--teal)">⚖️ KHỐI LƯỢNG</h4>
-        <div id="ladder-mass"></div>
-        <div class="ladder-out" id="out-mass">👆 Bấm 2 cột để đếm.</div>
-      </div>
-      <div class="ladder-col area">
-        <h4 style="color:var(--red)">⬜ DIỆN TÍCH</h4>
-        <div id="ladder-area"></div>
-        <div class="ladder-out" id="out-area">👆 Bấm 2 cột để đếm.</div>
-      </div>
-    </div>
-
-    <div class="conv">
-      <h4>🔟 Máy nhân / chia 10 — 100 — 1 000</h4>
-      <p class="hint" style="margin-bottom:10px">Đổi đơn vị chỉ là làm hai phép này. Gõ một số rồi bấm.</p>
-      <div class="urow">
-        <label for="pw-num">Số:</label>
-        <input id="pw-num" inputmode="numeric" autocomplete="off" value="7" aria-label="Số đem nhân hoặc chia">
-      </div>
-      <div class="pow">
-        <div class="pow-card">
-          <h5 style="color:var(--blue)">× thì THÊM chữ số 0 vào bên phải</h5>
-          <div class="pow-row">
-            <button type="button" class="pow-btn" id="pw-m1">×10</button>
-            <button type="button" class="pow-btn" id="pw-m2">×100</button>
-            <button type="button" class="pow-btn" id="pw-m3">×1 000</button>
-          </div>
-          <div class="pow-strip" id="pow-up-strip"></div>
-          <p class="pow-note" id="pow-up-note"></p>
-        </div>
-        <div class="pow-card">
-          <h5 style="color:var(--teal)">÷ thì XOÁ chữ số 0 ở bên phải</h5>
-          <div class="pow-row">
-            <button type="button" class="pow-btn" id="pw-d1">÷10</button>
-            <button type="button" class="pow-btn" id="pw-d2">÷100</button>
-            <button type="button" class="pow-btn" id="pw-d3">÷1 000</button>
-          </div>
-          <div class="pow-strip" id="pow-dn-strip"></div>
-          <p class="pow-note" id="pow-dn-note"></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="conv">
-      <h4>🧮 Máy đổi nhanh — kiểm tra đáp số của em</h4>
-      <div class="row">
-        <input type="number" id="cv-num" value="3" step="any" aria-label="Số cần đổi">
-        <select id="cv-group" aria-label="Chọn loại đơn vị">
-          <option value="len">Độ dài</option>
-          <option value="mass">Khối lượng</option>
-          <option value="area">Diện tích</option>
-        </select>
-        <select id="cv-from" aria-label="Đơn vị đi từ"></select>
-        <span style="font-weight:900">→</span>
-        <select id="cv-to" aria-label="Đơn vị đến"></select>
-        <button class="btn pri" id="cv-go">Đổi</button>
-      </div>
-      <div id="conv-out" class="math"></div>
-    </div>
-
-    <div class="note"><span class="tag5">Nhánh lớp 5</span>1 ha = 10 000 m² · 1 km² = 100 ha = 1 000 000 m² — không có trên bảng cột, chỉ đổi được ở máy đổi nhanh.</div>
-  </section>
-
-  <!-- ================= MỤC 3: HỆ 10 ================= -->
-  <section id="muc-3" class="card">
-    <div class="card-head">
-      <span class="num teal">3</span>
-      <div>
-        <h2 class="h2 teal">ĐI XUỐNG · ĐI LÊN (HỆ 10)</h2>
-        <p class="hint">Ếch nhảy xuống bậc thấp → số to lên. Nhảy lên bậc cao → số co lại.</p>
-      </div>
-    </div>
-
-    <div class="predict" id="pred-3">
-      <div class="q">Dự đoán: Bao xi măng 50 kg đổi ra yến thì số to lên hay co lại?</div>
-      <div class="btns">
-        <button class="choice" data-p="3" data-v="more">To lên (thêm 0)</button>
-        <button class="choice" data-p="3" data-v="less">Co lại (bớt 0)</button>
-      </div>
-    </div>
-
-    <div class="viewport" style="background:#FFF7ED;border-color:#F8C07A">
-      <p style="text-align:center;font-weight:900;color:#B45309;margin-bottom:8px">🐸 3 km = 3 000 m — mỗi cú nhảy ×10</p>
-      <svg viewBox="0 0 920 430" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto" font-family="system-ui, sans-serif" role="img" aria-label="Ếch nhảy 3 bậc từ km xuống m, mỗi bậc nhân 10">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#f97316"/>
-          </marker>
-        </defs>
-        <g fill="none" stroke="#fb923c" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round">
-          <path d="M155,300 Q210,140 265,300" marker-end="url(#arr)"/>
-          <path d="M395,300 Q450,140 505,300" marker-end="url(#arr)"/>
-          <path d="M635,300 Q690,140 745,300" marker-end="url(#arr)"/>
-        </g>
-        <g font-weight="900" font-size="24" text-anchor="middle">
-          <rect x="178" y="160" width="64" height="38" rx="19" fill="#C31E1E"/><text x="210" y="187" fill="#fff">×10</text>
-          <rect x="418" y="160" width="64" height="38" rx="19" fill="#C31E1E"/><text x="450" y="187" fill="#fff">×10</text>
-          <rect x="658" y="160" width="64" height="38" rx="19" fill="#C31E1E"/><text x="690" y="187" fill="#fff">×10</text>
-        </g>
-        <g font-weight="900" text-anchor="middle">
-          <rect x="25" y="300" width="130" height="60" rx="16" fill="#1B4F8A"/>
-          <text x="90" y="330" fill="#fff" font-size="28">km</text><text x="90" y="350" fill="#DCE9F7" font-size="13">ki-lô-mét</text>
-          <rect x="265" y="300" width="130" height="60" rx="16" fill="#2563EB"/>
-          <text x="330" y="330" fill="#fff" font-size="28">hm</text><text x="330" y="350" fill="#DBEAFE" font-size="13">héc-tô-mét</text>
-          <rect x="505" y="300" width="130" height="60" rx="16" fill="#14868C"/>
-          <text x="570" y="330" fill="#fff" font-size="28">dam</text><text x="570" y="350" fill="#CFEFEE" font-size="13">đề-ca-mét</text>
-          <rect x="745" y="300" width="130" height="60" rx="16" fill="#EF8A2B"/>
-          <text x="810" y="330" fill="#fff" font-size="28">m</text><text x="810" y="350" fill="#FDE8CB" font-size="13">mét</text>
-        </g>
-        <g font-size="14" font-weight="800" fill="#7A6E5C" text-anchor="middle">
-          <text x="210" y="392">bậc 1</text><text x="450" y="392">bậc 2</text><text x="690" y="392">bậc 3</text>
-        </g>
-        <text font-size="42" text-anchor="middle">
-          <animateMotion dur="7s" repeatCount="indefinite" path="M155,288 Q210,128 265,288 L395,288 Q450,128 505,288 L635,288 Q690,128 745,288"/>
-          🐸
-        </text>
-        <g text-anchor="middle">
-          <rect x="230" y="20" width="460" height="54" rx="16" fill="#fff" stroke="#EF8A2B" stroke-width="3"/>
-          <text x="460" y="53" font-size="21" font-weight="900" fill="#1B4F8A">3 km = 3 × 10 × 10 × 10 = 3 000 m</text>
-        </g>
-      </svg>
-    </div>
-
-    <span class="punch" id="p-3">Lên thì bớt, xuống thì thêm.</span>
-
-    <div class="demo-bar" aria-label="Chọn ví dụ hệ 10" id="tabs-3">
-      <button class="demo active" data-i="0">50 kg = … yến</button>
-      <button class="demo" data-i="1">4 m = … dm</button>
-      <button class="demo" data-i="2">300 kg = … tạ</button>
-      <button class="demo" data-i="3">6 cm = … mm</button>
-    </div>
-    <div id="body-3"></div>
-  </section>
-
-  <!-- ================= MỤC 4: VUÔNG TRONG VUÔNG ================= -->
-  <section id="muc-4" class="card" style="border-color:#F5B5B5">
-    <div class="card-head">
-      <span class="num red">4</span>
-      <div>
-        <h2 class="h2 red">VUÔNG TRONG VUÔNG (HỆ 100)</h2>
-        <p class="hint">Lỗi hay gặp nhất: đổi diện tích mà nhân 10. Bấm từng bước để thấy sự thật.</p>
-      </div>
-    </div>
-
-    <div class="predict" id="pred-4">
-      <div class="q">Dự đoán: 1 dm² chứa được bao nhiêu hình vuông 1 cm²?</div>
-      <div class="btns">
-        <button class="choice" data-p="4" data-v="10">10 ô (như độ dài)</button>
-        <button class="choice" data-p="4" data-v="100">100 ô (10 hàng × 10 cột)</button>
-      </div>
-    </div>
-
-    <div class="stepper-bar">
-      <span class="step-ind" id="grid-ind">Bước 1/3</span>
-      <button class="btn" id="grid-prev">◀ Lùi</button>
-      <button class="btn warm" id="grid-next">Bước tiếp ▶</button>
-      <button class="btn" id="grid-reset">🔄 Làm lại</button>
-    </div>
-
-    <div class="viewport">
-      <div id="grid-stage" style="min-height:270px;display:flex;align-items:center;justify-content:center"></div>
-      <span class="punch" id="p-4">Dài: 10. Vuông: 10 × 10 = 100.</span>
-    </div>
-
-    <div class="demo-bar" aria-label="Chọn ví dụ hệ 100" id="tabs-4">
-      <button class="demo active" data-i="0">5 dm² = … cm²</button>
-      <button class="demo" data-i="1">4 m² = … dm²</button>
-      <button class="demo" data-i="2">500 cm² = … dm²</button>
-      <button class="demo" data-i="3">2 m² = … cm²</button>
-    </div>
-    <div id="body-4"></div>
-  </section>
-
-  <!-- ================= MỤC 5: TÍNH TỪNG BƯỚC ================= -->
-  <section id="muc-5" class="card">
-    <div class="card-head">
-      <span class="num orange">5</span>
-      <div>
-        <h2 class="h2" style="color:#B45309">SỐ ĐO KÉP: TÍNH TỪNG BƯỚC</h2>
-        <p class="hint">Đổi phần đơn vị lớn trước, giữ phần nhỏ, rồi mới cộng.</p>
-      </div>
-    </div>
-
-    <div class="stepper-bar">
-      <label for="calc-sample" style="font-weight:900">Chọn mẫu:</label>
-      <select id="calc-sample" class="btn" style="min-width:230px"></select>
-      <button class="btn" id="calc-prev">◀ Lùi một bước</button>
-      <button class="btn pri" id="calc-next">Bước tiếp theo ▶</button>
-      <button class="btn" id="calc-reset">🔄 Làm lại</button>
-    </div>
-
-    <div class="calc">
-      <div>
-        <div id="calc-table"></div>
-        <div class="chain" id="calc-chain"></div>
-      </div>
-      <div class="right-pane">
-        <span class="tag" id="calc-tag">BƯỚC 1</span>
-        <div class="mathline" id="calc-math">…</div>
-        <div id="calc-desc" style="font-weight:800;font-size:16px">Bấm "Bước tiếp theo" để xem từng cột.</div>
-        <div class="ruleline" id="calc-rule">Đổi phần lớn trước.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MỤC 6: NGOÀI HỆ 10 ================= -->
-  <section id="muc-6" class="card">
-    <div class="card-head">
-      <span class="num purple">6</span>
-      <div>
-        <h2 class="h2 purple">NGOÀI HỆ 10 — KHÔNG ĐƯỢC THÊM 0</h2>
-        <p class="hint">Thời gian và hect-giây đi theo nhịp khác hẳn.</p>
-      </div>
-    </div>
-
-    <div class="outgrid">
-      <div class="viewport" style="margin:0">
-        <p style="text-align:center;font-weight:900;color:var(--purple);margin-bottom:10px">⏰ MẶT ĐỒNG HỒ 60 VẠCH</p>
-        <svg viewBox="0 0 320 250" style="width:100%;max-width:320px;height:auto;display:block;margin:0 auto" role="img" aria-label="Mặt đồng hồ 60 vạch: 1 giờ bằng 60 phút">
-          <circle cx="160" cy="120" r="100" fill="#fff" stroke="#7A4E9E" stroke-width="5"/>
-          <g id="clock-ticks"></g>
-          <line x1="160" y1="120" x2="160" y2="55" stroke="#2E2A24" stroke-width="6" stroke-linecap="round"/>
-          <line x1="160" y1="120" x2="225" y2="120" stroke="#EF8A2B" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="160" cy="120" r="8" fill="#7A4E9E"/>
-          <text x="160" y="240" text-anchor="middle" font-size="19" font-weight="900" fill="#5A2E7C">1 giờ = 60 phút</text>
-        </svg>
-      </div>
-      <div>
-        <div class="cmp" style="max-width:none;grid-template-columns:1fr 1fr">
-          <div class="c len"><div class="k">Độ dài</div><div class="v">1 m = 10 dm</div><div class="d">thêm 1 chữ số 0</div></div>
-          <div class="c area"><div class="k">Thời gian</div><div class="v">1 giờ = 60 phút</div><div class="d">không thêm 0!</div></div>
-        </div>
-        <div class="note" style="border-left-color:var(--purple);background:#EFE3F7">
-          <span class="pill">Học thuộc</span>
-          <div style="margin-top:8px;font-weight:900">1 phút = 60 giây · 1 thế kỉ = 100 năm</div>
-          <div style="margin-top:6px">1 ngày = 24 giờ · 1 tuần = 7 ngày</div>
-        </div>
-        <div class="note" style="border-left-color:var(--red);background:#FBE3E3">
-          <span class="tag5">Nhánh lớp 5</span>1 ha = 10 000 m² — cánh đồng, không phải mảnh vở.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MỤC 7: LUYỆN TẬP ================= -->
-  <section id="muc-7" class="card">
     <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--line)">
       <span class="sb sb-g">Mỗi bạn làm 1 lần rồi nộp</span>
       <h2 class="h2">LUYỆN TẬP 7 CẤP — <span id="graded-total" class="math">16</span> CÂU CHẤM ĐIỂM</h2>
@@ -1274,7 +1016,7 @@ function baoTieng(khoa, msg) {
   coRanh();
 })();
 /* ================= BẢNG ĐƠN VỊ: MÁY "THÊM CHỮ SỐ 0" ================= */
-/* UFAM là nguồn duy nhất cho cả Mục 1 và Mục 2. `slots` = số ô chữ số của một cột,
+/* UFAM là nguồn duy nhất cho cả lược đồ flow và bảng nhảy. `slots` = số ô chữ số của một cột,
    cũng là số chữ số 0 thêm vào khi đi qua cột đó: độ dài/khối lượng 1, diện tích 2. */
 var UFAM = {
   len:  { title: '📏 ĐỘ DÀI', units: LEN, slots: 1, tint: 'var(--blue)',
@@ -1476,7 +1218,7 @@ function veBangNhay(famKey) {
   card.setAttribute('id', 'bn-' + famKey);
   document.getElementById('u-tables').appendChild(card);
 
-  var st = { so: '', src: -1, dst: -1, vi: -1, buoc: [], sai: [], datSo: false, xong: false };
+  var st = { so: '', src: -1, dst: -1, vi: -1, buoc: [], sai: [], datSo: false, xong: false, kep: null };
   var daXacNhan = {}, henMau = [];
 
   function ten(i) { return units[i] ? units[i].label : '?'; }
@@ -1484,12 +1226,18 @@ function veBangNhay(famKey) {
   function huong() { return st.dst >= st.src ? 1 : -1; }
   function soBuocMoi() { return slots === 1 ? '1 chữ số 0' : '2 chữ số 0'; }
 
+  function kepNho() {
+    if (!st.kep) return '';
+    return ' Phần <b>' + fmt(st.kep.v) + ' ' + labelOf(st.kep.unit) + '</b> đã đứng sẵn ở cột <b>' +
+      ten(st.dst) + '</b> — để nguyên, nhảy xong mới cộng.';
+  }
+
   function khung() {
     var h = '<h4 style="color:' + fam.tint + '">' + fam.title + '</h4>';
     h += '<p class="de-nh">' + (st.datSo
-      ? 'Số <b class="da-dung"><i>✓</i>' + st.so + '</b> đã nằm ở cột <b>' + ten(st.src) + '</b> — kéo cú nhảy tới cột <b>' + ten(st.dst) + '</b>.'
+      ? 'Số <b class="da-dung"><i>✓</i>' + st.so + '</b> đã nằm ở cột <b>' + ten(st.src) + '</b> — kéo cú nhảy tới cột <b>' + ten(st.dst) + '</b>.' + kepNho()
       : 'Viết <span class="keo" data-keo data-loai="so" data-gia="' + st.so + '">' + st.so +
-        '</span> vào cột <b>' + ten(st.src) + '</b>, rồi nhảy tới cột <b>' + ten(st.dst) + '</b>.') + '</p>';
+        '</span> vào cột <b>' + ten(st.src) + '</b>, rồi nhảy tới cột <b>' + ten(st.dst) + '</b>.' + kepNho()) + '</p>';
     h += '<div class="utab-box ' + famKey + '"><div class="utab-wrap"><div class="nh-ho"><svg class="nh-lo" aria-hidden="true"></svg></div>' +
       '<table class="utab ' + famKey + '"><thead><tr>';
     units.forEach(function (x, i) {
@@ -1506,6 +1254,7 @@ function veBangNhay(famKey) {
       (huong() > 0 ? '🐸 Nhảy sang cột kề →' : '🐸 ← Nhảy sang cột kề') + '</button>' +
       '<span class="dem-buoc" data-dem></span></div>';
     h += '<div class="utab-out" data-out></div>';
+    h += '<div class="utab-why" data-kep hidden></div>';
     h += '<div class="utab-why step-line" data-why></div>';
     h += '<div class="huong-dan" data-chi-dan hidden></div>';
     h += '<div class="ctrl-row">' +
@@ -1516,13 +1265,14 @@ function veBangNhay(famKey) {
     st.node = {
       lo: card.querySelector('.nh-lo'), tuan: card.querySelector('.utab'),
       dem: card.querySelector('[data-dem]'), out: card.querySelector('[data-out]'),
+      kepEl: card.querySelector('[data-kep]'),
       why: card.querySelector('[data-why]'), dan: card.querySelector('[data-chi-dan]'),
       dau: card.querySelectorAll('.uhead'), o: card.querySelectorAll('.udigit')
     };
     ganKeoTha(card, { dich: dichCua, tha: thaVao });
     card.querySelector('[data-undo]').onclick = undo;
     card.querySelector('[data-lam-lai]').onclick = function () {
-      tatMau(); setThiDu(st.so, st.src, st.dst);
+      tatMau(); setThiDu(st.so, st.src, st.dst, st.kep);
       coNoi('m1-lam-lai', 'Mình làm lại từ đầu nhé, em.', 'ok');
     };
     card.querySelector('[data-play]').onclick = lamMau;
@@ -1696,6 +1446,13 @@ function veBangNhay(famKey) {
     }
     st.node.o[st.dst].classList.add('answer');
     st.node.out.textContent = st.so + ' ' + ten(st.src) + ' = ' + fmt(Number(doc.noi)) + ' ' + ten(st.dst);
+    if (st.kep && st.node.kepEl) {
+      var tong = Number(doc.noi) + Number(st.kep.v);
+      st.node.kepEl.hidden = false;
+      st.node.kepEl.innerHTML = fmt(Number(doc.noi)) + ' ' + ten(st.dst) + ' + ' + fmt(st.kep.v) + ' ' +
+        labelOf(st.kep.unit) + ' = <b>' + fmt(tong) + ' ' + ten(st.dst) + '</b> — hai số đã đứng cùng một cột.';
+      tin(st.node.out.textContent + ', rồi cộng ' + fmt(st.kep.v) + ' nữa ra ' + fmt(tong) + ' ' + ten(st.dst) + '.');
+    }
     chiDan();
     tipVang(true);
     coNoi('m1-xong', 'Giỏi quá! ' + st.so + ' ' + ten(st.src) + ' bằng ' + fmt(Number(doc.noi)) + ' ' + ten(st.dst) + '.', 'ok');
@@ -1721,7 +1478,7 @@ function veBangNhay(famKey) {
   function tatMau() { for (var i = 0; i < henMau.length; i++) clearTimeout(henMau[i]); henMau = []; }
   function lamMau() {
     tatMau();
-    setThiDu(st.so, st.src, st.dst);
+    setThiDu(st.so, st.src, st.dst, st.kep);
     st.datSo = true; st.vi = st.src;
     khung(); vietSo();
     coNoi('m1-mau', 'Cô đi mẫu nhé — mỗi lần nhảy một cột thôi.', 'ok');
@@ -1733,9 +1490,10 @@ function veBangNhay(famKey) {
     }
   }
 
-  function setThiDu(D, from, to) {
+  function setThiDu(D, from, to, kep) {
     tatMau();
     st.so = String(D); st.src = from; st.dst = to;
+    st.kep = kep || null;
     st.vi = from; st.buoc = []; st.sai = []; st.datSo = false; st.xong = false;
     daXacNhan = {};
     khung();
@@ -1749,7 +1507,7 @@ function veBangNhay(famKey) {
   st.play = lamMau;
   st.undo = undo;
   st.veLai = veLai;
-  st.tinh = function () { return { datSo: st.datSo, buoc: st.buoc.length, xong: st.xong, sai: st.sai.length, ra: st.node.out.textContent }; };
+  st.tinh = function () { return { datSo: st.datSo, buoc: st.buoc.length, xong: st.xong, sai: st.sai.length, ra: st.node.out.textContent, kep: !!st.kep }; };
   UTAB[famKey] = st;
   setThiDu(fam.seed.v, fam.seed.from, fam.seed.to);
 }
@@ -1761,524 +1519,161 @@ window.addEventListener('resize', function () {
   clearTimeout(henVeLai);
   henVeLai = setTimeout(function () {
     ['len', 'mass', 'area'].forEach(function (k) { if (UTAB[k]) UTAB[k].veLai(); });
+    if (!document.getElementById('practice-wrap').classList.contains('hidden')) veMinhHoa(document);
   }, 160);
 });
 
-/* Chọn đề — bé tự viết số rồi tự kéo từng cú nhảy, máy không làm thay */
+/* Chọn đề — bé tự viết số rồi tự kéo từng cú nhảy, máy không làm thay.
+   Nút sinh từ EX1 nên danh sách đề trong HTML không thể lệch với máy.
+   `kep` = phần nhỏ đã đứng sẵn ở cột đích, nhảy xong chỉ việc cộng. */
 var EX1 = [
   { fam: 'len', v: '5', from: 0, to: 3 },
   { fam: 'mass', v: '3', from: 0, to: 3 },
   { fam: 'area', v: '4', from: 0, to: 1 },
   { fam: 'len', v: '5000', from: 3, to: 0 },
-  { fam: 'area', v: '500', from: 1, to: 0 }
+  { fam: 'area', v: '500', from: 1, to: 0 },
+  { fam: 'len', v: '4', from: 3, to: 5, kep: { v: 25, unit: 'cm' } },
+  { fam: 'mass', v: '3', from: 0, to: 3, kep: { v: 8, unit: 'kg' } },
+  { fam: 'area', v: '23', from: 1, to: 2, kep: { v: 12, unit: 'cm2' } },
+  { fam: 'len', v: '2', from: 0, to: 1, kep: { v: 5, unit: 'hm' } }
 ];
-(function bindTabs1() {
-  var tabs = document.querySelectorAll('#tabs-1 .demo');
-  for (var i = 0; i < tabs.length; i++) {
+function chipLabel(e) {
+  var U = UFAM[e.fam].units;
+  var de = fmt(e.v) + ' ' + U[e.from].label;
+  if (e.kep) de += ' ' + fmt(e.kep.v) + ' ' + labelOf(e.kep.unit);
+  return de + ' → ' + U[e.to].label + ' · ' + (e.to >= e.from ? 'xuôi' : 'ngược');
+}
+(function sinhDanhSachDe() {
+  var bar = document.getElementById('tabs-1'), h = '', i, j;
+  for (i = 0; i < EX1.length; i++)
+    h += '<button type="button" class="demo' + (i === 0 ? ' active' : '') + '">' + chipLabel(EX1[i]) + '</button>';
+  bar.innerHTML = h;
+  var tabs = bar.querySelectorAll('.demo');
+  for (i = 0; i < tabs.length; i++) {
     (function (b, idx) {
       b.onclick = function () {
-        for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', j === idx);
+        for (j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', j === idx);
         var e = EX1[idx];
-        UTAB[e.fam].set(e.v, e.from, e.to);
+        UTAB[e.fam].set(e.v, e.from, e.to, e.kep || null);
       };
     })(tabs[i], i);
   }
 })();
 
-/* ================= MỤC 2: THANG NGANG — CÙNG BỘ CỘT VỚI MỤC 1 ================= */
-function buildRowLadder(rowId, outId, famKey) {
-  var fam = UFAM[famKey], units = fam.units, slots = fam.slots;
-  var el = document.getElementById(rowId), out = document.getElementById(outId), sel = [];
-  el.innerHTML = '';
-  var frame = document.createElement('div'); frame.className = 'hbox ' + famKey;
-  var row = document.createElement('div'); row.className = 'hrow';
-  frame.appendChild(row); el.appendChild(frame);
-  var ctrl = document.createElement('div'); ctrl.className = 'ctrl-row';
-  ctrl.innerHTML = '<button type="button" class="btn pri" data-walk>▶ Đi hết hàng ngang</button>' +
-    '<button type="button" class="btn" data-undo>↺ Về đầu</button>';
-  el.appendChild(ctrl);
-  var wt = [], W = 720;
-  function stopWalk() {
-    for (var q = 0; q < wt.length; q++) clearTimeout(wt[q]);
-    wt = [];
-    var bs = row.querySelectorAll('.hc');
-    for (var i = 0; i < bs.length; i++) bs[i].className = 'hc';
+/* ================= FLOW DUY NHẤT — LƯỠC ĐỒ CUNG NHẢY =================
+   Cả bài chỉ đi trên một cái thang: chiều xuôi thì THÊM chữ số 0,
+   chiều ngược thì BỚT. Đổi công tắc là vẽ lại cung, đổi nhãn ×10/÷10
+   và đổi số đếm bậc theo chiều đi. */
+var FLOW = { dir: 'xuong' };
+function veFlow() {
+  var stage = document.getElementById('flow-stage');
+  if (!stage) return;
+  var U = UFAM.len.units, mau = ['#1B4F8A', '#2563EB', '#14868C', '#EF8A2B'];
+  var xuong = FLOW.dir === 'xuong';
+  var bx = [25, 265, 505, 745], bw = 130, by = 300, cung = 140;
+  var h = '<svg viewBox="0 0 920 430" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto" ' +
+    'font-family="system-ui, sans-serif" role="img" id="flow-svg" aria-label="' +
+    (xuong ? 'Ếch nhảy xuôi từ km xuống m, mỗi bậc thêm một chữ số 0'
+           : 'Ếch nhảy ngược từ m lên km, mỗi bậc bớt một chữ số 0') + '">';
+  h += '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+    '<path d="M0,0 L10,5 L0,10 z" fill="#f97316"/></marker></defs>';
+  /* cung + nhãn ×10 / ÷10 + số bậc, đánh số theo chiều đang đi */
+  h += '<g fill="none" stroke="#fb923c" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round">';
+  for (var g = 0; g < 3; g++) {
+    var t = xuong ? g : 2 - g;                       // thứ tự bậc theo chiều đi
+    var trai = bx[t] + bw, phai = bx[t + 1];
+    h += xuong
+      ? '<path d="M' + trai + ',' + by + ' Q' + ((trai + phai) / 2) + ',' + cung + ' ' + phai + ',' + by + '" marker-end="url(#arr)"/>'
+      : '<path d="M' + phai + ',' + by + ' Q' + ((trai + phai) / 2) + ',' + cung + ' ' + trai + ',' + by + '" marker-end="url(#arr)"/>';
   }
-  function draw() {
-    var bs = row.querySelectorAll('.hc');
-    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('sel', sel.indexOf(i) >= 0);
-    if (sel.length !== 2) { out.innerHTML = '👆 Bấm 2 cột để đếm, hoặc bấm ▶ đi hết hàng ngang.'; return; }
-    var a = sel.slice().sort(function (p, q) { return p - q; });
-    var cols = a[1] - a[0], z = cols * slots, f = Math.pow(10, z);
-    out.innerHTML = '<b>Bước 1·2</b> · <span class="math">' + units[a[0]].label + ' → ' + units[a[1]].label +
-      '</span> là ' + cols + ' cột<br><b>Bước 3</b> · <b class="math">×' + fmt(f) +
-      '</b> — thêm ' + z + ' chữ số 0 &nbsp;·&nbsp; ngược lại <b class="math">÷' + fmt(f) +
-      '</b> — bớt ' + z + ' chữ số 0';
+  h += '</g><g font-weight="900" font-size="24" text-anchor="middle">';
+  for (g = 0; g < 3; g++) {
+    var mx = (bx[g] + bw + bx[g + 1]) / 2;
+    h += '<rect x="' + (mx - 32) + '" y="160" width="64" height="38" rx="19" fill="#C31E1E"/>' +
+      '<text x="' + mx + '" y="187" fill="#fff">' + (xuong ? '×10' : '÷10') + '</text>';
   }
-  function walk() {
-    stopWalk(); draw();
-    var bs = row.querySelectorAll('.hc'), z = 0;
-    if (bs[0]) bs[0].classList.add('hl');
-    out.innerHTML = '<b>Bước 1</b> · Bắt đầu ở cột <b>' + units[0].label + '</b>.';
-    for (var k = 1; k < bs.length; k++) {
-      (function (idx) {
-        wt.push(setTimeout(function () {
-          for (var q = 0; q < bs.length; q++) bs[q].classList.remove('hl');
-          bs[idx].classList.add('hl'); bs[idx - 1].classList.add('done');
-          z = idx * slots;
-          out.innerHTML = '<b>Bước 2</b> · Qua cột <b>' + units[idx].label + '</b> → thêm ' + slots +
-            ' chữ số 0 · đã đi <b>' + idx + ' cột</b> = <b class="math">×' + fmt(Math.pow(10, z)) + '</b>';
-        }, W * idx));
-      })(k);
+  h += '</g>';
+  /* 4 cột đơn vị */
+  h += '<g font-weight="900" text-anchor="middle">';
+  for (var i = 0; i < 4; i++) {
+    h += '<rect x="' + bx[i] + '" y="' + by + '" width="' + bw + '" height="60" rx="16" fill="' + mau[i] + '"/>' +
+      '<text x="' + (bx[i] + bw / 2) + '" y="' + (by + 30) + '" fill="#fff" font-size="28">' + U[i].label + '</text>' +
+      '<text x="' + (bx[i] + bw / 2) + '" y="' + (by + 50) + '" fill="#F2F6FC" font-size="13">' + U[i].name + '</text>';
+  }
+  h += '</g><g font-size="14" font-weight="800" fill="#7A6E5C" text-anchor="middle">';
+  for (g = 0; g < 3; g++) h += '<text x="' + ((bx[g] + bw + bx[g + 1]) / 2) + '" y="392">bậc ' + (g + 1) + '</text>';
+  h += '</g>';
+  var duong = '', g2;
+  if (xuong) {
+    for (g2 = 0; g2 < 3; g2++) {
+      var a1 = bx[g2] + bw, b1 = bx[g2 + 1];
+      duong += 'M' + a1 + ',288 Q' + ((a1 + b1) / 2) + ',128 ' + b1 + ',288';
+      if (g2 < 2) duong += ' L' + (b1 + bw) + ',288';
     }
-    wt.push(setTimeout(function () {
-      for (var q = 0; q < bs.length; q++) { bs[q].classList.remove('hl'); bs[q].classList.add('done'); }
-      var zt = (bs.length - 1) * slots;
-      out.innerHTML = '<b>Bước 3</b> · ' + units[0].label + ' → ' + units[bs.length - 1].label + ' là <b>' +
-        (bs.length - 1) + ' cột</b> → <b class="math">×' + fmt(Math.pow(10, zt)) + '</b> — thêm ' + zt +
-        ' chữ số 0<br><span style="font-size:14px">Ngược lại: <b class="math">÷' + fmt(Math.pow(10, zt)) +
-        '</b> — bớt ' + zt + ' chữ số 0</span>';
-    }, W * (bs.length - 1) + 1000));
-  }
-  ctrl.querySelector('[data-walk]').onclick = walk;
-  ctrl.querySelector('[data-undo]').onclick = function () { stopWalk(); sel = []; draw(); };
-  units.forEach(function (x, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'hc'; b.textContent = x.label;
-    b.setAttribute('aria-label', x.name);
-    b.onclick = function () {
-      stopWalk();
-      if (sel.indexOf(i) >= 0) sel = sel.filter(function (s) { return s !== i; });
-      else { sel.push(i); if (sel.length > 2) sel = sel.slice(1); }
-      draw();
-    };
-    row.appendChild(b);
-    if (i < units.length - 1) {
-      var ar = document.createElement('span');
-      ar.className = 'harrow'; ar.textContent = '→×' + Math.pow(10, slots);
-      row.appendChild(ar);
+  } else {
+    for (g2 = 2; g2 >= 0; g2--) {
+      var a2 = bx[g2] + bw, b2 = bx[g2 + 1];
+      duong += 'M' + b2 + ',288 Q' + ((a2 + b2) / 2) + ',128 ' + a2 + ',288';
+      if (g2 > 0) duong += ' L' + bx[g2] + ',288';
     }
-  });
-  draw();
+  }
+  h += '<text font-size="42" text-anchor="middle"><animateMotion dur="7s" repeatCount="indefinite" path="' + duong + '"/>🐸</text>';
+  h += '<g text-anchor="middle"><rect x="180" y="20" width="560" height="54" rx="16" fill="#fff" stroke="#EF8A2B" stroke-width="3"/>' +
+    '<text x="460" y="53" font-size="21" font-weight="900" fill="#1B4F8A">' +
+    (xuong ? '3 km = 3 × 10 × 10 × 10 = 3 000 m' : '3 000 m = 3 000 ÷ 10 ÷ 10 ÷ 10 = 3 km') +
+    '</text></g></svg>';
+  stage.innerHTML = h;
+  var cap = document.getElementById('flow-cap');
+  if (cap) cap.innerHTML = xuong
+    ? '<span class="chi xuong">Chiều xuôi (trái → phải): mỗi cú nhảy sang cột kề <b>viết thêm</b> một chữ số 0.</span>'
+    : '<span class="chi len">Chiều ngược (phải → trái): mỗi cú nhảy sang cột kề <b>bớt</b> một chữ số 0.</span>';
 }
-buildRowLadder('ladder-len', 'out-len', 'len');
-buildRowLadder('ladder-mass', 'out-mass', 'mass');
-buildRowLadder('ladder-area', 'out-area', 'area');
-
-/* ================= MÁY NHÂN / CHIA 10 ================= */
-(function buildPow10() {
-  var num = document.getElementById('pw-num');
-  var stripU = document.getElementById('pow-up-strip'), noteU = document.getElementById('pow-up-note');
-  var stripD = document.getElementById('pow-dn-strip'), noteD = document.getElementById('pow-dn-note');
-  var lastU = 2, lastD = 2, ptU = [], ptD = [];
-  function clearT(arr) { for (var i = 0; i < arr.length; i++) clearTimeout(arr[i]); arr.length = 0; }
-  function later(arr, ms, fn) { arr.push(setTimeout(fn, ms)); }
-  /* Ô số mới "rơi" vào từng cái một; ô bị xoá thì gạch bỏ dần từ phải sang trái */
-  function dropIn(arr, strip, cls) {
-    var bs = strip.querySelectorAll('.' + cls);
-    for (var i = 0; i < bs.length; i++) bs[i].classList.add('pre');
-    for (var j = 0; j < bs.length; j++) (function (el, idx) {
-      later(arr, 180 * (idx + 1), function () { el.classList.remove('pre'); });
-    })(bs[j], j);
+(function noiCongTacChieu() {
+  var nut = document.querySelectorAll('#flow-dir .demo');
+  for (var i = 0; i < nut.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        for (var j = 0; j < nut.length; j++) nut[j].classList.toggle('active', nut[j] === b);
+        FLOW.dir = b.getAttribute('data-dir');
+        veFlow();
+        coNoi('flow-' + FLOW.dir, FLOW.dir === 'xuong'
+          ? 'Chiều xuôi em nhé — mỗi lần nhảy sang cột bên phải là thêm một chữ số 0.'
+          : 'Chiều ngược thì bớt đi một chữ số 0, số sẽ co lại.', 'ok');
+      };
+    })(nut[i]);
   }
-  function boxes(str, cls) {
-    var s = '';
-    for (var i = 0; i < str.length; i++) s += '<span class="dbox' + (cls ? ' ' + cls : '') + '">' + str[i] + '</span>';
-    return s;
-  }
-  function mul(k) {
-    clearT(ptU); lastU = k;
-    var d = digitsOnly(num.value);
-    if (!d) { stripU.innerHTML = ''; noteU.textContent = 'Gõ một số trước nhé.'; return; }
-    stripU.innerHTML = boxes(d) + '<span style="font-size:22px;font-weight:900;color:var(--orange)">→</span>' +
-      boxes(d) + boxes(zeros(k), 'new0');
-    noteU.innerHTML = '<b>Bước 1·2</b> · Viết <b>' + d + '</b>, rồi thêm <b>' + k + '</b> chữ số 0 vào bên phải.';
-    dropIn(ptU, stripU, 'new0');
-    later(ptU, 180 * (k + 1) + 300, function () {
-      noteU.innerHTML = '<b>Bước 3</b> · <b>' + d + ' × ' + fmt(Math.pow(10, k)) + ' = ' +
-        fmt(Number(d + zeros(k))) + '</b> — đọc cả hàng số.';
-    });
-  }
-  function div(k) {
-    clearT(ptD); lastD = k;
-    var d = digitsOnly(num.value);
-    if (!d) { stripD.innerHTML = ''; noteD.textContent = 'Gõ một số trước nhé.'; return; }
-    var tail = d.slice(-k), head = d.slice(0, Math.max(0, d.length - k));
-    var clean = tail.length === k && /^0+$/.test(tail) && head !== '';
-    if (!clean) {
-      stripD.innerHTML = boxes(d);
-      noteD.innerHTML = '<span style="color:var(--red)">✗ ' + d + ' không có đủ ' + k +
-        ' chữ số 0 ở cuối, nên không chia chẵn cho ' + fmt(Math.pow(10, k)) + '.</span>';
-      return;
-    }
-    stripD.innerHTML = boxes(head) + boxes(tail);
-    noteD.innerHTML = '<b>Bước 1·2</b> · Đếm <b>' + k + '</b> chữ số 0 ở cuối <b>' + d + '</b> rồi xoá dần.';
-    var bs = stripD.querySelectorAll('.dbox');
-    for (var i = 0; i < k; i++) (function (idx) {
-      later(ptD, 320 * (idx + 1), function () { bs[head.length + (k - 1 - idx)].classList.add('cut'); });
-    })(i);
-    later(ptD, 320 * k + 320, function () {
-      noteD.innerHTML = '<b>Bước 3</b> · <b>' + d + ' ÷ ' + fmt(Math.pow(10, k)) + ' = ' + fmt(Number(head)) +
-        '</b> — còn lại đúng phần chưa gạch.';
-    });
-  }
-  [['pw-m1', 1, mul], ['pw-m2', 2, mul], ['pw-m3', 3, mul], ['pw-d1', 1, div], ['pw-d2', 2, div], ['pw-d3', 3, div]]
-    .forEach(function (cfg) {
-      document.getElementById(cfg[0]).onclick = function () { cfg[2](cfg[1]); };
-    });
-  num.addEventListener('input', function () { num.value = digitsOnly(num.value); mul(lastU); div(lastD); });
-  mul(2); div(2);
 })();
-
-/* ================= MÁY ĐỔI NHANH ================= */
-(function buildConverter() {
-  var g = document.getElementById('cv-group'), from = document.getElementById('cv-from'), to = document.getElementById('cv-to');
-  function fillUnits() {
-    var units = GROUPS[g.value];
-    from.innerHTML = ''; to.innerHTML = '';
-    units.forEach(function (x, i) { from.add(new Option(x.label, i)); to.add(new Option(x.label, i)); });
-    from.value = 0; to.value = 1;
-    document.getElementById('conv-out').textContent = '';
-  }
-  g.onchange = fillUnits; fillUnits();
-  document.getElementById('cv-go').onclick = function () {
-    var v = parseFloat(document.getElementById('cv-num').value);
-    if (isNaN(v)) { document.getElementById('conv-out').textContent = 'Em nhập một số trước nhé.'; return; }
-    var units = GROUPS[g.value], a = units[+from.value], b = units[+to.value];
-    var f = BASE[a.k] / BASE[b.k];
-    var out = quiTo(b.k, [{ val: v, unit: a.k }]);   // dung dung may doi cua bai de khong loi so thap phan nhiem
-    var zeros = f >= 1 ? String(Math.round(f)).replace(/^1/, '') : '';
-    var tail;
-    if (f >= 1) {
-      tail = '×' + fmt(Math.round(f)) + (zeros.length ? ' — thêm ' + zeros.length + ' chữ số 0' : '');
-    } else {
-      var d = Math.round(1 / f), chan = isFinite(out) && Math.floor(out) === out;
-      tail = '÷' + fmt(d) + (chan
-        ? ' — bớt ' + String(d).slice(1).length + ' chữ số 0'
-        : ' — ra số thập phân, lớp 5 mới học');
-    }
-    document.getElementById('conv-out').textContent = fmt(v) + ' ' + a.label + ' = ' + fmt(out) + ' ' + b.label + '  (' + tail + ')';
-  };
-})();
+veFlow();
 
 /* ================= Ô DỰ ĐOÁN ================= */
 var PRED = {
-  3: {
+  1: {
     right: 'less',
     good: '✓ Đúng! Yến to hơn kg nên số co lại: 50 kg = 5 yến.',
-    bad: '✗ Chưa đúng! Đơn vị to hơn thì số bé đi: 50 kg = 5 yến (bớt 1 chữ số 0).',
+    bad: '✗ Chưa đúng! Đi ngược chiều thì số bé đi: 50 kg = 5 yến (bớt 1 chữ số 0).',
     ask: '<div class="q">Dự đoán: Bao xi măng 50 kg đổi ra yến thì số to lên hay co lại?</div>' +
-      '<div class="btns"><button class="choice" data-p="3" data-v="more">To lên (thêm 0)</button>' +
-      '<button class="choice" data-p="3" data-v="less">Co lại (bớt 0)</button></div>'
-  },
-  4: {
-    right: '100',
-    good: '✓ Giỏi! 1 dm² = 100 cm² vì 10 hàng × 10 cột.',
-    bad: '✗ Bẫy rồi! Đoạn thẳng mới có 10 vạch. Hình vuông tính 2 chiều: 10 × 10 = 100 ô!',
-    ask: '<div class="q">Dự đoán: 1 dm² chứa được bao nhiêu hình vuông 1 cm²?</div>' +
-      '<div class="btns"><button class="choice" data-p="4" data-v="10">10 ô (như độ dài)</button>' +
-      '<button class="choice" data-p="4" data-v="100">100 ô (10 hàng × 10 cột)</button></div>'
+      '<div class="btns"><button class="choice" data-p="1" data-v="more">To lên (thêm 0)</button>' +
+      '<button class="choice" data-p="1" data-v="less">Co lại (bớt 0)</button></div>'
   }
 };
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('.choice') : null;
   if (!b) return;
-  var cfg = PRED[b.getAttribute('data-p')];
-  var box = document.getElementById('pred-' + b.getAttribute('data-p'));
+  var p = b.getAttribute('data-p'), cfg = PRED[p];
+  if (!cfg) return;
+  var box = document.getElementById('pred-' + p);
   var hit = b.getAttribute('data-v') === cfg.right;
   box.innerHTML = '<div style="font-size:19px;font-weight:900;color:' + (hit ? 'var(--green)' : 'var(--red)') + '">' +
-    (hit ? cfg.good : cfg.bad) + '</div><button class="btn" style="margin-top:10px" data-reset="' + b.getAttribute('data-p') + '">Xem lại câu hỏi</button>';
+    (hit ? cfg.good : cfg.bad) + '</div><button class="btn" style="margin-top:10px" data-reset="' + p + '">Xem lại câu hỏi</button>';
 });
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('[data-reset]') : null;
   if (!b) return;
   var p = b.getAttribute('data-reset');
-  document.getElementById('pred-' + p).innerHTML = PRED[p].ask;
+  if (PRED[p]) document.getElementById('pred-' + p).innerHTML = PRED[p].ask;
 });
 
-/* ================= VÍ DỤ 3 BƯỚC (demo tabs) ================= */
-var MC = function (v, k) { return '<span class="mini"><span class="v math">' + v + '</span><span class="k">' + k + '</span></span>'; };
-function demoTabs(tabsId, bodyId, items, badgeCls) {
-  var tabs = document.getElementById(tabsId), body = document.getElementById(bodyId);
-  var btns = tabs.querySelectorAll('.demo');
-  function show(i) {
-    for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('active', j === i);
-    var it = items[i];
-    body.innerHTML = '<div class="steps3">' + it.steps.map(function (s, j) {
-      return '<div class="step-col"><div><span class="sb ' + badgeCls[j] + '">Bước ' + (j + 1) + '</span>' +
-        '<div style="font-weight:900;font-size:15px;margin-bottom:6px">' + s.h + '</div>' +
-        '<div class="body">' + s.d + '</div></div><p class="foot">' + s.f + '</p></div>';
-    }).join('') + '</div><p class="ans-line">👉 <span class="math">' + it.ans + '</span></p>';
-  }
-  for (var i = 0; i < btns.length; i++) {
-    (function (b, idx) { b.onclick = function () { show(idx); }; })(btns[i], i);
-  }
-  show(0);
-}
-demoTabs('tabs-3', 'body-3', [
-  { ans: '50 kg = 5 yến', steps: [
-    { h: 'Đi từ đâu đến đâu', d: MC('kg', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↑</div>' + MC('yến', 'đến đây'), f: 'kg xuống bậc cao hơn → đi LÊN.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div><div style="font-size:13px;font-weight:800">kg → yến</div>', f: 'Mỗi bậc ÷10.' },
-    { h: 'Chia', d: '<div class="bignum math">50 ÷ 10 = 5</div>', f: 'Bớt 1 chữ số 0.' } ] },
-  { ans: '4 m = 40 dm', steps: [
-    { h: 'Đi từ đâu đến đâu', d: MC('m', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↓</div>' + MC('dm', 'đến đây'), f: 'm xuống bậc thấp hơn → đi XUỐNG.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div>', f: 'Mỗi bậc ×10.' },
-    { h: 'Nhân', d: '<div class="bignum math">4 × 10 = 40</div>', f: 'Thêm 1 chữ số 0.' } ] },
-  { ans: '300 kg = 3 tạ', steps: [
-    { h: 'Đi từ đâu đến đâu', d: MC('kg', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↑</div>' + MC('tạ', 'đến đây'), f: 'Đi LÊN 2 bậc.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">2 bậc</div><div style="font-size:13px;font-weight:800">kg → yến → tạ</div>', f: '÷10 rồi ÷10 = ÷100.' },
-    { h: 'Chia', d: '<div class="bignum math">300 ÷ 100 = 3</div>', f: 'Bớt 2 chữ số 0.' } ] },
-  { ans: '6 cm = 60 mm', steps: [
-    { h: 'Đi từ đâu đến đâu', d: MC('cm', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↓</div>' + MC('mm', 'đến đây'), f: 'Đi XUỐNG 1 bậc.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div>', f: '×10.' },
-    { h: 'Nhân', d: '<div class="bignum math">6 × 10 = 60</div>', f: 'Thêm 1 chữ số 0.' } ] }
-], ['sb b', 'sb o', 'sb g']);
-
-demoTabs('tabs-4', 'body-4', [
-  { ans: '5 dm² = 500 cm²', steps: [
-    { h: 'Thấy dấu ²', d: MC('dm²', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↓</div>' + MC('cm²', 'đến đây'), f: 'Có ² → mỗi bậc ×100, không phải ×10.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div>', f: 'Hệ số ×100.' },
-    { h: 'Nhân', d: '<div class="bignum math">5 × 100 = 500</div>', f: 'Thêm 2 chữ số 0.' } ] },
-  { ans: '4 m² = 400 dm²', steps: [
-    { h: 'Thấy dấu ²', d: MC('m²', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↓</div>' + MC('dm²', 'đến đây'), f: 'Vuông → ×100 mỗi bậc.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div>', f: 'm² → dm² liền nhau.' },
-    { h: 'Nhân', d: '<div class="bignum math">4 × 100 = 400</div>', f: 'Đừng nhân 10!' } ] },
-  { ans: '500 cm² = 5 dm²', steps: [
-    { h: 'Đi lên', d: MC('cm²', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↑</div>' + MC('dm²', 'đến đây'), f: 'Vuông đi lên → chia 100.' },
-    { h: 'Đếm bậc', d: '<div class="bignum math">1 bậc</div>', f: 'Hệ số ÷100.' },
-    { h: 'Chia', d: '<div class="bignum math">500 ÷ 100 = 5</div>', f: 'Bớt 2 chữ số 0.' } ] },
-  { ans: '2 m² = 20 000 cm²', steps: [
-    { h: 'Đếm bậc thật kỹ', d: MC('m²', 'đi từ đây') + '<div style="font-size:20px;color:#B9AA8C">↓↓</div>' + MC('cm²', 'đến đây'), f: 'm² → dm² → cm²: 2 bậc!' },
-    { h: 'Hệ số', d: '<div class="bignum math">100 × 100</div>', f: '= 10 000.' },
-    { h: 'Nhân', d: '<div class="bignum math">2 × 10 000 = 20 000</div>', f: 'Thêm 4 chữ số 0.' } ] }
-], ['sb b', 'sb o', 'sb g']);
-
-/* ================= MỤC 4: LƯỚI VUÔNG TỪNG BƯỚC ================= */
-var STAGES = [
-  { ind: 'Bước 1/3', punch: 'Đoạn thẳng: đếm 1 chiều = 10.' },
-  { ind: 'Bước 2/3', punch: 'Dài: 10. Vuông: 10 × 10 = 100.' },
-  { ind: 'Bước 3/3', punch: 'Thấy ² → ×100 mỗi bậc!' }
-];
-var stageIdx = 0, fillTimers = [];
-function rulerSvg() {
-  var ticks = '';
-  for (var i = 0; i <= 10; i++) {
-    var x = 20 + i * 28;
-    ticks += '<line x1="' + x + '" y1="60" x2="' + x + '" y2="' + (i % 5 === 0 ? 30 : 42) + '" stroke="#1B4F8A" stroke-width="' + (i % 5 === 0 ? 4 : 2) + '"/>';
-    ticks += '<text x="' + x + '" y="86" text-anchor="middle" font-size="14" font-weight="900" fill="' + (i === 0 || i === 10 ? '#C31E1E' : '#1B4F8A') + '">' + i + '</text>';
-  }
-  return '<div style="text-align:center"><div style="font-size:16px;font-weight:900;color:var(--blue);margin-bottom:6px">Đoạn thẳng 1 dm = 10 cm</div>' +
-    '<svg viewBox="0 0 320 100" style="width:100%;max-width:330px;height:auto" role="img" aria-label="Thước 1 dm chia 10 vạch cm">' +
-    '<line x1="20" y1="60" x2="300" y2="60" stroke="#1B4F8A" stroke-width="6" stroke-linecap="round"/>' + ticks +
-    '<text x="20" y="20" font-size="14" font-weight="900" fill="#7A6E5C">0</text><text x="270" y="20" font-size="14" font-weight="900" fill="#C31E1E">10 vạch</text></svg></div>';
-}
-function gridBlock() {
-  var cells = '';
-  for (var i = 0; i < 100; i++) cells += '<div class="cell" data-i="' + i + '"></div>';
-  return '<div class="grid-wrap"><div class="grid-100" id="mesh">' + cells + '</div>' +
-    '<div class="grid-side"><div class="t">Hình vuông 1 dm²</div>' +
-    '<div class="n" id="mesh-count">0 / 100 ô</div>' +
-    '<div class="t" style="font-size:14px;color:#7A6E5C;margin-top:4px">Mỗi ô nhỏ là 1 cm². Tô xong 10 hàng × 10 cột.</div>' +
-    '<button class="btn" id="mesh-again" style="margin-top:8px">▶ Tô lại</button></div></div>';
-}
-function cmpBlock() {
-  return '<div style="text-align:center"><div class="cmp"><div class="c len"><div class="k">Độ dài</div>' +
-    '<div class="v">1 dm = 10 cm</div><div class="d">1 chiều → ×10</div></div>' +
-    '<div class="c area"><div class="k">Diện tích</div><div class="v">1 dm² = 100 cm²</div><div class="d">2 chiều → ×100</div></div></div>' +
-    '<div style="margin-top:12px;font-weight:900;color:var(--red)">1 m² = 100 dm² = 10 000 cm²</div></div>';
-}
-function fillMesh() {
-  for (var i = 0; i < fillTimers.length; i++) clearTimeout(fillTimers[i]);
-  fillTimers = [];
-  var cells = document.querySelectorAll('#mesh .cell');
-  if (!cells.length) return;
-  var count = document.getElementById('mesh-count');
-  for (var c = 0; c < cells.length; c++) cells[c].className = 'cell';
-  for (var j = 0; j < cells.length; j++) {
-    (function (el, idx) {
-      fillTimers.push(setTimeout(function () {
-        el.classList.add(idx % 10 === 9 ? 'rowdone' : 'on');
-        count.textContent = (idx + 1) + ' / 100 ô';
-      }, idx * 22));
-    })(cells[j], j);
-  }
-}
-function renderStage() {
-  var stage = document.getElementById('grid-stage');
-  stage.innerHTML = stageIdx === 0 ? rulerSvg() : (stageIdx === 1 ? gridBlock() : cmpBlock());
-  document.getElementById('grid-ind').textContent = STAGES[stageIdx].ind;
-  document.getElementById('p-4').textContent = STAGES[stageIdx].punch;
-  document.getElementById('grid-prev').disabled = stageIdx === 0;
-  document.getElementById('grid-next').disabled = stageIdx === 2;
-  if (stageIdx === 1) {
-    fillMesh();
-    document.getElementById('mesh-again').onclick = fillMesh;
-  }
-}
-document.getElementById('grid-prev').onclick = function () { if (stageIdx > 0) { stageIdx--; renderStage(); } };
-document.getElementById('grid-next').onclick = function () { if (stageIdx < 2) { stageIdx++; renderStage(); } };
-document.getElementById('grid-reset').onclick = function () { stageIdx = 0; renderStage(); };
-renderStage();
-
-/* ================= MỤC 6: VẠCH ĐỒNG HỒ ================= */
-(function drawClock() {
-  var g = document.getElementById('clock-ticks'), s = '';
-  for (var i = 0; i < 60; i++) {
-    var a = i * 6 * Math.PI / 180, big = i % 5 === 0;
-    var r1 = big ? 78 : 86, r2 = 94;
-    s += '<line x1="' + (160 + r1 * Math.cos(a)).toFixed(1) + '" y1="' + (120 + r1 * Math.sin(a)).toFixed(1) +
-      '" x2="' + (160 + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (120 + r2 * Math.sin(a)).toFixed(1) +
-      '" stroke="' + (big ? '#7A4E9E' : '#CBB7DE') + '" stroke-width="' + (big ? 3 : 1.5) + '"/>';
-  }
-  g.innerHTML = s;
-})();
-
-/* ================= MỤC 5: SỐ ĐO KÉP TỪNG BƯỚC ================= */
-/* Mẫu CHỈ lưu đề bài (số và đơn vị). Tiêu đề, tên cột, phép tính, kết quả và cả
-   số ô trong hình đều do quiTo + chuỗi bậc sinh ra, nên không có chỗ nào để lệch. */
-var SAMPLES = [
-  { bigVal: 4,  bigUnit: 'm',   smallVal: 25, smallUnit: 'cm',  target: 'cm',
-    punch: ['Đổi phần lớn trước.', 'Phần nhỏ để dành.', 'Đổi xong mới cộng.'] },
-  { bigVal: 3,  bigUnit: 'tan', smallVal: 8,  smallUnit: 'kg',  target: 'kg',
-    punch: ['Đếm bậc, đừng học thuộc ngoại lệ.', 'Đừng đổi thành 80.', 'Không phải 38, cũng không phải 3 080.'] },
-  { bigVal: 23, bigUnit: 'dm2', smallVal: 12, smallUnit: 'cm2', target: 'cm2',
-    punch: ['Vuông thì mỗi bậc ×100.', 'Giữ nguyên 12.', 'Đổi xong mới đếm.'] },
-  { bigVal: 2,  bigUnit: 'km',  smallVal: 5,  smallUnit: 'hm',  target: 'hm',
-    punch: ['1 bậc = 1 chữ số 0.', 'Giữ nguyên 5.', 'Chỉ cộng khi cùng đơn vị.'] }
-];
-
-/* Đường đi trên thang: trả về danh sách đơn vị đi qua, theo đúng thứ tự bậc.
-   Ngoài thang (ha, km²) → null, khi đó chỉ nối một lần bằng hệ số tính sẵn. */
-function rungPath(fromK, toK) {
-  var tables = [LEN, MASS, AREA];
-  for (var t = 0; t < tables.length; t++) {
-    var g = tables[t], a = -1, b = -1, i;
-    for (i = 0; i < g.length; i++) {
-      if (g[i].k === fromK) a = i;
-      if (g[i].k === toK) b = i;
-    }
-    if (a < 0 || b < 0) continue;
-    var out = [];
-    if (a <= b) for (i = a; i <= b; i++) out.push(g[i].k);
-    else for (i = a; i >= b; i--) out.push(g[i].k);
-    return out;
-  }
-  return null;
-}
-function chainOf(fromK, toK) {
-  var path = rungPath(fromK, toK) || [fromK, toK], links = [];
-  for (var i = 0; i < path.length - 1; i++) links.push(BASE[path[i]] / BASE[path[i + 1]]);
-  return { path: path, links: links };
-}
-function dots(k) { var s = ''; for (var i = 0; i < k; i++) s += '<i></i>'; return s; }
-/* Chỉ hai cỡ ô được phép vẽ, khớp đúng hai hệ số của thang. */
-function dotsHtml(k) {
-  if (k === 100) return '<div class="dots100">' + dots(100) + '</div>';
-  if (k === 10) return '<div class="dots10">' + dots(10) + '</div>';
-  return '';
-}
-function cnode(v, unitK, hot) {
-  return '<div class="cnode' + (hot ? ' hot' : '') + '"><span class="v">' + fmt(v) +
-    '</span><span class="k">' + labelOf(unitK) + '</span></div>';
-}
-function clink(f) {
-  var down = f >= 1, k = down ? f : 1 / f;
-  return '<div class="clink"><span class="op">' + (down ? '×' : '÷') + fmt(k) +
-    '</span><span class="ar">→</span>' + dotsHtml(k) + '</div>';
-}
-function sampleTitle(s) {
-  return fmt(s.bigVal) + ' ' + labelOf(s.bigUnit) + ' ' + fmt(s.smallVal) + ' ' +
-    labelOf(s.smallUnit) + ' = … ' + labelOf(s.target);
-}
-function sampleData(s) {
-  var ch = chainOf(s.bigUnit, s.target);
-  var bigParts = [{ val: s.bigVal, unit: s.bigUnit }];
-  var bigTotal = quiTo(s.target, bigParts);
-  var total = quiTo(s.target, bigParts.concat([{ val: s.smallVal, unit: s.smallUnit }]));
-  return { ch: ch, bigTotal: bigTotal, total: total, f: s.bigVal ? bigTotal / s.bigVal : 1 };
-}
-/* Bước 1: chuỗi bậc — mỗi nối đúng bằng một bậc trên thang */
-function chainStepHtml(s, d) {
-  var h = '<div class="chain-row">', v = s.bigVal;
-  h += cnode(v, d.ch.path[0], d.ch.links.length === 0);
-  for (var i = 0; i < d.ch.links.length; i++) {
-    h += clink(d.ch.links[i]);
-    v = v * d.ch.links[i];
-    h += cnode(v, d.ch.path[i + 1], true);
-  }
-  h += '</div>';
-  var nb = d.ch.links.length;
-  var cap = nb === 0
-    ? 'Ngoài thang bậc: đổi một lần ×' + fmt(d.f) + '.'
-    : 'Đếm bậc: ' + d.ch.path.map(labelOf).join(' → ') + ' là ' + nb + ' bậc, mỗi bậc ×' + fmt(d.ch.links[0]) + '.';
-  return h + '<span class="chain-cap">' + cap + '</span>';
-}
-/* Bước 2: phần nhỏ giữ nguyên, vẽ đúng số ô của nó */
-function keepStepHtml(s) {
-  var n = s.smallVal;
-  var pic = (n > 0 && n <= 60) ? '<div class="dots10">' + dots(n) + '</div>' : '';
-  return '<div class="chain-row">' + pic + cnode(n, s.smallUnit, true) + '</div>' +
-    '<span class="chain-cap">' + fmt(n) + ' ' + labelOf(s.smallUnit) + ' đã sẵn, không đánh đổi gì cả.</span>';
-}
-/* Bước 3: hai phần cùng đơn vị mới cộng được */
-function joinStepHtml(s, d) {
-  return '<div class="chain-row">' + cnode(d.bigTotal, s.target, false) +
-    '<span class="cplus">+</span>' + cnode(s.smallVal, s.target, false) +
-    '<span class="cplus">=</span>' + cnode(d.total, s.target, true) + '</div>' +
-    '<span class="chain-cap">Cộng hai phần cùng đơn vị ' + labelOf(s.target) + '.</span>';
-}
-
-var calcIdx = 0, stepIdx = 0;
-function renderCalc() {
-  var s = SAMPLES[calcIdx], d = sampleData(s);
-  var cols = [
-    'Đổi ' + fmt(s.bigVal) + ' ' + labelOf(s.bigUnit),
-    'Giữ ' + fmt(s.smallVal) + ' ' + labelOf(s.smallUnit),
-    'Gộp kết quả'
-  ];
-  var math = [
-    fmt(s.bigVal) + ' × ' + fmt(d.f) + ' = ' + fmt(d.bigTotal) + ' ' + labelOf(s.target),
-    fmt(s.smallVal) + ' ' + labelOf(s.smallUnit) + ' giữ nguyên',
-    fmt(d.bigTotal) + ' + ' + fmt(s.smallVal) + ' = ' + fmt(d.total) + ' ' + labelOf(s.target)
-  ];
-  var desc = [
-    'Đi ' + (d.ch.links.length || 1) + ' bậc từ ' + labelOf(s.bigUnit) + ' xuống ' + labelOf(s.target) + '.',
-    s.smallUnit === s.target ? 'Đã đúng đơn vị đích rồi.' : 'Phần nhỏ cũng phải đổi.',
-    'Cộng hai phần lại thành ' + fmt(d.total) + ' ' + labelOf(s.target) + '.'
-  ];
-  var pic = [
-    function () { return chainStepHtml(s, d); },
-    function () { return keepStepHtml(s); },
-    function () { return joinStepHtml(s, d); }
-  ][stepIdx]();
-
-  document.getElementById('calc-chain').innerHTML = pic;
-  document.getElementById('calc-tag').textContent = 'BƯỚC ' + (stepIdx + 1);
-  document.getElementById('calc-math').textContent = math[stepIdx];
-  document.getElementById('calc-desc').textContent = desc[stepIdx];
-  document.getElementById('calc-rule').textContent = s.punch[stepIdx];
-
-  var html = '<table class="table-step"><thead><tr>';
-  for (var c = 0; c < cols.length; c++) html += '<th class="' + (c === stepIdx ? 'focus' : 'dim') + '">' + cols[c] + '</th>';
-  html += '</tr></thead><tbody><tr>';
-  for (var j = 0; j < cols.length; j++) html += '<td class="' + (j === stepIdx ? 'focus' : 'dim') + '">' + (j <= stepIdx ? math[j] : '…') + '</td>';
-  html += '</tr></tbody></table>';
-  document.getElementById('calc-table').innerHTML = html;
-  document.getElementById('calc-prev').disabled = stepIdx === 0;
-  document.getElementById('calc-next').disabled = stepIdx === s.punch.length - 1;
-}
-(function initCalc() {
-  var sel = document.getElementById('calc-sample'), h = '';
-  for (var i = 0; i < SAMPLES.length; i++) h += '<option value="' + i + '">' + sampleTitle(SAMPLES[i]) + '</option>';
-  sel.innerHTML = h;
-  sel.onchange = function () { calcIdx = +this.value; stepIdx = 0; renderCalc(); };
-  document.getElementById('calc-next').onclick = function () { if (stepIdx < SAMPLES[calcIdx].punch.length - 1) { stepIdx++; renderCalc(); } };
-  document.getElementById('calc-prev').onclick = function () { if (stepIdx > 0) { stepIdx--; renderCalc(); } };
-  document.getElementById('calc-reset').onclick = function () { stepIdx = 0; renderCalc(); };
-})();
-renderCalc();
-
-/* ================= MỤC 7: NGÂN HÀNG CÂU HỎI ================= */
+/* ================= MỤC 2: NGÂN HÀNG CÂU HỎI ================= */
 var ROSTER = [
   { key: 'mai', label: 'Ban Mai', alias: ['mai', 'ban mai'], anh: 'anh-avatar/mai-rua.png' },
   { key: 'gia-linh', label: 'Gia Linh', alias: ['gia linh', 'linh'], anh: 'anh-avatar/gia-linh-tinh-tinh.png' },
@@ -2297,7 +1692,7 @@ var ENTRY = {
 var SEND_READY = FORM_ENDPOINT.indexOf('http') === 0;
 
 var LEVELS = {
-  1: { title: 'Cấp 1: Thứ tự trên thang', hint: 'Ôn — nhìn thang ở Mục 2 mà trả lời.', graded: false,
+  1: { title: 'Cấp 1: Thứ tự trên thang', hint: 'Ôn — nhìn cái thang ở Mục 1 mà trả lời.', graded: false,
     qs: [
       { q: 'Đứng ngay SAU m (đi xuống) là ...', ans: 'dm', exp: 'km→hm→dam→m→<b>dm</b>→cm→mm.', cat: 'Mèo quên: đi xuống là bậc thấp hơn!' },
       { q: 'Đứng ngay TRƯỚC m (đi lên) là ...', ans: 'dam', exp: 'Trước m là <b>dam</b>.' },
@@ -2343,7 +1738,7 @@ var LEVELS = {
     qs: [
       { q: 'Dây 5 m và dây 30 dm. Cả hai dài … cm', ans: 800, exp: '5 m = 500 cm, 30 dm = 300 cm → <b>800</b>.', parts: [{ val: 5, unit: 'm' }, { val: 30, unit: 'dm' }], target: 'cm' },
       { q: 'Gạo 5 yến, đường 3 tạ. Cả hai nặng … kg', ans: 350, exp: '5 yến = 50 kg, 3 tạ = 300 kg → <b>350</b>.', parts: [{ val: 5, unit: 'yen' }, { val: 3, unit: 'ta' }], target: 'kg' },
-      { q: '2 giờ = … phút', ans: 120, exp: '1 giờ = 60 phút → 2 × 60 = <b>120</b>. Thời gian KHÔNG ×10.', val: 120, manual: true, outLabel: 'phút', cat: 'Mèo thêm 1 số 0 thành 20 phút!' },
+      { q: '2 giờ = … phút', ans: 120, exp: '1 giờ = 60 phút → 2 × 60 = <b>120</b>. Thời gian KHÔNG ×10.', val: 120, manual: true, outLabel: 'phút', ngoaiThang: { tu: 'giờ', den: 'phút', nhip: '×60' }, cat: 'Mèo thêm 1 số 0 thành 20 phút!' },
       { q: 'Sân 4 m² = … dm²', ans: 400, exp: 'Diện tích ×100 mỗi bậc → <b>400</b>.', parts: [{ val: 4, unit: 'm2' }], target: 'dm2' }
     ] }
 };
@@ -2511,6 +1906,7 @@ function renderLevel(l) {
     })(ins[x]);
   }
   renderSubmitBar();
+  veMinhHoa(c);
 }
 /* NHALOC: đơn vị → {fam, i} để vẽ lại SƠ ĐỒ BƯỚC NHẢY y như bảng bé vừa tự vẽ ở Mục 1.
    Mọi câu luyện tập đều kèm sơ đồ này: đúng ⇒ khung xanh, sai ⇒ khung đỏ chỉ chỗ vấp. */
@@ -2518,33 +1914,108 @@ var NHALOC = {};
 Object.keys(UFAM).forEach(function (key) {
   UFAM[key].units.forEach(function (x, i) { if (!NHALOC[x.k]) NHALOC[x.k] = { fam: key, i: i }; });
 });
-function soDoNhay(qq, loai) {
-  if (!qq.parts || !qq.target) return '';
-  var dap = NHALOC[qq.target], legs = [], i;
-  if (!dap) return '';
-  for (i = 0; i < qq.parts.length; i++) {
-    var p = qq.parts[i], a = NHALOC[p.unit];
-    if (!a || a.fam !== dap.fam) return '';          // ngoài thang (ha, km², giờ…) — không có cú nhảy để vẽ
-    legs.push({ ten: fmt(p.val) + ' ' + UFAM[a.fam].units[a.i].label, fam: a.fam, tu: a.i, den: dap.i });
+function donViTrong(chu) {
+  var t = ' ' + String(chu).toLowerCase() + ' ', keys = Object.keys(NHALOC).sort(function (a, b) {
+    return b.length - a.length;
+  }), i;
+  for (i = 0; i < keys.length; i++) {
+    var re = new RegExp('[^a-z0-9]' + keys[i].replace(/[^a-z0-9]/g, '\\$&') + '[^a-z0-9]');
+    if (re.test(t)) return NHALOC[keys[i]];
   }
-  if (!legs.length) return '';
+  return null;
+}
+/* MỘT CHÂN NHẢY của câu = các cột bé đi qua theo đúng thứ tự bay + số cú nhảy.
+   Câu ghi nhớ tên đơn vị không có lời đề nào để nhảy: nguồn tìm trong chữ của đề,
+   không tìm được thì dựng cả cái thang và đánh dấu cột đáp số (0 bước — chỉ nhìn). */
+function chanNhay(qq) {
+  var dap = qq.target ? NHALOC[qq.target] : null, out = [], i;
+  if (qq.parts && dap) {
+    for (i = 0; i < qq.parts.length; i++) {
+      var p = qq.parts[i], a = NHALOC[p.unit];
+      if (!a || a.fam !== dap.fam) return [];
+      out.push({ ten: fmt(p.val) + ' ' + UFAM[a.fam].units[a.i].label, fam: a.fam, tu: a.i, den: dap.i });
+    }
+    return out;
+  }
+  if (!qq.parts && !qq.manual) {
+    var dich = NHALOC[normVal(qq.ans)];
+    if (dich) {
+      var nguon = donViTrong(qq.q);
+      return [{ ten: qq.q, fam: dich.fam, den: dich.i,
+        tu: nguon && nguon.fam === dich.fam ? nguon.i : -1 }];
+    }
+  }
+  return [];
+}
+function cotCua(L) {
+  var U = UFAM[L.fam].units, ds = [], i, huong;
+  if (L.tu < 0) { for (i = 0; i < U.length; i++) ds.push(i); return ds; }
+  huong = L.den >= L.tu ? 1 : -1;
+  for (i = L.tu; huong > 0 ? i <= L.den : i >= L.den; i += huong) ds.push(i);
+  return ds;
+}
+function bangMinhHoa(L) {
+  var U = UFAM[L.fam].units, ds = cotCua(L), buoc = L.tu < 0 ? 0 : ds.length - 1, h = '', i;
+  for (i = 0; i < ds.length; i++)
+    h += '<span class="nh-cot' + (i === 0 && buoc ? ' dau' : '') + (ds[i] === L.den ? ' den' : '') + '">' +
+      '<b>' + U[ds[i]].label + '</b><small>' + U[ds[i]].name + '</small></span>';
+  var dem = buoc ? 'Nhảy ' + buoc + ' bước · đáp số ở cột ' + U[L.den].label
+                 : 'Nhảy 0 bước · cột ' + U[L.den].label + ' nằm ngay trên thang';
+  return '<div class="nh-leg" data-fam="' + L.fam + '" data-nhay="' + buoc + '"' + (L.tu < 0 ? ' data-ca-thang="1"' : '') + '>' +
+    '<em>' + L.ten + '</em>' +
+    '<div class="nh-bang"><div class="nh-ho"><svg class="nh-lo" aria-hidden="true"></svg></div>' +
+    '<div class="nh-cots">' + h + '</div></div>' +
+    '<div><span class="dem-buoc">' + dem + '</span></div></div>';
+}
+/* Cung vẽ bằng tọa độ điểm ảnh nên phải vẽ SAU khi bảng đã nằm trên trang —
+   giống hệt cách Mục 1 vẽ, dùng chung `veCung` / `baoRong` / `veEch`. */
+function veMinhHoa(can) {
+  var cots, lo, hang, n, j, leg;
+  (can || document).querySelectorAll('.nh-leg').forEach(function (l) {
+    lo = l.querySelector('.nh-lo'); hang = l.querySelector('.nh-cots');
+    if (!lo || !hang) return;
+    while (lo.firstChild) lo.removeChild(lo.firstChild);
+    cots = hang.querySelectorAll('.nh-cot');
+    n = Number(l.getAttribute('data-nhay'));
+    if (l.getAttribute('data-ngoai')) {
+      baoRong(lo, hang);
+      veCung(lo, hang, cots[0], cots[1], l.getAttribute('data-ngoai'), true);
+      return;
+    }
+    /* dải cung luôn được cấp bề rộng bằng bảng, kể cả bảng 0 bước (chỉ nhìn cột) —
+       không thì dải 300px mặc định nằm le te dưới bảng 7 cột. */
+    baoRong(lo, hang);
+    if (!n || cots.length < n + 1) return;
+    for (j = 0; j < n; j++) veCung(lo, hang, cots[j], cots[j + 1], j + 1, false);
+    veEch(lo, hang, cots[n]);
+  });
+}
+function ngoaiThang(qq) {
+  var g = qq.ngoaiThang;
+  return '<div class="nh-leg" data-fam="" data-nhay="0" data-ngoai="' + g.nhip + '">' +
+    '<em>' + qq.q + '</em>' +
+    '<div class="nh-bang"><div class="nh-ho"><svg class="nh-lo" aria-hidden="true"></svg></div>' +
+    '<div class="nh-cots"><span class="nh-cot dau"><b>' + g.tu + '</b><small>nhịp 60</small></span>' +
+    '<span class="nh-cot den"><b>' + g.den + '</b><small>nhịp 60</small></span></div></div>' +
+    '<div><span class="dem-buoc ngoai">Ngoài thang ×10 · nhảy thêm bớt 0 không được</span></div></div>';
+}
+function soDoNhay(qq, loai) {
+  var legs = chanNhay(qq), i;
+  if (!legs.length) return qq.manual && qq.ngoaiThang
+    ? '<div class="nh-mini' + (loai === 'sai' ? ' sai' : '') + '">' +
+      '<h5>🐸 BẢNG MINH HOẠ — như em vẽ ở Mục 1</h5>' + ngoaiThang(qq) + '</div>' : '';
   var slots = UFAM[legs[0].fam].slots;
   var h = '<div class="nh-mini' + (loai === 'sai' ? ' sai' : '') + '">' +
-    '<h5>🐸 SƠ ĐỒ BƯỚC NHẢY — như em vẽ ở Mục 1</h5>';
+    '<h5>🐸 BẢNG MINH HOẠ — như em vẽ ở Mục 1</h5>';
   legs.forEach(function (L) {
-    var U = UFAM[L.fam].units, huong = L.den >= L.tu ? 1 : -1,
-        n = Math.abs(L.den - L.tu), dem = 0,
-        row = '<div class="nh-mini-row">', i;
-    for (i = L.tu; huong > 0 ? i <= L.den : i >= L.den; i += huong) {
-      row += '<span class="c' + (i === L.tu ? ' dau' : '') + (i === L.den ? ' den' : '') + '">' + U[i].label + '</span>';
-      if (i !== L.den) { dem++; row += '<i>' + (huong > 0 ? '→' : '←') + '<b>' + dem + '</b></i>'; }
-    }
-    row += '</div>';
-    var chu = n === 0
-      ? 'Số này <b>đã đứng ở cột đích</b> ' + U[L.den].label + ' — khỏi nhảy.'
-      : 'Đi <b>' + (huong > 0 ? 'xuống ' : 'lên ') + n + ' cột</b> ⇒ ' + (huong > 0 ? 'viết thêm ' : 'xoá ') +
-        '<b>' + (n * slots) + ' chữ số 0</b> — thực chất là <b>' + (huong > 0 ? '×' : '÷') + fmt(Math.pow(10, n * slots)) + '</b>.';
-    h += '<div class="nh-leg"><em>' + L.ten + '</em>' + row + '<p>' + chu + '</p></div>';
+    var U = UFAM[L.fam].units, huong = L.den >= L.tu ? 1 : -1, n = Math.abs(L.den - L.tu);
+    var chu = L.tu < 0
+      ? 'Cột <b>' + U[L.den].label + '</b> ' + U[L.den].name + ' nằm ngay trên thang — nhìn thôi, chưa nhảy.'
+      : n === 0
+        ? 'Số này <b>đã đứng ở cột đích</b> ' + U[L.den].label + ' — khỏi nhảy.'
+        : 'Đi <b>' + (huong > 0 ? 'xuống ' : 'lên ') + n + ' cột</b> ⇒ ' + (huong > 0 ? 'viết thêm ' : 'xoá ') +
+          '<b>' + (n * slots) + ' chữ số 0</b> — thực chất là <b>' + (huong > 0 ? '×' : '÷') + fmt(Math.pow(10, n * slots)) + '</b>.';
+    h += bangMinhHoa(L) + '<p>' + chu + '</p>';
   });
   if (legs.length > 1) h += '<p>Rồi <b>cộng lại</b> — chỉ cộng được khi hai số đã đứng CÙNG MỘT cột.</p>';
   return h + '</div>';
@@ -2704,7 +2175,7 @@ function hienBaoCao(rec) {
     dongCaps +
     (rec.wrong.length ? '<p style="font-weight:900;margin:8px 0 4px">Câu sai:</p><ul>' + rec.wrong.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'
       : '<p style="color:var(--green);font-weight:900">Tuyệt vời — đúng cả 16 câu!</p>') +
-    '<p style="margin-top:8px;font-weight:800">' + (rec.pct >= 85 ? 'Em nắm chắc thang 10 và thang 100 rồi.' : 'Xem lại Mục 4 rồi làm lại lần sau nhé.') + '</p>' +
+    '<p style="margin-top:8px;font-weight:800">' + (rec.pct >= 85 ? 'Em nắm chắc thang 10 và thang 100 rồi.' : 'Xem lại cái thang ở Mục 1 rồi làm lại lần sau nhé.') + '</p>' +
     '<p id="send-status"></p>' +
     '<p style="margin-top:12px"><button class="btn" id="doi-ban">Ghi tên bạn khác</button></p></div>';
   document.getElementById('doi-ban').onclick = function () {
@@ -2789,7 +2260,7 @@ var PURE = {
   '7-0': 800, '7-1': 350, '7-2': 120, '7-3': 400
 };
 function selfTest() {
-  var err = [], n = 0;
+  var err = [], n = 0, luatFlow = 0;
   Object.keys(LEVELS).forEach(function (l) {
     LEVELS[l].qs.forEach(function (qq, i) {
       n++;
@@ -2845,22 +2316,37 @@ function selfTest() {
       }
     }
   });
-  /* Mục 5: số ô vẽ trong chuỗi phải đúng bằng kết quả máy đổi, từng bậc một */
-  var chains = 0;
-  SAMPLES.forEach(function (s, i) {
-    chains++;
-    var ch = chainOf(s.bigUnit, s.target), v = s.bigVal, name = sampleTitle(s);
-    for (var j = 0; j < ch.links.length; j++) {
-      var f = ch.links[j];
-      if (f !== 10 && f !== 100) err.push('Chuỗi "' + name + '" có bậc ×' + f + ' — không có cỡ ô nào vẽ được');
-      v = v * f;
-    }
-    var big = quiTo(s.target, [{ val: s.bigVal, unit: s.bigUnit }]);
-    if (v !== big) err.push('Chuỗi "' + name + '" ra ' + v + ' nhưng máy đổi ra ' + big);
-    if (s.smallUnit !== s.target) err.push('Mẫu "' + name + '": phần nhỏ chưa cùng đơn vị đích');
-    var tot = quiTo(s.target, [{ val: s.bigVal, unit: s.bigUnit }, { val: s.smallVal, unit: s.smallUnit }]);
-    if (big + s.smallVal !== tot) err.push('Mẫu "' + name + '": gộp ra ' + tot + ' khác ' + big + ' + ' + s.smallVal);
+  /* Số đo kép phải đổi được TRÊN CHÍNH CÁI THANG: nhảy phần lớn xuống cột đích bằng
+     fillRow, phần nhỏ đã đứng ở cột đích, cộng lại phải khớp máy đổi. */
+  var kepRows = 0;
+  EX1.forEach(function (e) {
+    if (!e.kep) return;
+    kepRows++;
+    var U = UFAM[e.fam].units, slots = UFAM[e.fam].slots, ten = chipLabel(e);
+    var r = fillRow(e.v, e.from, e.to, slots);
+    var mayLon = quiTo(U[e.to].k, [{ val: Number(e.v), unit: U[e.from].k }]);
+    if (!r.exact) err.push('Đề kép "' + ten + '": nhảy trên thang không ra số chẵn');
+    else if (Number(r.answer) !== mayLon)
+      err.push('Đề kép "' + ten + '": thang ra ' + r.answer + ' nhưng máy đổi ra ' + mayLon);
+    if (e.kep.unit !== U[e.to].k)
+      err.push('Đề kép "' + ten + '": phần nhỏ đứng ở ' + e.kep.unit + ' nhưng cột đích là ' + U[e.to].k);
+    var tongMay = quiTo(U[e.to].k, [{ val: Number(e.v), unit: U[e.from].k }, { val: e.kep.v, unit: e.kep.unit }]);
+    if (mayLon + e.kep.v !== tongMay)
+      err.push('Đề kép "' + ten + '": cộng ra ' + (mayLon + e.kep.v) + ' nhưng máy đổi ra ' + tongMay);
   });
+  /* MỘT FLOW cho cả bài: đúng một lược đồ cung nhảy, đúng hai chiều, đúng một danh sách đề. */
+  luatFlow++;
+  if (document.querySelectorAll('#flow-stage svg').length !== 1) err.push('Flow phải có đúng 1 lược đồ cung nhảy');
+  var chieu = document.querySelectorAll('#flow-dir .demo');
+  if (chieu.length !== 2) err.push('Công tắc chiều phải có đúng 2 nút (xuôi · ngược), đang có ' + chieu.length);
+  if (document.querySelectorAll('#tabs-1 .demo').length !== EX1.length)
+    err.push('Danh sách đề trong HTML có ' + document.querySelectorAll('#tabs-1 .demo').length +
+      ' nút, lệch EX1 (' + EX1.length + ')');
+  var demXuong = 0, demNguoc = 0;
+  EX1.forEach(function (e) { if (e.to >= e.from) demXuong++; else demNguoc++; });
+  if (demXuong < 1 || demNguoc < 1) err.push('Bộ đề phải có cả chiều xuôi lẫn chiều ngược');
+  if (document.querySelectorAll('section.card').length !== 2)
+    err.push('Cả bài phải còn 2 mục (thang + luyện tập), đang có ' + document.querySelectorAll('section.card').length);
   /* Mục 1 là bảng BÉ TỰ VẼ: mở trang lên phải trắng, không ô nào có chữ số trước,
      và đủ đồ nghề (nút nhảy / hoàn tác / làm lại / cô làm mẫu / bộ đếm / dải vẽ cung). */
   var bn = document.querySelectorAll('#u-tables .bn-card');
@@ -2875,17 +2361,34 @@ function selfTest() {
       .forEach(function (h) { if (!c.querySelector(h)) err.push('Bảng ' + key + ' thiếu ' + h); });
     if (!c.querySelector('[data-chi-dan]').hidden) err.push('Bảng ' + key + ' mở sẵn bảng chỉ dẫn khi bé chưa làm');
   });
-  /* Sơ đồ bước nhảy kèm phản hồi từng câu: số cột phải khớp thang, cộng các nhánh phải ra đáp số. */
-  var soSoDo = 0;
+  /* BẢNG MINH HOẠ kèm phản hồi từng câu: LÚC NÀO CŨNG có một bảng trên thang, số bước đúng bằng
+     số cột đi qua, và TRONG BẢNG không được ghi "chữ số 0" — hình chỉ vẽ vòng cung + đếm bước,
+     con số 0 để ở dòng giải thích bên dưới. Câu ngoài thang phải ra bảng CẤM nhảy, không được vẽ cung ×10. */
+  var soSoDo = 0, soBang = 0, soCauBang = 0;
   Object.keys(LEVELS).forEach(function (l) {
     LEVELS[l].qs.forEach(function (qq, i) {
       var k = l + '-' + i, dich = NHALOC[qq.target], h = soDoNhay(qq, 'ok');
-      var trenThang = !!(qq.parts && !qq.manual && dich && qq.parts.every(function (p) {
-        var a = NHALOC[p.unit]; return a && a.fam === dich.fam;
-      }));
-      if (!trenThang) { if (h) err.push('Câu ' + k + ' ngoài thang ×10/×100 mà vẫn vẽ sơ đồ nhảy'); return; }
-      if (!h) { err.push('Câu ' + k + ' thiếu sơ đồ bước nhảy trong phản hồi'); return; }
-      soSoDo++;
+      var tach = h.split('class="nh-leg"').slice(1);
+      if (!tach.length) { err.push('Câu ' + k + ' không có bảng minh hoạ — câu nào chấm xong cũng phải thấy cái thang'); return; }
+      soCauBang++; soBang += tach.length;
+      tach.forEach(function (b) {
+        var body = b.split('<p>')[0];
+        if (/chữ số 0/.test(body)) err.push('Câu ' + k + ': bảng minh hoạ ghi luôn chữ số 0 — hình chỉ được có cung + số bước');
+        var n = Number((/data-nhay="(\d+)"/.exec(body) || [])[1]);
+        var cot = (body.match(/class="nh-cot[" ]/g) || []).length;
+        var fam = (/data-fam="([^"]*)"/.exec(body) || [])[1];
+        if (/data-ngoai=/.test(body)) {
+          if (n !== 0) err.push('Câu ' + k + ': câu ngoài thang mà bảng vẫn đếm bước nhảy');
+          if (!/Ngoài thang/.test(body)) err.push('Câu ' + k + ': bảng ngoài thang thiếu lời cấm nhảy');
+        } else if (/data-ca-thang=/.test(body)) {
+          /* câu ghi nhớ tên đơn vị: dựng nguyên cái thang, 0 bước, chỉ đánh dấu cột đích */
+          if (n !== 0 || cot !== (UFAM[fam] ? UFAM[fam].units.length : cot))
+            err.push('Câu ' + k + ': bảng "cả thang" phải 0 bước và đủ ' + (UFAM[fam] || {}).units.length + ' cột, đang có ' + cot + ' cột / ' + n + ' bước');
+          if (!/Nhảy 0 bước/.test(body)) err.push('Câu ' + k + ': bảng cả thang thiếu lời "Nhảy 0 bước"');
+        } else if (cot !== n + 1)
+          err.push('Câu ' + k + ': bảng có ' + cot + ' cột nhưng ghi Nhảy ' + n + ' bước — cung và cột lệch nhau');
+      });
+      if (!qq.parts || qq.manual) return;
       var slots = UFAM[dich.fam].slots, tong = 0;
       qq.parts.forEach(function (p) {
         var a = NHALOC[p.unit], n = Math.abs(dich.i - a.i);
@@ -2895,8 +2398,11 @@ function selfTest() {
       });
       if (Math.abs(tong - Number(String(qq.ans).replace(/\s/g, ''))) > 1e-9)
         err.push('Câu ' + k + ': sơ đồ nhảy cộng ra ' + tong + ' nhưng máy chấm ' + qq.ans);
+      soSoDo++;
     });
   });
+  luatFlow++;
+  if (soCauBang !== n) err.push('Phải có bảng minh hoạ cho đủ ' + n + ' câu, đang có ' + soCauBang + ' câu');
   /* NỐI BẢNG ĐIỂM + NỘP THEO TỪNG CẤP — máy tự kiểm, không có nghĩa là chạy bài. */
   var luatNop = 0;
   luatNop++;
@@ -2964,8 +2470,9 @@ function selfTest() {
   }
   box.classList.add('hidden');
   foot.textContent = 'Tự kiểm: ' + n + '/' + n + ' đáp số khớp · ' + pairs10 + ' cặp ×10 · ' +
-    pairs100 + ' cặp ×100 · ' + zeroRows + ' ô bảng Mục 1 · ' + chains + ' chuỗi Mục 5 · ' +
-    soSoDo + '/' + n + ' câu có sơ đồ bước nhảy · ' + luatNop + ' luật nộp theo cấp · trang chạy ổn';
+    pairs100 + ' cặp ×100 · ' + zeroRows + ' ô bảng nhảy · ' + kepRows + ' đề kép trên thang · ' +
+    luatFlow + ' luật một flow · ' +
+    soSoDo + '/' + n + ' câu đổi đơn vị có chuỗi nhảy · ' + soCauBang + '/' + n + ' câu có bảng minh hoạ vòng cung · ' + luatNop + ' luật nộp theo cấp · trang chạy ổn';
   return true;
 }
 /* Mở lại bài dở: trang không lưu gì cả thì điện thoại giải phóng tab giữa cấp là mất trắng

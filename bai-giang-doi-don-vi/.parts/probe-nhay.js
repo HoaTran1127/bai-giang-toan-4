@@ -16,6 +16,9 @@
      L11 MỌI câu luyện tập có hai đơn vị trên thang phải kèm sơ đồ bước nhảy trong
          phản hồi — số mũi tên == số cột thật, số 0 ghi trong sơ đồ == bậc ×10/×100,
          và cộng các nhánh theo sơ đồ phải ra đúng đáp số máy chấm.
+     L14 bảng minh hoạ phải DỰNG THẬT trên trang: chưa bấm "Kiểm tra" thì chưa có, bấm xong
+         thì đủ cung cho từng cú nhảy, cung mũi đúng giữa hai cột (đo bằng điểm ảnh),
+         dải cung không hẹp hơn bảng, và TRONG bảng không có chữ "chữ số 0".
    Chạy:  node bai-giang-doi-don-vi/.parts/probe-nhay.js
    Exit 0 = mọi luật đều giữ. */
 const D = require("./dung-chung.js");
@@ -402,7 +405,11 @@ window.addEventListener("load", function () {
   /* ================= 9 · CHỌN ĐỀ BẢNG TAB ================= */
   T(function () {
     var tabs = document.querySelectorAll("#tabs-1 .demo");
-    chk(tabs.length === 5, "Mục 1 phải có 5 đề mẫu (3 xuống + 2 ngược), hiện có " + tabs.length);
+    var xuoi = 0, nguoc = 0, kepDe = 0;
+    EX1.forEach(function (e) { if (e.to >= e.from) xuoi++; else nguoc++; if (e.kep) kepDe++; });
+    chk(tabs.length === EX1.length, "Danh sách đề in ra " + tabs.length + " nút, lệch EX1 (" + EX1.length + ")");
+    chk(xuoi >= 1 && nguoc >= 1, "Bộ đề phải có cả chiều xuôi lẫn chiều ngược (xuôi " + xuoi + " · ngược " + nguoc + ")");
+    chk(kepDe >= 4, "Số đo kép phải có >= 4 đề chạy trên chính cái thang, đang có " + kepDe);
     var dem = 0;
     for (var j = 0; j < tabs.length; j++) { tabs[j].click(); dem++; }
     chk(document.querySelectorAll("#tabs-1 .demo.active").length === 1, "Hai tab cùng active");
@@ -493,9 +500,9 @@ window.addEventListener("load", function () {
     chk(tinh("mass").buoc === 0 && !tinh("mass").xong, "Chọn đề mới mà bảng chưa về 0 bước");
   });
 
-  /* ================= 13 · MỌI CÂU LUYỆN TẬP PHẢI KÈM SƠ ĐỒ BƯỚC NHẢY ================= */
+  /* ================= 13 · MỌI CÂU LUYỆN TẬP PHẢI KÈM BẢNG MINH HOẠ TRÊN THANG ================= */
   T(function () {
-    var tmp = document.createElement("div"), so = 0, coSoDo = 0;
+    var tmp = document.createElement("div"), so = 0, coSoDo = 0, coBang = 0;
     Object.keys(LEVELS).forEach(function (l) {
       LEVELS[l].qs.forEach(function (qq, i) {
         so++;
@@ -507,34 +514,239 @@ window.addEventListener("load", function () {
         ["ok", "sai"].forEach(function (loai) {
           tmp.innerHTML = feedbackHtml(qq, { ok: loai === "ok", val: "999999" });
           var m = tmp.querySelector(".nh-mini");
-          if (!trenThang) { chk(!m, "L11 ✗ " + ten + " không nằm trên thang ×10/×100 mà vẫn vẽ sơ đồ nhảy — bé sẽ đòi đếm bậc"); return; }
-          chk(!!m, "L11 ✗ " + ten + " có hai đơn vị trên thang mà phản hồi KHÔNG kèm sơ đồ bước nhảy");
+          chk(!!m, "L11 ✗ " + ten + " chấm xong mà KHÔNG có bảng minh hoạ — lúc nào bé cũng phải thấy cái thang");
           if (!m) return;
-          chk((loai === "sai") === m.classList.contains("sai"), "L6 ✗ " + ten + ": khung sơ đồ không đổi màu theo đúng/sai");
-          if (loai !== "ok") return;
+          coBang++;
+          chk((loai === "sai") === m.classList.contains("sai"), "L6 ✗ " + ten + ": khung bảng không đổi màu theo đúng/sai");
+          var legs = m.querySelectorAll(".nh-leg");
+          chk(legs.length >= 1, "L11 ✗ " + ten + ": bảng minh hoạ không dựng chân nhảy nào");
+          legs.forEach(function (hang) {
+            var cot = hang.querySelectorAll(".nh-cot").length,
+                nhay = Number(hang.getAttribute("data-nhay")),
+                ngoai = hang.hasAttribute("data-ngoai"),
+                chip = hang.querySelector(".dem-buoc").textContent;
+            var caThang = hang.hasAttribute("data-ca-thang");
+            chk(nhay === (ngoai || caThang ? 0 : cot - 1),
+              "L11 ✗ " + ten + ": bảng có " + cot + " cột nhưng ghi Nhảy " + nhay + " bước");
+            if (caThang) chk(cot === UFAM[hang.getAttribute("data-fam")].units.length,
+              "L11 ✗ " + ten + ": bảng 'cả thang' mà chỉ dựng " + cot + " cột");
+            chk(chip.indexOf("chữ số 0") < 0, "L11 ✗ " + ten + ": bảng đếm bước còn ghi chữ số 0 — hình chỉ được có cung + số bước");
+            if (ngoai) { chk(/Ngoài thang/.test(chip), "L11 ✗ " + ten + ": câu ngoài thang mà bảng không cấm đếm bước (" + chip + ")"); return; }
+            chk(nhay ? chip.indexOf("Nhảy " + nhay + " bước") === 0 : /Nhảy 0 bước/.test(chip),
+              "L11 ✗ " + ten + ": chip đếm bước không khớp số cột (" + chip + ")");
+          });
+          if (loai !== "ok" || !trenThang) return;
           coSoDo++;
           var slots = UFAM[dich.fam].slots, nh = 0, tong = 0;
           qq.parts.forEach(function (p, j) {
             var hang = m.querySelectorAll(".nh-leg")[j], a = NHALOC[p.unit];
-            chk(!!hang, "L11 ✗ " + ten + ": thiếu nhánh sơ đồ của " + p.unit);
+            chk(!!hang, "L11 ✗ " + ten + ": thiếu nhánh bảng của " + p.unit);
             if (!hang) return;
-            var mui = hang.querySelectorAll(".nh-mini-row i").length;
-            chk(mui === Math.abs(dich.i - a.i), "L11 ✗ " + ten + ": nhánh " + p.unit + " vẽ " + mui + " mũi tên, thang thật là " + Math.abs(dich.i - a.i) + " cột");
-            var chu = hang.querySelector("p").textContent;
+            var mui = Number(hang.getAttribute("data-nhay"));
+            chk(mui === Math.abs(dich.i - a.i), "L11 ✗ " + ten + ": nhánh " + p.unit + " đếm " + mui + " bước, thang thật là " + Math.abs(dich.i - a.i) + " cột");
+            var chu = hang.nextElementSibling.textContent;
             var so0 = Math.abs(dich.i - a.i) * slots;
-            if (so0) chk(chu.indexOf(so0 + " chữ số 0") >= 0, "L11 ✗ " + ten + ": sơ đồ không ghi đủ " + so0 + " chữ số 0 (" + chu + ")");
+            if (so0) chk(chu.indexOf(so0 + " chữ số 0") >= 0, "L11 ✗ " + ten + ": dòng giải thích không ghi đủ " + so0 + " chữ số 0 (" + chu + ")");
             nh += mui;
-            // đi xuống ⇒ ×10 mỗi cột, đi lên ⇒ ÷10 mỗi cột (sơ đồ vẽ mũi tên ngược)
+            // đi xuống ⇒ ×10 mỗi cột, đi lên ⇒ ÷10 mỗi cột (bảng vẽ cung ngược chiều)
             tong += Number(p.val) * Math.pow(10, (dich.i >= a.i ? 1 : -1) * mui * slots);
           });
-          chk(nh > 0, "L11 ✗ " + ten + ": sơ đồ không có cú nhảy nào");
-          chk(tong === Number(String(qq.ans).replace(/\s/g, "")),
-            "L11 ✗ " + ten + ": sơ đồ cộng ra " + tong + " nhưng máy chấm đáp số " + qq.ans);
+          chk(nh > 0, "L11 ✗ " + ten + ": bảng không có cú nhảy nào");
+          chk(tong === Number(String(qq.ans).replace(/\\s/g, "")),
+            "L11 ✗ " + ten + ": bảng cộng ra " + tong + " nhưng máy chấm đáp số " + qq.ans);
         });
       });
     });
-    KQ.soCau = so; KQ.coSoDo = coSoDo;
+    KQ.soCau = so; KQ.coSoDo = coSoDo; KQ.coBang = coBang;
   });
+
+  /* ================= 14 · MỘT FLOW — LƯỢC ĐỒ DUY NHẤT, HAI CHIỀU ================= */
+  T(function () {
+    chk(document.querySelectorAll("section.card").length === 2,
+      "L12 ✗ Cả bài phải còn 2 mục (cái thang + luyện tập), đang có " + document.querySelectorAll("section.card").length);
+    chk(document.querySelectorAll("#flow-stage svg").length === 1,
+      "L12 ✗ Phải có ĐÚNG 1 lược đồ cung nhảy cho cả bài, đang có " + document.querySelectorAll("#flow-stage svg").length);
+    chk(document.querySelectorAll("#flow-dir .demo").length === 2,
+      "L12 ✗ Công tắc chiều phải có đúng 2 nút (xuôi · ngược)");
+  });
+  T(function () {
+    document.querySelectorAll("#flow-dir .demo")[1].click();
+    var svg = document.querySelector("#flow-stage svg");
+    var nhat = [].slice.call(svg.querySelectorAll("text")).filter(function (t) { return /÷10|×10/.test(t.textContent); })
+      .map(function (t) { return t.textContent; }).join(",");
+    chk(nhat === "÷10,÷10,÷10", "L12 ✗ Bấm chiều ngược mà nhãn không thành ÷10 cả ba bậc: " + nhat);
+    var duong = svg.querySelector("animateMotion").getAttribute("path");
+    chk(/^M745,288/.test(duong), "L12 ✗ Chiều ngược mà ếch vẫn bay từ km xuống: " + duong.slice(0, 34));
+    var cap = document.getElementById("flow-cap").textContent;
+    chk(/bớt/.test(cap), "L12 ✗ Chú thích chiều ngược không nói BỚT: " + cap.slice(0, 60));
+    KQ.flowNguoc = nhat + " · " + duong.slice(0, 12) + " · " + cap.slice(0, 24);
+  });
+  T(function () {
+    document.querySelectorAll("#flow-dir .demo")[0].click();
+    var svg = document.querySelector("#flow-stage svg");
+    var nhat = [].slice.call(svg.querySelectorAll("text")).filter(function (t) { return /÷10|×10/.test(t.textContent); })
+      .map(function (t) { return t.textContent; }).join(",");
+    chk(nhat === "×10,×10,×10", "L12 ✗ Về chiều xuôi mà nhãn không thành ×10: " + nhat);
+    var duong = svg.querySelector("animateMotion").getAttribute("path");
+    chk(/^M155,288/.test(duong), "L12 ✗ Chiều xuôi mà ếch bay ngược: " + duong.slice(0, 34));
+    chk(/thêm/.test(document.getElementById("flow-cap").textContent), "L12 ✗ Chú thích chiều xuôi không nói THÊM");
+    /* cung không được vẽ tràn ra ngoài thang ở cả hai chiều */
+    var so = duong.split(/[^0-9.]+/).filter(function (x) { return x !== ""; }).map(Number);
+    for (var j = 0; j < so.length; j += 2)
+      chk(so[j] >= 25 && so[j] <= 875, "L12 ✗ Cung vẽ ra ngoài thang tại x=" + so[j]);
+  });
+
+  /* ================= 15 · SỐ ĐO KÉP ĐI TRÊN CHÍNH CÁI THANG ================= */
+  function chayKep(i) {
+    var e = EX1[i], tong = Math.abs(e.to - e.from), mui = e.to >= e.from ? 1 : -1, vi = e.from, n;
+    T(function () { document.querySelectorAll("#tabs-1 .demo")[i].click(); });
+    T(function () { dat(e.fam, e.from, "bam"); });
+    for (n = 1; n <= tong; n++) {
+      (function (den) { T(function () { hayNhay(e.fam, den, "bam"); }); })(vi + n * mui);
+    }
+    T(function () {
+      var k = card(e.fam).querySelector("[data-kep]");
+      var may = quiTo(U(e.fam)[e.to].k, [{ val: Number(e.v), unit: U(e.fam)[e.from].k }]);
+      var noi = k.textContent.replace(/\\s+/g, " ").trim();
+      chk(out(e.fam) === dapCua(e.fam, e.v, e.from, e.to),
+        "L13 ✗ " + chipLabel(e) + ": thang ra [" + out(e.fam) + "] thay vì [" + dapCua(e.fam, e.v, e.from, e.to) + "]");
+      chk(!k.hidden, "L13 ✗ " + chipLabel(e) + ": nhảy xong mà dòng cộng vẫn ẩn — bé không biết cộng phần nhỏ");
+      chk(noi.indexOf(fmt(may + e.kep.v)) >= 0,
+        "L13 ✗ " + chipLabel(e) + ": dòng cộng không ra " + fmt(may + e.kep.v) + " (" + noi + ")");
+      chk(noi.indexOf(labelOf(e.kep.unit)) >= 0, "L13 ✗ " + chipLabel(e) + ": dòng cộng thiếu tên đơn vị phần nhỏ (" + noi + ")");
+      chk(tinh(e.fam).sai === 0, "L13 ✗ " + chipLabel(e) + ": chạy sạch mà sổ sai có " + tinh(e.fam).sai + " chỗ");
+      KQ.kep = (KQ.kep || []).concat([chipLabel(e) + " → " + noi]);
+    }, 400);
+  }
+  [5, 6, 7, 8].forEach(chayKep);
+  T(function () {
+    /* đề thường thì dòng cộng phải ẨN — không được gợi ý phép cộng cho bé */
+    document.querySelectorAll("#tabs-1 .demo")[0].click();
+    dat("len", 0, "bam");
+    hayNhay("len", 1, "bam");
+  });
+  T(function () {
+    chk(card("len").querySelector("[data-kep]").hidden, "L13 ✗ Đề thường mà dòng cộng hiện ra — bé tưởng phải cộng thêm");
+    chk(tinh("len").kep === false, "L13 ✗ Chọn đề thường mà máy vẫn giữ phần nhỏ của đề kép");
+  }, 400);
+
+  /* ================= 16 · BẢNG MINH HOẠ DỰNG THẬT: BẤM "Kiểm tra" MỚI CÓ, CUNG VẼ ĐỦ BƯỚC =================
+     §13 dựng HTML ra một khung TẠM nên chưa có bề rộng thật — cung vẽ bằng tọa độ điểm ảnh
+     thì phải đo trên trang sống. Ở đây bé THẬT: bấm Kiểm tra từng câu của cả 7 cấp, rồi đếm
+     vòng cung có thật trong SVG, đối chiếu với con số in trên chip. */
+  T(function () {
+    HTMLFormElement.prototype.submit = function () {};   // cửa này không được gửi bảng điểm
+    nopCap = function () {};
+    document.getElementById("name-gate").classList.add("hidden");
+    document.getElementById("practice-wrap").classList.remove("hidden");
+    runState = { key: "qc", label: "QC", anh: "", attempts: {} };
+    submitted = false; curLevel = 1;
+  });
+
+  function cungCua(leg) { return leg.querySelectorAll(".nh-lo g"); }
+  function soNhay(leg) { return Number(leg.getAttribute("data-nhay")); }
+
+  /* một cấp: đo lúc chưa bấm -> bấm đủ -> đo cung thật */
+  function doCau(Lv) {
+    var l = Object.keys(LEVELS).indexOf(Lv) + 1;
+    T(function () {
+      curLevel = +Lv; renderLevel(curLevel);
+      chk(document.querySelectorAll("#quiz-container .nh-mini").length === 0,
+        "L14 ✗ Cấp " + Lv + ": chưa bấm Kiểm tra mà bảng minh hoạ đã hiện — bé nhìn sẵn đáp án");
+    }, 120);
+    LEVELS[Lv].qs.forEach(function (qq, i) {
+      T(function () {
+        var k = qKey(+Lv, i), inp = document.getElementById("in-" + k);
+        chk(!!inp, "L14 ✗ Cấp " + Lv + "." + (i + 1) + ": không có ô trả lời");
+        if (!inp) return;
+        inp.value = String(qq.ans);
+        checkAnswer(k);
+      }, 120);
+    });
+    T(function () {
+      var dat = 0, cung = 0;
+      LEVELS[Lv].qs.forEach(function (qq, i) {
+        var k = qKey(+Lv, i), fb = document.getElementById("fb-" + k);
+        var ten = "câu " + Lv + "." + (i + 1);
+        var m = fb && fb.querySelector(".nh-mini");
+        chk(!!m, "L14 ✗ " + ten + ": bấm Kiểm tra xong mà trên trang KHÔNG có bảng minh hoạ");
+        if (!m) return;
+        dat++;
+        m.querySelectorAll(".nh-leg").forEach(function (leg) {
+          var n = soNhay(leg), lo = leg.querySelector(".nh-lo"), cots = leg.querySelector(".nh-cots");
+          var gc = cungCua(leg), R = lo.getBoundingClientRect(), W = R.width;
+          var ngoai = leg.hasAttribute("data-ngoai");
+          chk(gc.length === (ngoai || leg.hasAttribute("data-ca-thang") ? 0 : n) + (ngoai ? 1 : 0),
+            "L14 ✗ " + ten + ": chip ghi " + (ngoai ? "Ngoài thang" : "Nhảy " + n + " bước") +
+            " nhưng trang vẽ " + gc.length + " vòng cung");
+          chk(ngoai ? leg.querySelectorAll(".nh-cot").length === 2
+                    : (leg.hasAttribute("data-ca-thang")
+                        ? leg.querySelectorAll(".nh-cot").length === UFAM[leg.getAttribute("data-fam")].units.length
+                        : cots.querySelectorAll(".nh-cot").length === n + 1),
+            "L14 ✗ " + ten + ": bảng có " + cots.querySelectorAll(".nh-cot").length + " cột với " + n + " cú nhảy — không khớp cái thang");
+          chk(W >= cots.getBoundingClientRect().width - 2,
+            "L14 ✗ " + ten + ": dải cung chỉ " + Math.round(W) + "px trong khi bảng " + Math.round(cots.getBoundingClientRect().width) + "px — cung sẽ lệch cột");
+          var chu = leg.textContent;
+          chk(chu.indexOf("chữ số 0") < 0, "L14 ✗ " + ten + ": bảng in cả chữ số 0 — hình chỉ được có vòng cung + số bước");
+          var chip = leg.querySelector(".dem-buoc").textContent;
+          chk(ngoai ? chip.indexOf("Ngoài thang") === 0 : chip.indexOf("Nhảy " + n + " bước") === 0,
+            "L14 ✗ " + ten + ": chip đếm bước không khớp bảng (" + chip + ")");
+          /* cung phải nằm trọn trong dải và đầu-muối đúng giữa hai cột */
+          for (var j = 0; j < gc.length; j++) {
+            var p = gc[j].querySelector("path");
+            var x1 = Number(p.getAttribute("d").replace("M", "").split(",")[0]);
+            var phoi = p.getAttribute("d").split(" ");
+            var x2 = Number(phoi[2].split(",")[0]);
+            chk(x1 >= -1 && x1 <= W + 1 && x2 >= -1 && x2 <= W + 1,
+              "L14 ✗ " + ten + ": vòng cung " + (j + 1) + " vẽ ra ngoài dải (" + Math.round(x1) + " → " + Math.round(x2) + " / " + Math.round(W) + ")");
+            chk(gc[j].getAttribute("class") === (ngoai ? "sai" : "dung"),
+              "L14 ✗ " + ten + ": vòng cung không màu — bé không phân biệt được cú nhảy thật với chỗ bị cấm");
+            /* cung PHẢI mũi đúng giữa cột: đo bằng tọa độ điểm ảnh thật trên trang */
+            var ds = cots.querySelectorAll(".nh-cot");
+            if (ds.length < 2) continue;
+            var goc = lo.getBoundingClientRect().left;
+            var giua = function (o) { var r = o.getBoundingClientRect(); return r.left + r.width / 2; };
+            var d1 = Math.abs(x1 + goc - giua(ds[j]));
+            var d2 = Math.abs(x2 + goc - giua(ds[Math.min(j + 1, ds.length - 1)]));
+            KQ.lechCung = Math.max(KQ.lechCung || 0, d1, d2);
+            chk(d1 <= 2 && d2 <= 2,
+              "L14 ✗ " + ten + ": vòng cung " + (j + 1) + " không mũi đúng cột (" + d1.toFixed(1) + "px / " + d2.toFixed(1) + "px)");
+          }
+          if (!ngoai) {
+            var ech = lo.querySelectorAll("text.ech").length;
+            chk(n === 0 ? ech === 0 : ech === 1,
+              "L14 ✗ " + ten + ": có " + n + " cú nhảy mà ếch 🐸 không đứng ở cột đích (" + ech + " con)");
+          }
+          cung += gc.length;
+        });
+      });
+      chk(dat === LEVELS[Lv].qs.length,
+        "L14 ✗ Cấp " + Lv + ": chỉ " + dat + "/" + LEVELS[Lv].qs.length + " câu có bảng minh hoạ trên trang thật");
+      KQ.bangThat = (KQ.bangThat || 0) + dat;
+      KQ.cungThat = (KQ.cungThat || 0) + cung;
+    }, 140);
+    /* rồi ép bề rộng như điện thoại: bảng CÓ cung mà cột bị dồn xuống dòng là vòng cung bay ngược */
+    T(function () {
+      var pw = document.getElementById("practice-wrap");
+      pw.style.width = "300px";
+      veMinhHoa(pw);
+      var mac = 0, so = 0;
+      pw.querySelectorAll(".nh-leg").forEach(function (leg) {
+        var n = Number(leg.getAttribute("data-nhay"));
+        if (!n || leg.hasAttribute("data-ngoai")) return;
+        so++;
+        var ds = leg.querySelectorAll(".nh-cot"), tren = ds[0].getBoundingClientRect().top;
+        for (var j = 1; j < ds.length; j++)
+          if (Math.abs(ds[j].getBoundingClientRect().top - tren) > 2) { mac++; break; }
+      });
+      chk(mac === 0, "L14 ✗ Cấp " + Lv + " ở bề rộng 300px: " + mac + "/" + so + " bảng có cung bị xuống dòng — vòng cung bay ngược, bé chỉ sai cột");
+      KQ.hep300 = (KQ.hep300 || 0) + so;
+      KQ.hep300Vo = (KQ.hep300Vo || 0) + mac;
+      pw.style.width = "";
+      veMinhHoa(pw);
+    }, 160);
+  }
+  Object.keys(LEVELS).forEach(doCau);
 
   chay();
 });
@@ -545,7 +757,7 @@ const dom = D.dump(u, 180000);
 let r;
 try { r = D.moi(dom, "QCJSON"); } catch (e) { console.log(dom.slice(0, 3000)); process.exit(1); }
 if (r.jserr && r.jserr.length) console.log("⚠ Lỗi JS trên trang: " + r.jserr.join(" · "));
-console.log("Bảng bé dựng · cô làm mẫu · bàn phím · diện tích 2 số — " + r.soBuoc + " lát cắt");
+console.log("Bảng bé dựng · một flow hai chiều · số đo kép trên thang · cô làm mẫu · bàn phím — " + r.soBuoc + " lát cắt");
 Object.keys(r.ket || {}).forEach(k => { if (k !== "do") console.log("  " + k + ": " + JSON.stringify(r.ket[k])); });
 if (r.ket && r.ket.do) console.log("  đỏ chỉ dẫn: " + r.ket.do);
 if (r.loi.length) {
@@ -553,5 +765,5 @@ if (r.loi.length) {
   r.loi.forEach(l => console.log("   • " + l));
   process.exit(1);
 }
-console.log("✓ 0 luật bị vỡ — Mục 1 + sơ đồ bước nhảy giữ đúng thiết kế");
+console.log("✓ 0 luật bị vỡ — một flow, hai chiều thêm/bớt + sơ đồ bước nhảy giữ đúng thiết kế");
 process.exit(r.jserr && r.jserr.length ? 1 : 0);
