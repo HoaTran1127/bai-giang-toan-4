@@ -10,8 +10,8 @@ phiên bản trước. Từ 2/11 bài được **dựng lại thành MỘT flow*
 
 | Mục | Nội dung | Cơ chế trực quan |
 |---|---|---|
-| 1 | **Thang đơn vị** — cả bài chỉ đi trên MỘT cái thang | Đầu trang là **lược đồ cung nhảy** (km → hm → dam → m) có **công tắc hai chiều**: chiều **xuôi ⇒ THÊM chữ số 0**, chiều **ngược ⇒ BỚT chữ số 0** (đổi công tắc là vẽ lại mũi tên, đổi nhãn ×10/÷10, đổi đường bay của ếch và số thứ tự bậc). Dưới là **ba bảng bé tự dựng** (độ dài · khối lượng · diện tích): bảng mở ra **TRẮNG**, bé thả thẻ số của đề vào đúng cột, rồi cầm ếch 🐸 **kéo từng cú nhảy sang cột kề** — mỗi lần qua một cột: đi xuôi viết THÊM `slots` chữ số 0, đi ngược XOÁ `slots` chữ số 0 (độ dài/khối lượng 1 số, **diện tích 2 số**). Đi lên mà cột còn chữ số khác 0 ⇒ trang **từ chối** (cung đỏ + vào sổ sai), vì lớp 4 chưa học số thập phân. **Số đo kép** (`4 m 25 cm → cm`) không có mục riêng: vẫn chính cái thang đó nhảy phần lớn xuống cột đích, xong hiện một dòng **cộng** `400 cm + 25 cm = 425 cm`. Có `Nhảy 2/3 bước`, **↩ Xoá một bước**, **👀 Cô làm mẫu**, **🧽 Làm lại**. Ba lối điều khiển ngang nhau: kéo–thả · bấm-chạm · bàn phím (`Enter`/`Escape`), kèm `aria-live`. Chíp đề **sinh từ `EX1`** nên HTML không thể lệch danh sách đề (9 đề: 7 xuôi · 2 ngược · 4 kép). |
-| 2 | **Luyện tập 7 cấp** | Cổng ghi tên → Cấp 1·2·3 ôn, **Cấp 4·5·6·7 = 16 câu chấm** → sao → mỗi cấp tự gửi một dòng Sheet. **Mọi câu vừa bấm "Kiểm tra" đều hiện một 🐸 BẢNG MINH HOẠ ngay dưới phản hồi** — đúng cái bảng bé tự dựng ở Mục 1: các cột đơn vị bé đi qua, **vòng cung đánh số 1·2·3** cho từng cú nhảy, ếch 🐸 đậu ở cột đích, và chip **"Nhảy N bước · đáp số ở cột X"**. Trong bảng **không ghi chữ số 0** (hình chỉ có cung + bước); "qua N cột ⇒ viết thêm / xoá N chữ số 0 — thực chất ×10^N" để ở dòng giải thích ngay dưới bảng. Câu hai đơn vị (lời văn) dựng **hai bảng rồi một dòng "cộng lại"**; câu ghi nhớ tên đơn vị dựng **nguyên cái thang, 0 bước, tô cột đích**; câu `2 giờ = … phút` ngoài hệ 10 nhận bảng **cấm nhảy** (cung đỏ ×60 + "Ngoài thang ×10 · nhảy thêm bớt 0 không được"). Bảng chỉ hiện SAU khi bấm, chưa bấm thì chưa có gì để nhìn. |
+| 1 | **Thang đơn vị** — cả bài chỉ đi trên MỘT cái thang | Đầu trang là **lược đồ cung nhảy** (km → hm → dam → m) có **công tắc hai chiều**: chiều **xuôi ⇒ THÊM chữ số 0**, chiều **ngược ⇒ BỚT chữ số 0**. Lược đồ là **SVG đứng yên** (không ếch bay — tab nền hoặc tắt hiệu ứng là ếch bất động, bé không thấy chiều đi): đổi công tắc chỉ đổi **hướng mũi cung**, **lời trên nhãn bậc** (`Bước 1: thêm 1 chữ số 0 (×10)` ↔ `Bước 1: bớt 1 chữ số 0 (÷10)`, đánh số theo chiều ĐI) và **ô đích tô xanh**; cái thang, hàng đơn vị và hàng số đứng nguyên. Dưới là **ba bảng bé tự dựng** (độ dài · khối lượng · diện tích): bảng mở ra **TRẮNG**, bé thả thẻ số của đề vào đúng cột, rồi cầm ếch 🐸 **kéo từng cú nhảy sang cột kề** — mỗi lần qua một cột: đi xuôi viết THÊM `slots` chữ số 0, đi ngược XOÁ `slots` chữ số 0 (độ dài/khối lượng 1 số, **diện tích 2 số**). Đi lên mà cột còn chữ số khác 0 ⇒ trang **từ chối** (cung đỏ + vào sổ sai), vì lớp 4 chưa học số thập phân. **Số đo kép** (`4 m 25 cm → cm`) không có mục riêng: vẫn chính cái thang đó nhảy phần lớn xuống cột đích, xong hiện một dòng **cộng** `400 cm + 25 cm = 425 cm`. **Số ghép ngược** (`6 470 g → kg, g`) cũng thế: nhảy phần chẵn xuống cột đích rồi **dừng**, dòng dưới ghi `6 kg còn 470 g đứng lại ở cột g` — KHÔNG cộng hai phần làm một. Có `Nhảy 2/3 bước`, **↩ Xoá một bước**, **👀 Cô làm mẫu**, **🧽 Làm lại**. Ba lối điều khiển ngang nhau: kéo–thả · bấm-chạm · bàn phím (`Enter`/`Escape`), kèm `aria-live`. Chíp đề **sinh từ `EX1`** nên HTML không thể lệch danh sách đề (**11 đề: 3 xuôi · 2 ngược · 4 kép · 2 ghép ngược**). |
+| 2 | **Luyện tập 7 cấp · 60 câu** | Cổng ghi tên → Cấp 1·2·3 ôn, **Cấp 4·5·6·7 = 36 câu chấm** (8 + 10 + 8 + 10) → sao tính trong cấp → mỗi cấp tự gửi một dòng Sheet. **14 câu ghép xuôi** (`2 km 5 hm = … hm`) và **10 câu ghép ngược** (`6 470 g = … kg … g`, hai ô điền). **Mọi câu vừa bấm "Kiểm tra" đều hiện một 🐸 BẢNG MINH HOẠ ngay dưới phản hồi** — đúng cái bảng bé tự dựng ở Mục 1: các cột đơn vị bé đi qua, **vòng cung đánh số 1·2·3** cho từng cú nhảy, ếch 🐸 đậu ở cột đích, và chip **"Nhảy N bước · đáp số ở cột X"**. Trong bảng **không ghi chữ số 0** (hình chỉ có cung + bước); "qua N cột ⇒ viết thêm / xoá N chữ số 0 — thực chất ×10^N" để ở dòng giải thích ngay dưới bảng. Câu hai đơn vị (lời văn) dựng **hai bảng rồi một dòng "cộng lại"**; câu ghi nhớ tên đơn vị dựng **nguyên cái thang, 0 bước, tô cột đích**; câu `2 giờ = … phút` ngoài hệ 10 nhận bảng **cấm nhảy** (cung đỏ ×60 + "Ngoài thang ×10 · nhảy thêm bớt 0 không được"). Bảng chỉ hiện SAU khi bấm, chưa bấm thì chưa có gì để nhìn. |
 
 ## Đã bỏ gì so với bản bảy mục (28/10 → 2/11)
 
@@ -31,10 +31,10 @@ lưới 10×10 không tô cờ vua; **ha · km² không nằm trên thang**.
 
 ## Kiểm định đã chạy
 
-**Cổng trong trang** — `selfTest()` chạy ngay khi mở: 28 đáp số trong ngân hàng câu hỏi được dò lại bằng
+**Cổng trong trang** — `selfTest()` chạy ngay khi mở: 60 đáp số trong ngân hàng câu hỏi được dò lại bằng
 **máy đổi tỷ lệ độc lập** (`quiTo` dựa trên đơn vị gốc mm / g / mm²), cộng thêm 12 cặp bậc ×10, 3 cặp bậc ×100,
 **480 ô của phương pháp "thêm chữ số 0"** (mọi cặp cột × mọi chiều × 5 số mẫu, kể cả trường hợp lệch phải bị
-bảng tự nhận là "không chẵn"), và **4 đề số đo kép**. Vòng này cổng còn giữ thêm bốn luật của thiết kế mới:
+bảng tự nhận là "không chẵn"), và **4 đề số đo kép**. Từ 3/11 cổng còn giữ thêm ba khối luật:
 
 - **MỘT flow**: đúng **1 lược đồ cung nhảy** (`#flow-stage svg`), đúng **2 nút chiều** (`#flow-dir .demo`),
   số chíp đề trong HTML phải **khớp đúng `EX1`** (chíp sinh từ dữ liệu, không gõ tay), cả bài còn **đúng 2 mục**,
@@ -44,30 +44,38 @@ bảng tự nhận là "không chẵn"), và **4 đề số đo kép**. Vòng n�
 - Mục 1 dựng **đúng ba bảng**, **không ô nào được điền sẵn** (bảng tự dựng thì bé phải tự ra đáp số,
   không được đọc đáp số có trước), và mỗi bảng đủ bộ điều khiển: thẻ nhảy · bỏ cú vừa nhảy · làm lại ·
   cô làm mẫu · bộ đếm bước · dải cung · bảng chỉ dẫn.
-- **Bảng minh hoạ của từng câu**: **đủ 28/28 câu** phải dựng được bảng (`soDoNhay` trả về có `nh-leg`),
+- **Bảng minh hoạ của từng câu**: **đủ 60/60 câu** phải dựng được bảng (`soDoNhay` trả về có `nh-leg`),
   **trong bảng không được có chữ "chữ số 0"**, số cột phải khớp số bước (`data-nhay = số cột − 1`; bảng
   "cả thang" của câu ghi nhớ tên phải `Nhảy 0 bước` và đủ đúng `units.length` cột — cờ `data-ca-thang`),
   câu ngoài thang phải có chip `Ngoài thang` chứ không được đếm bước; và **cộng từng nhánh** theo bảng
-  (mỗi nhánh nhân/chia `10^(cột × số ô)`) phải ra **đúng đáp số mà máy chấm đang chấm** cho cả 28 câu
-  (23 câu đổi được bằng thang có chuỗi nhảy; 5 câu còn lại là 4 câu ghi nhớ tên đơn vị + `2 giờ = … phút`)
-  — sửa đơn vị mà quên sửa bảng là đỏ ngay.
+  (mỗi nhánh nhân/chia `10^(cột × số ô)`) phải ra **đúng đáp số mà máy chấm đang chấm** cho cả 60 câu
+  (41 câu đổi được bằng thang có chuỗi nhảy; phần còn lại là câu ghi nhớ tên đơn vị và câu ngoài thang ×60,
+  hai dạng này không có chuỗi nhảy) — sửa đơn vị mà quên sửa bảng là đỏ ngay.
+- **Câu ghép ngược HAI Ô** (10 câu, `tach`): `quiTo` cộng các phần của đề rồi **tách lại độc lập** — phần nhảy
+  được phải **đúng bằng ô đầu** trang chấm, phần đứng lại phải **đúng bằng ô thứ hai**, nằm trong khoảng
+  `0 … một đỉnh`, và **đơn vị in cuối lời đề phải đúng bằng cột nguồn** của phần đứng lại. Đề tách trên thang
+  (`EX1.giu`, 2 đề) cũng bị soi cả hai chiều: ô đích phải **gần hơn** cột nguồn, `fillRow` ra đúng số máy đổi,
+  và `phần chẵn + phần đứng lại` phải ra đúng tổng.
+- **Cô giáo đồng bộ bài Tổng–Hiệu** (5 luật): ảnh cô 96px (80px trên điện thoại), pháo bông **đúng MỘT phát**
+  khi kín một cấp có chấm kèm cô nhảy mừng `dai-vui` + `#keo-tin` tường thuật, lớp pháo `pointer-events:none`
+  và `@media print` không in cô ra giấy, sáu lời khen quay vòng **không lặp câu vừa nói**.
 
 Lệch bất kỳ đâu → trang tự chặn và in danh sách lỗi lên đầu trang.
 
-Trạng thái hiện tại: `Tự kiểm: 28/28 đáp số khớp · 12 cặp ×10 · 3 cặp ×100 · 480 ô bảng nhảy · 4 đề kép trên thang · 2 luật một flow · 23/28 câu đổi đơn vị có chuỗi nhảy · 28/28 câu có bảng minh hoạ vòng cung · 4 luật nộp theo cấp · trang chạy ổn`.
+Trạng thái hiện tại: `Tự kiểm: 60/60 đáp số khớp · 12 cặp ×10 · 3 cặp ×100 · 480 ô bảng nhảy · 4 đề kép trên thang · 10 câu ghép ngược tách đúng hai ô · 2 đề tách trên thang · 2 luật ghép ngược · 4 luật một flow · 41/60 câu đổi đơn vị có chuỗi nhảy · 60/60 câu có bảng minh hoạ vòng cung · 4 luật nộp theo cấp · 5 luật cô giáo`.
 
 **Cửa `.parts/` — Chrome headless, đo trên ĐÚNG file giao `index.html`** (bản cấy lỗi ghi trong thư mục
 tạm của hệ thống qua `QC_SRC`, không bao giờ đụng file giao):
 
 | Lệnh | Luật nó giữ | Số đo chốt vòng này |
 |---|---|---|
-| `node bai-giang-doi-don-vi/.parts/probe-nhay.js` | **165 lát cắt** tương tác trên thang + hướng dẫn: **L1** bảng trống · **L2** mỗi cú nhảy đi đúng MỘT cột và đúng chiều (nhảy tắt / nhảy ngược ⇒ cung đỏ + vào sổ sai, ô nguồn còn nguyên chữ số của đề) · **L3** qua một cột viết thêm / xoá đúng `slots` chữ số 0, diện tích 2 số · **L4** cột còn chữ số khác 0 thì xoá không hết · **L5** thả số lệch cột bị từ chối · **L6** xong thì bảng xanh chốt số cú nhảy, có sai thì **đỏ liệt kê từng chỗ** · **L7** hàng dọc bé tự dựng đọc ra đúng số `quiTo` · **L8** 👀 Cô làm mẫu nhảy từng cột, bé bấm vào là giành lại quyền · **L9** dải cung không bao giờ hẹp hơn bảng, cung không vẽ tràn · **L10** kéo–thả = bấm-chạm = bàn phím, `aria-live` đọc từng bước · **L11** HTML bảng minh hoạ của cả 28 câu: đủ chân nhảy, số cột khớp số bước, chữ số 0 chỉ nằm ở dòng giải thích · **L12** MỘT flow: 1 lược đồ · đúng 2 chiều · nhãn ×10/÷10 đổi theo chiều · đường bay của ếch đổi theo chiều · không cài thêm mục giảng · **L13** số đo kép chạy trên chính cái thang: dòng cộng hiện ra và ra đúng tổng, đề thường thì dòng cộng không được giữ từ đề trước · **L14** bảng minh hoạ **dựng THẬT trên trang**: bấm `Kiểm tra` từng câu của cả 7 cấp rồi đo — chưa bấm thì chưa có bảng, bấm xong phải có đủ cung cho từng cú nhảy, **mũi cung đúng giữa hai cột (điểm ảnh)**, dải cung không hẹp hơn bảng, ép bề rộng 300px không được vỡ dòng | ✓ **0/165 luật vỡ** · **28/28 câu có bảng trên trang thật** · **44 vòng cung vẽ thật** · **lệch mũi cung 0 px** · 27 bảng có cung ở 300px, **0 bảng vỡ dòng** · 28 câu · 23 chuỗi nhảy · dải cung 530/529 px · `5 km = 5 000 m` · `3 tấn = 3 000 kg` · `4 m² = 400 dm²` · `5000 m = 5 km` · `500 dm² = 5 m²` · 4 đề kép `425 cm · 3 008 kg · 2 312 cm² · 25 hm` |
-| `node bai-giang-doi-don-vi/.parts/probe-nhay-dot-bien.js` | 24 lỗi cấy vào bản sao (cho nhảy tắt, cho nhảy ngược, cho xoá số lẻ, diện tích còn 1 chữ số, bỏ dấu ô vừa xoá, bỏ làm nổi bật số mới, có chỗ sai vẫn báo xanh, thả lệch cột vẫn nhận, dải cung không được cấp bề rộng, mất `aria-live`, **bảng minh hoạ biến mất khỏi phản hồi**, **bảng đếm thiếu 1 bước**, **cài thêm mục giảng thứ hai**, **dòng cộng quên phần nhỏ**, **đề thường còn giữ phần nhỏ của đề kép**, **công tắc chiều không đổi nhãn ×10/÷10**, **ếch vẫn bay xuôi khi bật ngược**, **bấm xong mà trang không vẽ cung**, **bảng hiện trước khi bấm Kiểm tra**, **cung mũi về cột cũ**, **dải cung của bảng không được cấp bề rộng**, **chip đếm bước ghi chữ số 0 vào hình**, **số bước bị ghi cứng là 1**, **cho hàng cột xuống dòng**) — mỗi lỗi PHẢI làm cháy **đúng luật ghi ở cột `luat`**; 1 hàng **âm tinh** (chỉ đổi chữ câu cô khen, không đụng luật) phải còn xanh | ✓ **25/25 hàng đạt** |
-| `node bai-giang-doi-don-vi/.parts/probe-giu-bai.js` | chống "bị văng ra": giữ nháp, mở lại dựng đúng chỗ đang gõ, xoá bài khi đổi bạn, `Enter` nộp, ngày tự ghép, **mỗi cấp một dòng Sheet**, và **chụp cả chuỗi tự kiểm của trang** | ✓ **48/48 hàng đạt · đột biến 10/10** · 9 phase Chrome thật · `Tự kiểm: 28/28 đáp số khớp · 12 cặp ×10 · 3 cặp ×100 · 480 ô…` · ngang 320 px không tràn |
+| `node bai-giang-doi-don-vi/.parts/probe-nhay.js` | **215 lát cắt** tương tác trên thang + hướng dẫn: **L1** bảng trống · **L2** mỗi cú nhảy đi đúng MỘT cột và đúng chiều (nhảy tắt / nhảy ngược ⇒ cung đỏ + vào sổ sai, ô nguồn còn nguyên chữ số của đề) · **L3** qua một cột viết thêm / xoá đúng `slots` chữ số 0, diện tích 2 số · **L4** cột còn chữ số khác 0 thì xoá không hết · **L5** thả số lệch cột bị từ chối · **L6** xong thì bảng xanh chốt số cú nhảy, có sai thì **đỏ liệt kê từng chỗ** · **L7** hàng dọc bé tự dựng đọc ra đúng số `quiTo` · **L8** 👀 Cô làm mẫu nhảy từng cột, bé bấm vào là giành lại quyền · **L9** dải cung không bao giờ hẹp hơn bảng, cung không vẽ tràn · **L10** kéo–thả = bấm-chạm = bàn phím, `aria-live` đọc từng bước · **L11** HTML bảng minh hoạ của cả 60 câu: đủ chân nhảy, số cột khớp số bước, chữ số 0 chỉ nằm ở dòng giải thích · **L12** MỘT flow trên **lược đồ SVG đứng yên**: 1 lược đồ · đúng 2 chiều · 3 cung nối tiếp cất/đáp đúng tâm cột và vồng lên · mũi đổi hướng theo chiều · bậc đánh số theo chiều ĐI · hàng đơn vị + hàng số đứng nguyên · đúng MỘT ô đích · **L13** số đo kép chạy trên chính cái thang: dòng cộng hiện ra và ra đúng tổng, đề thường thì dòng cộng không được giữ từ đề trước · **L14** bảng minh hoạ **dựng THẬT trên trang**: bấm `Kiểm tra` từng câu của cả 7 cấp rồi đo — chưa bấm thì chưa có bảng, bấm xong phải có đủ cung cho từng cú nhảy, **mũi cung đúng giữa hai cột (điểm ảnh)**, dải cung không hẹp hơn bảng, ép bề rộng 300px hàng cột phải nằm TRỌN trong hộp phản hồi · **L16** cổng trong trang xanh VÀ footer phải tự quảng cáo đủ từng mạch số | ✓ **0/215 luật vỡ** · **60/60 câu có bảng trên trang thật** · **113 vòng cung vẽ thật** · **lệch mũi cung 0 px** · 60 bảng ở 300px, **0 bảng tràn / 0 bảng vỡ dòng** · 60 câu · 41 chuỗi nhảy · dải cung 603/603 px · `5 km = 5 000 m` · `3 tấn = 3 000 kg` · `4 m² = 400 dm²` · `5000 m = 5 km` · `500 dm² = 5 m²` · 4 đề kép `425 cm · 3 008 kg · 2 312 cm² · 25 hm` · 2 đề tách `6 kg còn 470 g đứng lại` · `3 km còn 250 m đứng lại` |
+| `node bai-giang-doi-don-vi/.parts/probe-nhay-dot-bien.js` | 44 lỗi cấy vào bản sao (cho nhảy tắt, cho nhảy ngược, cho xoá số lẻ, diện tích còn 1 chữ số, bỏ dấu ô vừa xoá, bỏ làm nổi bật số mới, có chỗ sai vẫn báo xanh, thả lệch cột vẫn nhận, dải cung không được cấp bề rộng, mất `aria-live`, **bảng minh hoạ biến mất khỏi phản hồi**, **bảng đếm thiếu 1 bước**, **cài thêm mục giảng thứ hai**, **dòng cộng quên phần nhỏ**, **đề thường còn giữ phần nhỏ của đề kép**, **công tắc chiều không đổi lược đồ**, **cung luôn cất ở cột trái**, **đích tô xanh sai cột**, **hàng đơn vị bị lật theo chiều**, **bậc đánh số theo cột thay vì theo chiều đi**, **cung chùng xuống dưới thang**, **bấm xong mà trang không vẽ cung**, **bảng hiện trước khi bấm Kiểm tra**, **cung mũi về cột cũ**, **hàng cột tràn khỏi hộp 300px**, **chip đếm bước ghi chữ số 0 vào hình**, **số bước bị ghi cứng là 1**, **máy chấm sai phần đứng lại**, **lời giải quên phần ĐỨNG LẠI**, 7 lỗi về cô giáo, 6 lỗi về câu hai ô + cổng tự kiểm) — mỗi lỗi PHẢI làm cháy **đúng luật ghi ở cột `luat`**; 1 hàng **âm tinh** (chỉ đổi chữ câu cô khen, không đụng luật) phải còn xanh | ✓ **45/45 hàng đạt** |
+| `node bai-giang-doi-don-vi/.parts/probe-giu-bai.js` | chống "bị văng ra": giữ nháp, mở lại dựng đúng chỗ đang gõ, xoá bài khi đổi bạn, **mỗi cấp một dòng Sheet** (kể cả câu hai ô phải gõ đủ hai ô mới kín cấp), ngày tự ghép, và **chụp cả chuỗi tự kiểm của trang** | ✓ **48/48 hàng đạt · đột biến 10/10** · 9 phase Chrome thật · 4 POST cho 4 cấp `8+10+8+10 = 36 câu` · `Tự kiểm: 60/60 đáp số khớp · …` · ngang 320 px không tràn |
 | `node bai-giang-doi-don-vi/.parts/chup-anh.js` | ảnh trạng thái của thang + ảnh phản hồi đỏ/xanh từng câu để xem bằng mắt, dựng bằng chính lối bấm của bé | ảnh nằm trong thư mục tạm, không vào repo |
 
-Luyện tập vẫn chạy đúng: làm sai câu `3 tạ = … kg` hiện bảng chẩn đoán + bẫy Mèo, đủ 16 câu hiện nút Nộp bài,
-mỗi cấp 4·5·6·7 tự gửi **một dòng Sheet riêng** và báo cáo sao trong cấp.
+Luyện tập vẫn chạy đúng: làm sai câu `3 tạ = … kg` hiện bảng chẩn đoán + bẫy Mèo, làm kín **36 câu của bốn cấp chấm**
+thì từng cấp tự gửi, mỗi cấp 4·5·6·7 **một dòng Sheet riêng** và báo cáo sao tính trong cấp.
 
 ## Chỉnh sửa nhanh
 
@@ -107,19 +115,19 @@ https://hoatran1127.github.io/bai-giang-doi-don-vi/
 ## Hạn chế còn biết
 
 - File tĩnh không xác nhận Google đã nhận điểm, và không khoá được việc làm lần hai.
-- Cấp 4·5·6·7 chỉ có 16 câu; muốn thêm câu phải cập nhật cả `PURE` để tự kiểm không bỏ sót.
+- Cấp 4·5·6·7 có 36 câu chấm (8 + 10 + 8 + 10); muốn thêm câu phải cập nhật cả `PURE` để tự kiểm không bỏ sót.
 - **Cô giáo chưa thu giọng riêng cho bài này** — `CO_FILE = {}` nên mọi câu cô nói do giọng máy đọc của
   trình duyệt đọc (chất lượng phụ thuộc máy; Chrome/Windows thường ra giọng "rô-bốt"). Thu clip là một
   vòng riêng: thu theo đúng chữ trên màn hình, đặt vào `tro-giang/`, thêm khoá vào `CO_FILE`, rồi chạy
   cổng audio như bài Tổng–Hiệu (F0 · nhịp · ASR 100% cho câu ngắn).
-- Bảng 7 cột rộng **530 px** (đo thật): trên điện thoại bảng tự dựng nằm trong khung kéo ngang
+- Bảng 7 cột rộng **603 px** (đo thật): trên điện thoại bảng tự dựng nằm trong khung kéo ngang
   (`.utab-wrap`), không tự nén cột. Dải cung vẽ trên đầu bảng luôn được cấp bề rộng theo bảng, cả khi chưa
-  có cú nhảy nào, và vẽ lại khi xoay máy thay cỡ chữ (chống cung lệch hàng). Lược đồ một flow ở đầu trang
-  cũng vẽ lại theo chiều đang chọn.
+  có cú nhảy nào (603/603 px), và vẽ lại khi xoay máy thay cỡ chữ (chống cung lệch hàng). Lược đồ một flow
+  ở đầu trang cũng vẽ lại theo chiều đang chọn.
 - **Bảng minh hoạ giữ MỘT HÀNG CỘT (`flex-wrap: nowrap`)** vì cung vẽ bằng điểm ảnh: hai cột ở hai hàng là
-  cung bay ngược. Ở bề rộng 300 px, 27 bảng có cung đều không vỡ dòng (đo thật); nếu sau này thêm đơn vị
-  làm bảng 5–6 cột **có** nhảy, bảng sẽ tràn ra ngoài và `.nh-bang` phải kéo ngang — nên cân nhắc ngắn chữ
-  trong `<small>` trước khi thêm cột.
+  cung bay ngược. Ở bề rộng 300 px, **cả 60 bảng** đều nằm TRỌN trong hộp phản hồi — 0 bảng tràn, 0 bảng vỡ
+  dòng (đo thật); nếu sau này thêm đơn vị làm bảng 5–6 cột **có** nhảy, bảng sẽ tràn ra ngoài và `.nh-bang`
+  phải kéo ngang — nên cân nhắc ngắn chữ trong `<small>` trước khi thêm cột.
 - Thang **chỉ cho đi từng cột một** và chỉ xoá được cột toàn chữ số 0: đổi lên mà không chẵn
   (5 dm → m) trang vẽ cung đỏ, ghi vào sổ sai và nói "cột … còn số nên xoá không hết — bài này lớp 4
   chưa học em ạ", thay vì hiện 0,5. Đúng ý đồ (lớp 4 chưa học thập phân), nhưng giáo viên muốn dạy số thập

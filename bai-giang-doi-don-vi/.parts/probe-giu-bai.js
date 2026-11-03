@@ -101,6 +101,7 @@ function chay(){
   function enter(key){var el=idoc.getElementById('in-'+key);if(!el||el.disabled)return false;
     el.dispatchEvent(new iw.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return true;}
   function ans(key){var p=key.split('-');return String(iw.LEVELS[+p[1]].qs[+p[2]].ans);}
+  function ans2(key){var p=key.split('-');return String(iw.LEVELS[+p[1]].qs[+p[2]].ans2);}
   function kho(){try{return iw.localStorage.getItem('${KHO}');}catch(e){return 'LOI-DOC';}}
   /* rut() trả VỀ OBJECT (hoặc null) chứ không phải chuỗi: step() đã tự JSON.stringify
      một lần, đưa chuỗi vào là dấu " bị thoát thành \\" và mọi regex kỳ vọng hỏng hết. */
@@ -166,12 +167,16 @@ function chay(){
     keys.forEach(function(k){ var p=k.split('-'); sangCap(+p[1]);
       if (!idoc.getElementById('in-'+k)) { return; }
       if (!go(k, ans(k))) { thieu++; return; }
+      /* câu HAI Ô (tach): máy chỉ ghi nhận khi cả ô "đứng lại" có số ⇒ phải gõ đủ hai ô */
+      if (idoc.getElementById('in-'+k+'-b')) {
+        if (!go(k+'-b', ans2(k))) { thieu++; return; }
+      }
       enter(k);
       /* cấp 4 vừa kín câu: thanh trạng thái phải báo đã gửi NGAY, lúc em còn đứng ở cấp đó */
       if (iw.__posts.length===1 && bannerDaGui==='(khong-run)')
         bannerDaGui = String(idoc.getElementById('submit-bar').textContent).indexOf('Cấp 4 đã gửi')>=0?'co':'KHONG';
     });
-    step('du-16', {tongKeys:keys.length, daGhi:Object.keys(iw.runState.attempts).length, thieu:thieu});
+    step('du-36', {tongKeys:keys.length, daGhi:Object.keys(iw.runState.attempts).length, thieu:thieu});
     step('nut-nop', soNop());
     step('posts', iw.__posts.length);
     /* cấp nào vừa kín câu phải tự đi ngay tại câu cuối, không chờ em bấm gì cả */
@@ -256,7 +261,7 @@ const DONG = [
   ['draft', 'cay', 'vo-bai', 'gõ tên + Enter là vào được bài (cổng tên ẩn, phần luyện hiện ra)'],
   ['draft', 'nhap-truoc-enter', 'lvl-1-0', 'gõ một ô thì nháp vào ngay, không đợi bấm Kiểm tra'],
   ['draft', 'enter-ghi', /"disabled":true,"nhapSau":"","attempts":"lvl-1-0"/, 'Enter ghi nhận câu + xoá nháp của câu đó (đúng một lần chấm)'],
-  ['draft', 'kho', /"banCau":1,"key":"mai","cap":2,"nop":false,"attempts":1,"attemptsKeys":"lvl-1-0","nhap":"lvl-1-1,lvl-2-0"/, 'kho cất {banCau, key, cap, attempts, nhap} — đổi cấp lúc đang gõ KHÔNG mất nháp'],
+  ['draft', 'kho', /"banCau":2,"key":"mai","cap":2,"nop":false,"attempts":1,"attemptsKeys":"lvl-1-0","nhap":"lvl-1-1,lvl-2-0"/, 'kho cất {banCau, key, cap, attempts, nhap} — đổi cấp lúc đang gõ KHÔNG mất nháp'],
   ['draft', 'posts', '0', 'chưa nộp thì không có POST nào'],
   ['resume', 'cong', 'an', 'mở lại là vào thẳng bài, em không phải ghi tên lại'],
   ['resume', 'ten', 'Ban Mai', 'đúng bạn đang làm dở'],
@@ -271,32 +276,32 @@ const DONG = [
   ['mo-khong-go', 'go-do', 'sach', 'hết nháp thì dòng ↩ không còn thừa chữ "và … câu gõ dở"'],
   ['mo-khong-go', 'line', /giữ hộ em 3 câu đã ghi nhận\.$/, 'chỉ nói số câu đã ghi nhận khi không còn gì gõ dở'],
   ['mo-khong-go', 'posts', '0', 'mở lại lần hai vẫn im lặng'],
-  ['nop', 'du-16', /"tongKeys":16,"daGhi":19,"thieu":0/, 'đủ 16 câu chấm (cộng 3 câu ôn đã ghi) — không câu nào thiếu ô'],
+  ['nop', 'du-36', /"tongKeys":36,"daGhi":39,"thieu":0/, 'đủ 36 câu chấm của bốn cấp (cộng 3 câu ôn đã ghi ở phase trước) — không câu nào thiếu ô, kể cả ô "đứng lại" của câu hai ô'],
   ['nop', 'nut-nop', '0', 'KHÔNG còn nút "Nộp bài": cấp tự gửi ngay câu cuối, em không phải bấm'],
-  ['nop', 'posts', '4', 'bốn cấp kín câu = BỐN POST, đúng một dòng cho mỗi cấp (iframe ẩn, không request ra Google)'],
-  ['nop', 'cap4', /"cap":"4","dung":"4","tong":"4","sao":"3","pct":"100%","ten":"Ban Mai","loiSai":"Không sai câu nào"/, 'dòng Cấp 4: cột Cấp đúng, tổng = 4 câu của cấp (không phải 16), sao tính TRONG cấp'],
-  ['nop', 'cap5', /"cap":"5","dung":"4","tong":"4","sao":"3"/, 'dòng Cấp 5 đi riêng, tổng vẫn là 4 (không phải 16)'],
-  ['nop', 'cap6', /"cap":"6","dung":"4","tong":"4","sao":"3"/, 'dòng Cấp 6 đi riêng'],
-  ['nop', 'cap7', /"cap":"7","dung":"4","tong":"4","sao":"3"/, 'dòng Cấp 7 đi riêng'],
+  ['nop', 'posts', /^4$/, 'bốn cấp kín câu = BỐN POST, đúng một dòng cho mỗi cấp (iframe ẩn, không request ra Google)'],
+  ['nop', 'cap4', /"cap":"4","dung":"8","tong":"8","sao":"3","pct":"100%","ten":"Ban Mai","loiSai":"Không sai câu nào"/, 'dòng Cấp 4: cột Cấp đúng, tổng = 8 câu của cấp (không phải 36), sao tính TRONG cấp'],
+  ['nop', 'cap5', /"cap":"5","dung":"10","tong":"10","sao":"3"/, 'dòng Cấp 5 đi riêng, tổng = 10 câu của cấp'],
+  ['nop', 'cap6', /"cap":"6","dung":"8","tong":"8","sao":"3"/, 'dòng Cấp 6 đi riêng, tổng = 8 câu'],
+  ['nop', 'cap7', /"cap":"7","dung":"10","tong":"10","sao":"3"/, 'dòng Cấp 7 đi riêng, tổng = 10 câu'],
   ['nop', 'banner-da-gui', 'co', 'thanh trang thai noi Cấp đã gửi về bảng điểm ngay khi cấp vừa kín'],
   ['nop', 'post', /"target":"th-gui","cs":"UTF-8","n":10,"rong":""/, 'form ẩn POST, target iframe, _charset_ + 9 entry.* — không cột nào rỗng (cấp đúng hết nên cột "Câu sai" ghi rõ "Không sai câu nào")'],
   ['nop', 'post-cot', /^_charset_,entry\.1275828399,entry\.2047066992,entry\.553019836,entry\.2082998465,entry\.1687659485,entry\.1281776812,entry\.553305782,entry\.1915954631,entry\.1460151827$/, 'đúng 10 cột mà Sheet của bài 2 thật sự có (thêm cột Cấp) — sai một tên là Form nhận mà bảng điểm không hiện'],
   ['nop', 'ngay', /^\d\d\/\d\d\/\d\d\d\d \d\d:\d\d$/, 'ngày tự ghép dd/MM/yyyy HH:mm (không phải toLocaleString đảo thứ tự theo máy)'],
   ['nop', 'phanTram', /^\d+%$/, 'cột % có dấu % (tính trong cấp vừa gửi)'],
   ['nop', 'tong-ket', /"sao":"12\/12","dong":"Cấp 4:,Cấp 5:,Cấp 6:,Cấp 7:","status":"✅ Mỗi cấp đã gửi riêng một dòng/, 'tổng kết chỉ VẼ: 12★ = 4 cấp × 3★, liệt kê đủ bốn cấp, và không POST thêm lần năm'],
-  ['nop', 'sau-nop', /"submitBar":0,"nut":0,"nop":true,"gui":"1111","bien":"4,5,6,7","baoCao":\{"correct":\d+,"total":16,"stars":[0-9]+,"pct":\d+\}/, 'sau khi nộp: submit-bar rỗng, không còn nút Nộp, kho đánh dấu cả bốn cấp đã gửi (gui=1111) + cất báo cáo'],
+  ['nop', 'sau-nop', /"submitBar":0,"nut":0,"nop":true,"gui":"1111","bien":"4,5,6,7","baoCao":\{"correct":\d+,"total":36,"stars":[0-9]+,"pct":\d+\}/, 'sau khi nộp: submit-bar rỗng, không còn nút Nộp, kho đánh dấu cả bốn cấp đã gửi (gui=1111) + cất báo cáo 36 câu'],
   ['after', 'cong', 'an', 'mở lại sau khi nộp: vào thẳng, không qua cổng'],
   ['after', 'bao-cao', 'hien-lai', 'báo cáo dựng lại từ kho, em thấy đúng kết quả của mình'],
   ['after', 'status', /đã nộp lúc \d\d\/\d\d\/\d\d\d\d \d\d:\d\d.*KHÔNG gửi lại lần nữa/, 'nói thẳng là mở lại sẽ KHÔNG gửi lần hai'],
   ['after', 'posts', '0', 'BẰNG CHỨNG QUAN TRỌNG NHẤT: mở lại trang sau khi nộp không gửi lại'],
   ['after', 'an', /"tabs":true,"quiz":true/, 'tab cấp + khung câu hỏi bị ẩn khi đang xem báo cáo'],
   ['after', 'nut-nop', '0', 'toàn trang 0 nút "Nộp bài" — hết đường bấm lần hai'],
-  ['after', 'tuKiem', /28\/28 đáp số khớp/, 'selfTest() vẫn xanh trên bản có giữ bài dở'],
+  ['after', 'tuKiem', /60\/60 đáp số khớp/, 'selfTest() vẫn xanh trên bản có giữ bài dở'],
   ['after', 'ngang-320', /"tran":"ok"/, 'khổ 320px không tràn ngang'],
   ['doi-ban', 'doi-ban', /"kho":null,"cong":"HIEN","baoCao":0,"runState":"null","submitted":"false","oTen":0,"nhapGo":0/, 'Ghi tên bạn khác ⇒ kho SẠCH + về cổng + báo cáo cũ xoá sạch + ô tên trống (không cất rác của bạn trước)'],
   ['doi-ban', 'posts', '0', 'bấm "Ghi tên bạn khác" không gửi gì thêm'],
   ['doi-sinh-vien', 'mai', /"key":"mai","nhap":"lvl-1-0"/, 'Ban Mai gõ dở ⇒ nháp nằm trong kho của bạn Mai'],
-  ['doi-sinh-vien', 'gia-linh', /"kho":\{"banCau":1,"key":"gia-linh","cap":1,"nop":false,"attempts":0,"attemptsKeys":"","nhap":"","baoCao":null,"gui":"","bien":""},"oTrong":0/, 'sang bạn khác ⇒ kho ghi đè bằng key mới, attempts 0, cap 1 và KHÔNG còn ô nào mang số của bạn trước'],
+  ['doi-sinh-vien', 'gia-linh', /"kho":\{"banCau":2,"key":"gia-linh","cap":1,"nop":false,"attempts":0,"attemptsKeys":"","nhap":"","baoCao":null,"gui":"","bien":""},"oTrong":0/, 'sang bạn khác ⇒ kho ghi đè bằng key mới, attempts 0, cap 1 và KHÔNG còn ô nào mang số của bạn trước'],
   ['doi-sinh-vien', 'posts', '0', 'đổi bạn không gửi gì'],
   ['sai-ten', 'ban-dau', /"kho":"trong","cong":"HIEN"/, 'vào phase với cổng tên sạch'],
   ['sai-ten', 'lan-hoang', /"err":"Tên chưa đúng.*"cong":"HIEN","practice":"an","kho":"trong"/, 'tên ngoài ROSTER ⇒ bị chặn, không vào bài, và KHÔNG cất nháp của người chưa được vào'],
@@ -352,7 +357,7 @@ console.log('  ' + (loiJS ? 'LỖI ✕ ' : 'SẠCH ✓ ') + 'lỗi JS rơi ra st
    chuỗi từ đầu với profile sạch, vì localStorage là mạch nối. */
 const DOT_BIEN = [
   ['M1 · gõ vào ô nhưng không cất nháp', ['draft'], "nhap[k] = el.value; luuBai();", 'nhap[k] = el.value;', 'draft', 'kho', false],
-  ['M2 · ghi nhận câu rồi mà quên xoá nháp', ['draft'], 'delete nhap[k];', '', 'draft', 'enter-ghi', false],
+  ['M2 · ghi nhận câu rồi mà quên xoá nháp', ['draft'], "runState.attempts[k] = { val: inp.value.trim(), ok: ok };\n    delete nhap[k];", 'runState.attempts[k] = { val: inp.value.trim(), ok: ok };', 'draft', 'enter-ghi', false],
   ['M3 · mở lại không dựng lại chỗ đang gõ dở', ['draft', 'resume'], 'nhap = o.nhap || {};', 'nhap = {};', 'resume', 'o-gio-do', false],
   ['M4 · mở lại quên là bài đã nộp', ['draft', 'nop', 'after'], 'submitted = !!o.nop; baoCaoDaNop = o.baoCao || null;',
     'baoCaoDaNop = o.baoCao || null;', 'after', 'status', false],
