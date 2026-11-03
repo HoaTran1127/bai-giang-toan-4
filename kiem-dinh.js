@@ -13,7 +13,7 @@ const html = fs.readFileSync(FILE, 'utf8');
 
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (scripts.length !== 1) throw new Error('expected 1 inline script, got ' + scripts.length);
-const src = scripts[0] + '\n;globalThis.__X = {levelData, colProblems, colNames, buildSubtractionDiagnostic, ROSTER, GRADED_LEVELS, normalizeName, findRoster, starsFor, gradedKeys, isGradedLevel, TOTAL_GRADED, MAX_SAO, keysCuaCap, conCauCuaCap, daXongCap, daDuBonCap, soCapDaGui, capStripHtml, payloadCuaCap, evaluateAnswer, nopCap, sangCap, updateSubmitBar, updateProgressLine, starsHtmlN, saoCuaCap, deBang, mistakeLines, answerLines, ENTRY, FORM_ENDPOINT, SEND_READY, ngayLamBai, draftStore, captureDrafts, clearDrafts, answerRowHtml, pressEnter, luuBai, xoaBai, moLaiBai, startPractice, backToGate, recordedCount, hienGhiChuPhucHoi, KHO_PHUC_HOI, get runState() { return runState; }, set runState(v) { runState = v; }, get submitted() { return submitted; }, get activeLevelIndex() { return activeLevelIndex; }, set activeLevelIndex(v) { activeLevelIndex = v; }, get capDaNop() { return capDaNop; }, get baoCaoCap() { return baoCaoCap; }, layBaoCao() { return baoCaoDaNop; }};';
+const src = scripts[0] + '\n;globalThis.__X = {levelData, colProblems, colNames, buildSubtractionDiagnostic, ROSTER, GRADED_LEVELS, normalizeName, findRoster, starsFor, gradedKeys, isGradedLevel, TOTAL_GRADED, MAX_SAO, keysCuaCap, conCauCuaCap, daXongCap, daDuBonCap, soCapDaGui, capStripHtml, payloadCuaCap, evaluateAnswer, nopCap, sangCap, updateSubmitBar, updateProgressLine, starsHtmlN, saoCuaCap, deBang, mistakeLines, answerLines, ENTRY, FORM_ENDPOINT, SEND_READY, ngayLamBai, draftStore, captureDrafts, clearDrafts, answerRowHtml, pressEnter, luuBai, xoaBai, moLaiBai, renderDiemLuu, diemLuuHomNay, startPractice, backToGate, recordedCount, hienGhiChuPhucHoi, KHO_PHUC_HOI, get runState() { return runState; }, set runState(v) { runState = v; }, get submitted() { return submitted; }, get activeLevelIndex() { return activeLevelIndex; }, set activeLevelIndex(v) { activeLevelIndex = v; }, get capDaNop() { return capDaNop; }, get baoCaoCap() { return baoCaoCap; }, layBaoCao() { return baoCaoDaNop; }};';
 
 function el() {
   return {
@@ -443,6 +443,21 @@ check('nop bai roi luu ca bao cao (mo lai khong phai lam lai)', /baoCaoDaNop = r
 check('co cho hien chu phuc hoi trong HTML', /id="resume-note"/.test(html));
 notes.push('KHO_PHUC_HOI -> ' + X.KHO_PHUC_HOI);
 
+// ============ 8c2. KHỐI ĐIỂM ĐÃ LƯU CUỐI BÀI ============
+// Dùng chung một hàm đo để đột biến THỬ LẠI được trên bản HTML đã đổi vị trí khối.
+const htmlN = html.replace(/\r\n/g, '\n'); // file giao là CRLF: neo nhiều dòng phải so trên bản LF
+function luatDiemLuu(h) {
+  const cuoiSan = h.indexOf('<div id="submit-bar"></div>\n      </div>');
+  const vLuu = h.indexOf('id="diem-luu"');
+  return [
+    ['cuối bài có khối ĐIỂM ĐÃ LƯU với #diem-luu-body', vLuu >= 0 && h.indexOf('id="diem-luu-body"') > vLuu],
+    ['khối ĐIỂM ĐÃ LƯU đứng NGOÀI sân luyện tập — mở trang lên chưa bấm tên là đã thấy điểm', cuoiSan >= 0 && vLuu > cuoiSan],
+    ['khối ĐIỂM ĐÃ LƯU nằm SAU khung báo cáo, đúng chỗ "cuối bài"', vLuu > h.indexOf('id="report-wrap"')],
+    ['khối ĐIỂM ĐÃ LƯU không bị ẩn sẵn', /<div class="luu" id="diem-luu">/.test(h)],
+  ];
+}
+luatDiemLuu(htmlN).forEach(r => check('ĐIỂM ĐÃ LƯU · ' + r[0], r[1]));
+
 // ============ 9. NAM NOI HTML <-> JS ============
 const subIds = [...html.matchAll(/id="btn-sub-demo-([\d-]+)"/g)].map(m => m[1]);
 const addIds = [...html.matchAll(/id="btn-add-demo-([\d-]+)"/g)].map(m => m[1]);
@@ -523,6 +538,12 @@ function doanNopCap(srcText) {
     tryg(() => X.evaluateAnswer(l, i));
   };
   const lamCap = l => dk(l).forEach((k, i) => ghi(l, i, false));
+  const dB = () => String(ST['diem-luu-body'].innerHTML);
+  const demHang = () => (dB().match(/class="luu-dong/g) || []).length;
+
+  // --- Khối ĐIỂM ĐÃ LƯU cuối bài: em CHƯA bấm tên vẫn phải thấy điểm của mình ---
+  tryg(() => X.renderDiemLuu());
+  R('máy còn trống: khối điểm nói thẳng là chưa có kết quả nào', /Chưa có kết quả nào lưu trong máy em/.test(dB()));
 
   ST['name-input'] = { value: 'mai' };
   tryg(() => X.startPractice());
@@ -543,6 +564,14 @@ function doanNopCap(srcText) {
   R('thanh trạng thái báo Cấp 4 đã gửi về thầy', /đã gửi về bảng điểm/.test(ST['submit-bar'].innerHTML));
   R('dải biên lai 4 cấp hiện ở mọi màn', /Cấp 4 ·/.test(ST['submit-bar'].innerHTML) && /Cấp 7 ·/.test(ST['submit-bar'].innerHTML));
   R('gọi lại nopCap(4): KHÔNG nhân thêm dòng', tryg(() => X.nopCap(4)) === false && posts.length === 1);
+
+  // --- khối điểm cuối bài TỰ vẽ lại: cấp vừa gửi là hàng cấp đó đổi ngay ---
+  R('khối điểm vẽ lại khi nộp kín Cấp 4, không chờ em bấm gì thêm', /đã nộp 1\/4 cấp · tổng 1\/12 sao/.test(dB()));
+  R('khối điểm: hàng Cấp 4 đúng 1/3 câu · 1★ · đã về bảng điểm của thầy',
+    /Cấp 4 · đã nộp · <span class="math-font">1\/3<\/span> câu đúng · 1★ · đã về bảng điểm của thầy/.test(dB()));
+  R('khối điểm: Cấp 5·6·7 chưa làm nhưng vẫn đếm đủ số câu của từng cấp',
+    /Cấp 5 · chưa làm · 4 câu/.test(dB()) && /Cấp 6 · chưa làm · 4 câu/.test(dB()) && /Cấp 7 · chưa làm · 5 câu/.test(dB()));
+  R('khối điểm: đúng 4 hàng cấp, không thừa hàng nào', demHang() === 4);
 
   // --- Cấp 5·6·7: mỗi cấp thêm đúng MỘT dòng ---
   lamCap(5);
@@ -565,6 +594,8 @@ function doanNopCap(srcText) {
     ST['report-wrap'].innerHTML.indexOf('src="undefined"') < 0 && /mai-rua\.png/.test(ST['report-wrap'].innerHTML));
   R('tổng kết nói rõ mỗi cấp một dòng', /Mỗi cấp đã gửi riêng một dòng/.test(ST['report-wrap'].innerHTML));
   R('liết kê 4 cấp: có chữ "Đã nộp 4 cấp"', /Đã nộp 4 cấp/.test(ST['report-wrap'].innerHTML));
+  R('khối điểm sau 4 cấp: đã nộp 4/4 · tổng 10/12 sao · cả 4 hàng đều "đã nộp"',
+    /đã nộp 4\/4 cấp · tổng 10\/12 sao/.test(dB()) && (dB().match(/luu-da/g) || []).length === 4);
 
   // --- mở lại trang: không được gửi trùng ---
   const saved = JSON.parse(g.lsl.get(X.KHO_PHUC_HOI) || '{}');
@@ -573,6 +604,12 @@ function doanNopCap(srcText) {
   const g2 = napTrang(srcText);
   g2.lsl.set(g2.X.KHO_PHUC_HOI, JSON.stringify(saved));
   g2.ST['name-input'] = { value: 'mai' };
+  // trang vừa mở: runState còn null — khối điểm phải đọc THẲNG kho trong máy em
+  tryg(() => g2.X.renderDiemLuu());
+  const dB2 = () => String(g2.ST['diem-luu-body'].innerHTML);
+  R('mở lại trang (chưa bấm tên): đủ 4 hàng cấp lấy từ kho, vẫn 4/4 · 10 sao',
+    (dB2().match(/class="luu-dong/g) || []).length === 4 && /đã nộp 4\/4 cấp · tổng 10\/12 sao/.test(dB2()));
+  R('mở lại trang: khối điểm ghi tên bạn trong kho, không phải tên ô nhập', /<b>Ban Mai<\/b>/.test(dB2()));
   R('mở lại: dựng tiếp được bài đã nộp', tryg(() => g2.X.moLaiBai()) === true);
   R('mở lại: KHÔNG gửi thêm dòng nào', g2.posts.length === 0);
   R('mở lại: hiện lại đúng màn tổng kết 4 dòng', /Mỗi cấp đã gửi riêng một dòng/.test(g2.ST['report-wrap'].innerHTML));
@@ -586,6 +623,16 @@ function doanNopCap(srcText) {
   R('luuBai cất nopCap + baoCaoCap', /nopCap: capDaNop,\s*\n\s*baoCaoCap: baoCaoCap/.test(srcText));
   R('startPractice xoá dấu đã gửi khi sang bạn khác', /function startPractice\(\)[\s\S]{0,500}?capDaNop = \[\];\s*\n\s*baoCaoCap = \[\];/.test(srcText));
   R('JS không ném suốt 16 câu + mở lại', err === '');
+  R('mở trang lên: init gọi renderDiemLuu ngay sau moLaiBai', /moLaiBai\(\); \/\/[^\n]*\n\s*renderDiemLuu\(\);/.test(srcText));
+  R('luuBai vẽ lại khối điểm trước khi báo đã cất bài', /function luuBai\(\)[\s\S]{0,700}?renderDiemLuu\(\);\s*\n\s*return true;/.test(srcText));
+  R('xoaBai vẽ lại khối điểm — đổi bạn là điểm bạn cũ phải hết', /function xoaBai\(\)[\s\S]{0,200}?renderDiemLuu\(\);/.test(srcText));
+
+  // --- sang bạn khác: điểm bạn cũ không được nằm lại cuối bài ---
+  const errTruocDoiBan = err;
+  tryg(() => X.backToGate());
+  R('đổi bạn: JS không ném khi đưa em về cổng tên', err === errTruocDoiBan);
+  R('đổi bạn: khối điểm cuối bài xóa trắng, hết số của bạn cũ',
+    /Chưa có kết quả nào lưu trong máy em/.test(dB()) && !/đã nộp/.test(dB()));
   return { rows, posts: posts.length, err };
 }
 
@@ -603,14 +650,36 @@ const DOT_BIEN = [
   ['kho không lưu dấu đã gửi', '          nopCap: capDaNop,\n          baoCaoCap: baoCaoCap\n', ''],
   ['màn tổng kết lén gửi thêm một dòng', 'function submitPractice() {\n      if (submitted) return;', 'function submitPractice() {\n      if (submitted) return;\n      sendResult(payloadCuaCap(4, runState.attempts));'],
   ['đủ 4 cấp mà không dựng màn tổng kết', 'if (daDuBonCap()) submitPractice(); // màn tổng kết chỉ hiển thị, không gửi dòng thứ 5', ''],
+  ['nộp xong mà khối điểm cuối bài vẫn là số của lúc trước', '        renderDiemLuu();\n        return true;', '        return true;'],
+  ['đổi bạn xong điểm bạn cũ vẫn nằm cuối bài', '      try { localStorage.removeItem(KHO_PHUC_HOI); } catch (e) {}\n      renderDiemLuu();', '      try { localStorage.removeItem(KHO_PHUC_HOI); } catch (e) {}'],
+  ['mở trang lên mà khối điểm cuối bài còn trống', '      moLaiBai(); // có bài làm dở (trang vừa bị nạp lại) thì dựng tiếp, không bắt ghi tên lại\n      renderDiemLuu();', '      moLaiBai(); // có bài làm dở (trang vừa bị nạp lại) thì dựng tiếp, không bắt ghi tên lại'],
 ];
 DOT_BIEN.forEach(d => {
   if (srcN.indexOf(d[1]) < 0) { check('8d · đột biến "' + d[0] + '" có neo thật', false, 'khong tim thay neo trong nguon'); return; }
-  const m = doanNopCap(srcN.split(d[1]).join(d[2]));
-  const hong = m.rows.filter(r => !r[1]).map(r => r[0]);
+  const mm = doanNopCap(srcN.split(d[1]).join(d[2]));
+  const hong = mm.rows.filter(r => !r[1]).map(r => r[0]);
   check('8d · ĐỘT BIẾN "' + d[0] + '" phải bị bắt',
     hong.length > 0 && hong.some(t => xanh.indexOf(t) >= 0),
-    hong.length ? 'hong: ' + hong.slice(0, 2).join(' / ') : (m.err ? 'nem loi ' + m.err : 'KHONG HANG NAO HONG'));
+    hong.length ? 'hong: ' + hong.slice(0, 2).join(' / ') : (mm.err ? 'nem loi ' + mm.err : 'KHONG HANG NAO HONG'));
+  const chay = hong.filter(t => xanh.indexOf(t) >= 0).slice(0, 3).join(' / ');
+  notes.push('8d · đột biến "' + d[0] + '" ⇒ ' + (chay ? 'cháy ' + chay : 'KHONG HANG NAO HONG'));
+});
+
+// đột biến VỊ TRÍ khối điểm: đổi chỗ trong HTML phải làm hỏng đúng luật đang xanh
+const DOT_BIEN_HTML = [
+  ['khối điểm bị nhét vào sân luyện tập — chưa bấm tên là chưa thấy điểm',
+    '<div id="submit-bar"></div>\n      </div>',
+    '<div id="submit-bar"></div>\n        <div class="luu" id="diem-luu"><h3>ĐIỂM ĐÃ LƯU Ở CUỐI BÀI</h3><div id="diem-luu-body"></div></div>\n      </div>'],
+  ['khối điểm bị ẩn sẵn tới lúc nộp bài', '<div class="luu" id="diem-luu">', '<div class="luu hidden" id="diem-luu">'],
+];
+const xanhLuu = luatDiemLuu(htmlN).filter(r => r[1]).map(r => r[0]);
+DOT_BIEN_HTML.forEach(d => {
+  if (htmlN.indexOf(d[1]) < 0) { check('ĐIỂM ĐÃ LƯU · đột biến "' + d[0] + '" có neo thật', false, 'khong tim thay neo trong html'); return; }
+  const hong = luatDiemLuu(htmlN.split(d[1]).join(d[2])).filter(r => !r[1]).map(r => r[0]);
+  check('ĐIỂM ĐÃ LƯU · ĐỘT BIẾN "' + d[0] + '" phải bị bắt',
+    hong.length > 0 && hong.some(t => xanhLuu.indexOf(t) >= 0),
+    hong.length ? 'hong: ' + hong.join(' / ') : 'KHONG LUAT NAO HONG');
+  notes.push('ĐIỂM ĐÃ LƯU · đột biến "' + d[0] + '" ⇒ ' + (hong.length ? 'cháy ' + hong.join(' / ') : 'KHONG LUAT NAO HONG'));
 });
 
 // hàng ÂM TINH: chỉ đổi màu nền, máy nộp không việc gì ⇒ mọi hàng phải im lặng

@@ -43,6 +43,21 @@
       background-color: #e11d48;
       box-shadow: 0 0 6px rgba(225, 29, 72, 0.6);
     }
+    /* ĐIỂM ĐÃ LƯU CUỐI BÀI: khối này nằm NGOÀI #practice-wrap nên mở trang lên là thấy ngay,
+       không phải vượt cổng tên rồi mới mong thấy điểm của mình (#report-wrap chỉ hiện lúc nộp
+       đủ bốn cấp, nên em làm dở hai cấp là không còn chỗ nào coi điểm cả). */
+    .luu {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+    }
+    .luu h3 { font-size: 15px; font-weight: 900; color: #4338ca; margin-bottom: 6px; }
+    .luu > div > p:first-child { font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 6px; }
+    .luu-dong { font-size: 14px; font-weight: 800; margin: 3px 0; }
+    .luu-da { color: #047857; }
+    .luu-cho { color: #b45309; }
   </style>
 </head>
 <body class="p-3 sm:p-6 lg:p-8 text-slate-800">
@@ -406,6 +421,13 @@
 
       <!-- KHUNG BÁO CÁO SAU KHI KHOÁ -->
       <div id="report-wrap" class="hidden space-y-5"></div>
+
+      <!-- Điểm đã lưu: CUỐI bài và NGOÀI #practice-wrap. Nguồn là kho giữ bài trong máy em
+           nên mở trang lên (chưa bấm tên) vẫn thấy mình được bao nhiêu ở mỗi cấp. -->
+      <div class="luu" id="diem-luu">
+        <h3>ĐIỂM ĐÃ LƯU Ở CUỐI BÀI</h3>
+        <div id="diem-luu-body"></div>
+      </div>
     </section>
 
   </main>
@@ -988,6 +1010,7 @@
           nopCap: capDaNop,
           baoCaoCap: baoCaoCap
         }));
+        renderDiemLuu();
         return true;
       } catch (e) {
         // Chế độ ẩn danh hoặc mở file:// bị chặn localStorage: trang vẫn chạy bình
@@ -998,6 +1021,62 @@
 
     function xoaBai() {
       try { localStorage.removeItem(KHO_PHUC_HOI); } catch (e) {}
+      renderDiemLuu();
+    }
+
+    /* ================= ĐIỂM ĐÃ LƯU CUỐI BÀI =================
+       #report-wrap chỉ hiện lúc nộp đủ bốn cấp, dải "Cấp 4: 3/3 ★★★" của updateSubmitBar lại
+       nằm TRONG #practice-wrap — nên em mở trang lên mà chưa bấm tên thì không thấy điểm ở đâu.
+       Khối #diem-luu đứng ngoài cổng tên và đọc THẲNG kho giữ bài. Không gọi moLaiBai() để lấy
+       số: hàm đó dựng lại cả trang giữa lúc em đang nhìn, khối này chỉ được vẽ bằng dữ liệu. */
+    function docKhoDiem() {
+      let s = null;
+      try { s = JSON.parse(localStorage.getItem(KHO_PHUC_HOI) || 'null'); } catch (e) { return null; }
+      return s && s.attempts ? s : null;
+    }
+    function diemLuuHomNay() {
+      let o;
+      if (runState) o = { label: runState.label, attempts: runState.attempts, caps: baoCaoCap };
+      else {
+        const s = docKhoDiem();
+        if (!s) return null;
+        o = { label: s.ten, attempts: s.attempts, caps: s.baoCaoCap || [] };
+      }
+      let soNop = 0;
+      GRADED_LEVELS.forEach(function (l) { if (o.caps[l]) soNop++; });
+      if (!Object.keys(o.attempts).length && !soNop) return null;
+      o.daNop = soNop;
+      return o;
+    }
+    function renderDiemLuu() {
+      const box = document.getElementById('diem-luu-body');
+      if (!box) return;
+      const d = diemLuuHomNay();
+      if (!d) {
+        box.innerHTML = '<p>Chưa có kết quả nào lưu trong máy em. Làm kín cấp nào thì điểm cấp đó hiện ở đây và gửi về bảng của thầy ngay.</p>';
+        return;
+      }
+      let tongSao = 0;
+      const dsDong = GRADED_LEVELS.map(function (l) {
+        const b = d.caps[l];
+        if (b) {
+          tongSao += b.stars;
+          return '<p class="luu-dong luu-da">Cấp ' + l + ' · đã nộp · <span class="math-font">' +
+            b.dung + '/' + b.tong + '</span> câu đúng · ' + b.stars + '★ · ' +
+            (b.sent ? 'đã về bảng điểm của thầy' : 'vẫn nằm trong máy em, chưa gửi được') + '</p>';
+        }
+        let lam = 0, dung = 0;
+        keysCuaCap(l).forEach(function (k) {
+          const a = d.attempts[k];
+          if (a) { lam++; if (a.ok) dung++; }
+        });
+        if (!lam) return '<p class="luu-dong luu-cho">Cấp ' + l + ' · chưa làm · ' + keysCuaCap(l).length + ' câu</p>';
+        return '<p class="luu-dong luu-cho">Cấp ' + l + ' · đang làm · <span class="math-font">' + dung + '/' + lam +
+          '</span> câu đúng · còn ' + (keysCuaCap(l).length - lam) + ' câu chưa bấm Kiểm tra</p>';
+      });
+      box.innerHTML = '<p><b>' + d.label + '</b> · đã nộp ' + d.daNop + '/' + GRADED_LEVELS.length + ' cấp' +
+        ' · tổng ' + tongSao + '/' + MAX_SAO + ' sao. Trang giữ điểm trong máy em, mở lại vẫn thấy nguyên.</p>' +
+        dsDong.join('');
     }
 
     // Trả về true nếu màn hình đang hiển thị lại một bài làm dở.
@@ -1754,6 +1833,7 @@
       renderColumnBoard();
       renderGate();
       moLaiBai(); // có bài làm dở (trang vừa bị nạp lại) thì dựng tiếp, không bắt ghi tên lại
+      renderDiemLuu();
     });
   </script>
 </body>

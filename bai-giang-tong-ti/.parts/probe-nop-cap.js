@@ -129,6 +129,19 @@ function chay() {
   step('kho', iw.localStorage.getItem('${KHO}') ? 'co' : 'khong');
   step('postsTruocKhiCham', iw.__posts.length);
 
+  /* Khối ĐIỂM ĐÃ LƯU đo NGAY LÚC TRANG VẼ — trước cả cổng tên. Đây đúng là lúc em mở trang lên:
+     nằm trong #practice-wrap thì chưa bấm tên là chưa thấy điểm, còn #report-wrap phải nộp đủ bốn cấp mới hiện. */
+  var dL = idoc.getElementById('diem-luu'), dB = idoc.getElementById('diem-luu-body');
+  step('diemLuu', !dL || !dB ? 'khong-co-khoi'
+    : dL.closest('#practice-wrap') ? 'trong-khay-luyen-tap'
+    : !dL.offsetParent ? 'an' : 'mat-khoi');
+  step('diemLuuCo', dB && String(dB.textContent).trim() ? 'co-chu' : 'trong');
+  step('diemLuuDong', dB ? dB.querySelectorAll('.luu-dong').length : 'x');
+  step('diemLuuNop', dB && String(dB.textContent).indexOf('đã nộp') >= 0 ? 'co' : 'khong');
+  var bTen = dB ? dB.querySelector('p b') : null;
+  step('diemLuuTen', bTen ? bTen.textContent : 'khong-ten');
+  step('diemLuuCheDo', dB && String(dB.textContent).indexOf('nâng cao') >= 0 ? 'nc' : 'thuong');
+
   if (P === 'sach') { step('posts', iw.__posts.length); return done(); }
 
   function moCong(ten) {
@@ -199,6 +212,12 @@ function chay() {
     step('cap4-so', C4.so); step('cap4-dung', C4.dung); step('cap4-tong', C4.tong);
     step('banner', String($('#submit-bar').textContent).indexOf('Cấp 4 đã gửi') >= 0 ? 'co-banner' : 'khong-banner');
     step('tabDauGhi', String(idoc.querySelector('.lv[data-cap="4"]').textContent).indexOf('đã gửi') >= 0 ? 'co' : 'khong');
+    /* Cấp 4 vừa kín câu: khối ĐIỂM ĐÃ LƯU phải TỰ vẽ lại — em không bấm thêm nút nào. */
+    step('sauNop.demDong', idoc.querySelectorAll('#diem-luu-body .luu-dong').length);
+    step('sauNop.demDa', idoc.querySelectorAll('#diem-luu-body .luu-da').length);
+    step('sauNop.nop', String($('#diem-luu-body').textContent).indexOf('đã nộp 1/4 cấp') >= 0 ? 'co' : 'SAI');
+    var bDau = $('#diem-luu-body').querySelector('p b');
+    step('sauNop.ten', bDau ? bDau.textContent : 'khong-ten');
     ketLuan(); return done();
   }
   if (P === 'nua-cap5') {
@@ -256,6 +275,10 @@ function chay() {
     if (!nut) throw new Error('khong co nut "Ghi tên bạn khác"');
     nut.click();
     step('sauDoi.congTen', an(idoc.getElementById('name-gate')) ? 'VAN-AN' : 'hien');
+    /* đổi bạn là xoá kho ⇒ khối cuối bài phải về lời nhắc, không để điểm của bạn cũ nằm lại */
+    step('sauDoi.diemLuuDong', idoc.querySelectorAll('#diem-luu-body .luu-dong').length);
+    step('sauDoi.diemLuuNop', String($('#diem-luu-body').textContent).indexOf('đã nộp') >= 0 ? 'CON-DIEM-BAN-CU' : 'sach');
+    step('sauDoi.diemLuuCo', String($('#diem-luu-body').textContent).trim() ? 'co-chu' : 'trong');
     step('sauDoi.kho', iw.localStorage.getItem('${KHO}') ? 'con-kho' : 'xoa-sach');
     step('sauDoi.capDaNop', JSON.stringify(iw.capDaNop));
     var inp2 = $('#name-input');
@@ -521,6 +544,11 @@ function chay() {
     step('banner', String($('#submit-bar').textContent).indexOf('Cấp 4 đã gửi') >= 0 ? 'co-banner' : 'khong-banner');
     step('tabDauGhi', String(idoc.querySelector('.lv[data-cap="4"]').textContent).indexOf('đã gửi') >= 0 ? 'co' : 'khong');
     step('dauHieuVanAn', vanCau(4, 0).indexOf('Dấu hiệu') >= 0 ? 'CON-GOI-Y' : 'an');
+    /* cấp 4 nâng cao kín câu ⇒ khối cuối bài phải nói ĐỀ NÂNG CAO, không ghi đè biên lai đề thường */
+    step('nc4SauNop.demDong', idoc.querySelectorAll('#diem-luu-body .luu-dong').length);
+    step('nc4SauNop.demDa', idoc.querySelectorAll('#diem-luu-body .luu-da').length);
+    step('nc4SauNop.nop', String($('#diem-luu-body').textContent).indexOf('đã nộp 1/4 cấp') >= 0 ? 'co' : 'SAI');
+    step('nc4SauNop.cheDo', String($('#diem-luu-body').textContent).indexOf('nâng cao') >= 0 ? 'co-dau' : 'khong-dau');
     ketLuan(); return done();
   }
   if (P === 'nc-mo-lai') {
@@ -856,6 +884,17 @@ const DOT_BIEN = [
     sua: [["var ty = s.a + '/' + s.b, d = timTrongVan(van, ty, []);", 'var ty = s.a + \'/\' + s.b, d = -1;']] },
   { ten: 'N39-tha-the-de-viet-lai-de', mo: 'thả thẻ xong máy ghi CON SỐ của nó đè lên chữ đề in ("2/5" hóa "7") — mất trang sách', phase: ['nc-tat-thuong'],
     sua: [["var chuDe = chipEl ? chipEl.textContent : String(keo.gia);", "var chuDe = String(keo.gia);"]] },
+  /* --- đột biến KHỐI ĐIỂM ĐÃ LƯU cuối bài (lỗi thật 3/11: em mở trang lên không thấy điểm) --- */
+  { ten: 'M7-diem-luu-bi-nut-trong-khay', mo: 'khối điểm bị nhét vào #practice-wrap — chưa bấm tên là chưa thấy điểm', phase: ['sach', 'cap4', 'mo-lai'],
+    sua: [['    <div class="luu" id="diem-luu">\n      <h3>ĐIỂM ĐÃ LƯU Ở CUỐI BÀI</h3>\n      <div id="diem-luu-body"></div>\n    </div>\n  </section>', '  </section>'],
+      ['      <div id="submit-bar" style="margin-top:14px"></div>\n    </div>',
+       '      <div id="submit-bar" style="margin-top:14px"></div>\n      <div class="luu" id="diem-luu">\n        <h3>ĐIỂM ĐÃ LƯU Ở CUỐI BÀI</h3>\n        <div id="diem-luu-body"></div>\n      </div>\n    </div>']] },
+  { ten: 'M8-mo-trang-khong-ve-diem', mo: 'mở trang lên mà khối điểm còn trống dù máy đang giữ bài', phase: ['sach', 'mo-lai'],
+    sua: [['  moLaiBai();\n  renderDiemLuu();\n  selfTest();', '  moLaiBai();\n  selfTest();']] },
+  { ten: 'M9-nop-xong-khong-ve-diem', mo: 'nộp kín cấp rồi mà khối cuối bài vẫn là số của lúc trước', phase: ['sach', 'cap4'],
+    sua: [['    renderDiemLuu();\n    return true;', '    return true;']] },
+  { ten: 'M10-doi-ban-con-diem-ban-cu', mo: 'ghi tên bạn khác xong, điểm bạn cũ vẫn nằm ở cuối bài', phase: ['sach', 'cap4', 'du', 'doi-ban'],
+    sua: [['function xoaBai() {\n  try { localStorage.removeItem(KHO); } catch (e) {}\n  renderDiemLuu();\n}', 'function xoaBai() {\n  try { localStorage.removeItem(KHO); } catch (e) {}\n}']] },
   { ten: 'AM-TINH-doi-mau-banner', mo: 'chỉ đổi màu nền banner — phải KHÔNG cháy hàng nào', phase: P_ALL.concat(P_NC),
     sua: [['background:#DCFCE7', 'background:#F0FDF4']] }
 ];
@@ -927,12 +966,18 @@ function bang(kq) {
 
   if (kq.sach) {
     hang(L, 'sach', 'selfTest-loi', s['selfTest-loi'], '0');
-    hang(L, 'sach', 'soMucTkiem', s['soMucTkiem'], mayCoTieng ? '117' : '115');
+    hang(L, 'sach', 'soMucTkiem', s['soMucTkiem'], mayCoTieng ? '118' : '116');
     hang(L, 'sach', 'coTiengMay', s['coTiengMay'], 'co|khong', function (v) { return v === 'co' || v === 'khong'; });
     hang(L, 'sach', 'congTen', s['congTen'], 'hien');
     hang(L, 'sach', 'kho', s['kho'], 'khong');
     hang(L, 'sach', 'postsTruocKhiCham', s['postsTruocKhiCham'], '0');
     hang(L, 'sach', 'posts', s['posts'], '0');
+    /* Khối ĐIỂM ĐÃ LƯU phải thấy được NGAY trên màn hình chào — cổng tên còn chưa qua. */
+    hang(L, 'sach', 'diemLuu', s['diemLuu'], 'mat-khoi');
+    hang(L, 'sach', 'diemLuuCo', s['diemLuuCo'], 'co-chu');
+    hang(L, 'sach', 'diemLuuDong', s['diemLuuDong'], '0');
+    hang(L, 'sach', 'diemLuuNop', s['diemLuuNop'], 'khong');
+    hang(L, 'sach', 'diemLuuTen', s['diemLuuTen'], 'khong-ten');
   }
   /* L1+L2+L3: Cấp 4 kín câu → đúng MỘT dòng, total = số câu cấp 4, sao tính trong cấp */
   if (kq.cap4) {
@@ -954,6 +999,11 @@ function bang(kq) {
     postHang(L, c4, 'cap4', 0, 'loiSaiDau', 'Không sai câu nào', function (v) { return String(v).indexOf('Không sai câu nào') === 0; });
     postHang(L, c4, 'cap4', 0, 'dapAnDau', 'Bài 4.', function (v) { return String(v).indexOf('Bài 4.') === 0; });
     postHang(L, c4, 'cap4', 0, 'dapAnDong', '1');
+    /* L1 thêm: cùng lúc gửi dòng Sheet, khối điểm cuối bài phải tự vẽ — không em nào bấm thêm nút. */
+    hang(L, 'cap4', 'sauNop.demDong', c4['sauNop.demDong'], '4');
+    hang(L, 'cap4', 'sauNop.demDa', c4['sauNop.demDa'], '1');
+    hang(L, 'cap4', 'sauNop.nop', c4['sauNop.nop'], 'co');
+    hang(L, 'cap4', 'sauNop.ten', c4['sauNop.ten'], 'Ban Mai');
   }
   if (kq['nua-cap5']) {
     hang(L, 'nua-cap5', 'posts', n5['posts'], '0');
@@ -969,6 +1019,12 @@ function bang(kq) {
     hang(L, 'mo-lai', 'nutNop', ml['nutNop'], 'khong');
     hang(L, 'mo-lai', 'ghichuPhucHoi', ml['ghichuPhucHoi'], 'co');
     hang(L, 'mo-lai', 'posts', ml['posts'], '0');
+    /* L5 thêm: hôm sau mở lại, chưa bấm tên mà khối cuối bài đã liệt đủ bốn cấp của em. */
+    hang(L, 'mo-lai', 'diemLuu', ml['diemLuu'], 'mat-khoi');
+    hang(L, 'mo-lai', 'diemLuuCo', ml['diemLuuCo'], 'co-chu');
+    hang(L, 'mo-lai', 'diemLuuDong', ml['diemLuuDong'], '4');
+    hang(L, 'mo-lai', 'diemLuuNop', ml['diemLuuNop'], 'co');
+    hang(L, 'mo-lai', 'diemLuuTen', ml['diemLuuTen'], 'Ban Mai');
   }
   /* L4: cấp ôn làm kín vẫn im lặng, cả khi gọi thẳng nopCap(1) */
   if (kq.on) {
@@ -1005,6 +1061,11 @@ function bang(kq) {
     hang(L, 'sau-nop', 'reportTongKet', sn['reportTongKet'], 'co');
     hang(L, 'sau-nop', 'reportDuBon', sn['reportDuBon'], 'co');
     hang(L, 'sau-nop', 'luyenTapAn', sn['luyenTapAn'], 'an');
+    /* màn tổng kết TẮN (phần luyện tập bị ẩn) — khối cuối bài vẫn phải còn điểm bốn cấp */
+    hang(L, 'sau-nop', 'diemLuu', sn['diemLuu'], 'mat-khoi');
+    hang(L, 'sau-nop', 'diemLuuDong', sn['diemLuuDong'], '4');
+    hang(L, 'sau-nop', 'diemLuuNop', sn['diemLuuNop'], 'co');
+    hang(L, 'sau-nop', 'diemLuuTen', sn['diemLuuTen'], 'Ban Mai');
   }
   /* L6: đổi bạn là xoá sạch dấu "đã gửi" */
   if (kq['doi-ban']) {
@@ -1016,13 +1077,18 @@ function bang(kq) {
     postHang(L, db, 'doi-ban', 0, 'cap', '4');
     postHang(L, db, 'doi-ban', 0, 'dung', String(db['gl-dung']));
     postHang(L, db, 'doi-ban', 0, 'sao', '3');
+    /* L6 thêm: bạn mới thì khối cuối bài phải về lời nhắc — điểm của bạn cũ không được nằm lại */
+    hang(L, 'doi-ban', 'diemLuu', db['diemLuu'], 'mat-khoi');
+    hang(L, 'doi-ban', 'sauDoi.diemLuuDong', db['sauDoi.diemLuuDong'], '0');
+    hang(L, 'doi-ban', 'sauDoi.diemLuuNop', db['sauDoi.diemLuuNop'], 'sach');
+    hang(L, 'doi-ban', 'sauDoi.diemLuuCo', db['sauDoi.diemLuuCo'], 'co-chu');
   }
 
   /* ================= HÀNG CỦA MỤC 4 — MÁY CẮT PHẦN (L15) ================= */
   if (kq['may-4']) {
     const m4 = kq['may-4'];
     hang(L, 'may-4', 'selfTest-loi', m4['selfTest-loi'], '0');
-    hang(L, 'may-4', 'soMucTkiem', m4['soMucTkiem'], mayCoTieng ? '117' : '115');
+    hang(L, 'may-4', 'soMucTkiem', m4['soMucTkiem'], mayCoTieng ? '118' : '116');
     hang(L, 'may-4', 'nutTrongSoDo', m4['nutTrongSoDo'], '4-trong-so-do');
     hang(L, 'may-4', 'nutDungThanh', m4['nutDungThanh'], 'duoi-dung-thanh');
     hang(L, 'may-4', 'bamMotLanMotO', m4['bamMotLanMotO'], 'them-dung-1-o');
@@ -1125,6 +1191,10 @@ function bang(kq) {
     postHang(L, nc4, 'nc-cap4', 0, 'loiSaiDau', '(nâng cao) …', function (v) { return String(v).indexOf('(nâng cao)') === 0; });
     postHang(L, nc4, 'nc-cap4', 0, 'dapAnDau', '(nâng cao) Bài 4.1', function (v) { return String(v).indexOf('(nâng cao) Bài 4.1') === 0; });
     postHang(L, nc4, 'nc-cap4', 0, 'dapAnDong', '1');
+    hang(L, 'nc-cap4', 'nc4SauNop.demDong', nc4['nc4SauNop.demDong'], '4');
+    hang(L, 'nc-cap4', 'nc4SauNop.demDa', nc4['nc4SauNop.demDa'], '1');
+    hang(L, 'nc-cap4', 'nc4SauNop.nop', nc4['nc4SauNop.nop'], 'co');
+    hang(L, 'nc-cap4', 'nc4SauNop.cheDo', nc4['nc4SauNop.cheDo'], 'co-dau');
   }
   /* L11: công tắc + dấu đã gửi cùng sống trong kho giữ bài */
   if (kq['nc-mo-lai']) {
@@ -1138,6 +1208,11 @@ function bang(kq) {
     hang(L, 'nc-mo-lai', 'banner', nml['banner'], 'co-banner');
     hang(L, 'nc-mo-lai', 'nutNop', nml['nutNop'], 'khong');
     hang(L, 'nc-mo-lai', 'posts', nml['posts'], '0');
+    /* mở lại giữa đề nâng cao: khối điểm vẫn mang chữ nâng cao, không rơi về lời nhắc của đề thường */
+    hang(L, 'nc-mo-lai', 'diemLuu', nml['diemLuu'], 'mat-khoi');
+    hang(L, 'nc-mo-lai', 'diemLuuDong', nml['diemLuuDong'], '4');
+    hang(L, 'nc-mo-lai', 'diemLuuNop', nml['diemLuuNop'], 'co');
+    hang(L, 'nc-mo-lai', 'diemLuuCheDo', nml['diemLuuCheDo'], 'nc');
   }
   /* L10: hai chế độ hai nháp riêng ⇒ tắt công tắc vẫn gửi thêm được dòng của đề thường */
   if (kq['nc-tat-thuong']) {
