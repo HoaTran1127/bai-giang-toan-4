@@ -644,10 +644,10 @@ window.addEventListener("load", function () {
     chk(document.querySelectorAll("#flow-dir .demo").length === 2,
       "L12 ✗ Công tắc chiều phải có đúng 2 nút (xuôi · ngược)");
   });
-  /* L12 đo trên LƯỢC ĐỒ TINH (SVG đứng yên, không còn ếch bay).
-     Hai chiều chỉ khác nhau ở HƯỚNG mũi cung và lời trên nhãn bậc — cái thang, hàng đơn vị
-     và hàng số phải đứng nguyên. Nối được 4 thứ đó thì bé mới đọc ra "nhảy sang phải = ×10"
-     và "nhảy sang trái = ÷10" trên CÙNG một hình. */
+  /* L12 đo trên LƯỢC ĐỒ ĐỦ THANG: SVG vẽ đúng cái thang bé nhảy — đủ MỌI cột của hệ đo đang
+     chọn, chuỗi cung cất ở cột của đề, đi từng bậc và DỪNG ở ô tô xanh (cột đích). Chữ số 0
+     thêm vào hay bị xoá phải NHÌN THẤY trên từng cột, không chỉ nói trong lời. Ba lát cắt:
+     xuôi ×10 ba bậc · ngược ×10 ba bậc · ngược ×100 một bậc (diện tích đổi cả nhãn và số ô 0). */
   function soTrongD(s) {
     var ra = [], token = "";
     for (var t = 0; t < s.length; t++) {
@@ -659,38 +659,57 @@ window.addEventListener("load", function () {
     return ra;
   }
   function theoX(a, b) { return Number(a.getAttribute("x")) - Number(b.getAttribute("x")); }
-  function doLuocDo(i, xuong) {
-    var ten = xuong ? "Chiều xuôi" : "Chiều ngược";
+  function nhic(s, m) { return String(s).indexOf(m) >= 0; }
+  function doLuocDo(nut, deIdx) {
+    var e = EX1[deIdx], U = UFAM[e.fam].units, slots = UFAM[e.fam].slots, boc = Math.pow(10, slots);
+    var xuong = e.to >= e.from, soBuoc = Math.abs(e.to - e.from);
+    var ten = (xuong ? "Xuôi" : "Ngược") + " · " + chipLabel(e);
+    var doi = xuong ? "thêm" : "bớt", nguoc = xuong ? "bớt" : "thêm";
+    T(function () { document.querySelectorAll("#tabs-1 .demo")[deIdx].click(); });
+    T(function () { document.querySelectorAll("#flow-dir .demo")[nut].click(); });
     T(function () {
-      document.querySelectorAll("#flow-dir .demo")[i].click();
       var svg = document.querySelector("#flow-stage svg");
-      chk(!!svg, "L12 ✗ Không có lược đồ để đo");
+      chk(!!svg, "L12 ✗ " + ten + ": không có lược đồ để đo");
       if (!svg) return;
+      chk(svg.getAttribute("data-fam") === e.fam && svg.getAttribute("data-xuong") === (xuong ? "1" : "0") &&
+        svg.getAttribute("data-tu") === String(e.from) && svg.getAttribute("data-den") === String(e.to),
+        "L12 ✗ " + ten + ": lược đồ đang vẽ hệ " + svg.getAttribute("data-fam") + ", cột " +
+        svg.getAttribute("data-tu") + " ➔ " + svg.getAttribute("data-den") + " — bấm đề phải đổi đúng cái thang");
 
-      /* 1 · bốn cột của cái thang — tâm cột lấy từ hàng đơn vị, mọi thứ khác phải khớp vào đây */
+      /* 1 · ĐỦ mọi cột của hệ đo, hàng tên khớp đúng thang, tâm cột đều nhau */
       var dv = [].slice.call(svg.querySelectorAll("text.dv")).sort(theoX);
       var cot = dv.map(function (t) { return Number(t.getAttribute("x")); });
-      chk(cot.length === 4, "L12 ✗ " + ten + ": cái thang phải có 4 cột, đang có " + cot.length);
-      if (cot.length === 4) {
+      chk(dv.length === U.length, "L12 ✗ " + ten + ": lược đồ có " + dv.length + " cột nhưng thang " + e.fam + " có " + U.length + " — phải vẽ đủ mọi đơn vị, không cắt bớt");
+      chk(dv.map(function (t) { return t.textContent; }).join(",") === U.map(function (o) { return o.label; }).join(","),
+        "L12 ✗ " + ten + ': hàng đơn vị đọc "' + dv.map(function (t) { return t.textContent; }).join(" ") +
+        '" — phải đúng "' + U.map(function (o) { return o.label; }).join(" ") + '" theo thứ tự cột');
+      var tenRow = [].slice.call(svg.querySelectorAll("text.ten")).sort(theoX).map(function (t) { return t.textContent; }).join(",");
+      chk(tenRow === U.map(function (o) { return o.name; }).join(","),
+        'L12 ✗ ' + ten + ': hàng tên đơn vị đọc "' + tenRow.replace(/,/g, " ") + '" lệch thang "' +
+        U.map(function (o) { return o.name; }).join(" ") + '"');
+      if (cot.length > 2) {
         var k_cot = cot[1] - cot[0];
-        chk(k_cot > 0 && cot[2] - cot[1] === k_cot && cot[3] - cot[2] === k_cot,
-          "L12 ✗ " + ten + ": khoảng cách các cột là " + (cot[1] - cot[0]) + " / " + (cot[2] - cot[1]) + " / " + (cot[3] - cot[2]) + " — bậc thang phải đều nhau");
+        var deu = true;
+        for (var q = 2; q < cot.length; q++) if (cot[q] - cot[q - 1] !== k_cot) deu = false;
+        chk(deu && k_cot > 0, "L12 ✗ " + ten + ": khoảng cách cột không đều (" + k_cot + ", " + cot.join(", ") + ") — bậc thang bị méo");
       }
 
-      /* 2 · ba vòng cung NỐI TIẾP: cất-đáp đúng tâm cột, cùng cao độ, vồng lên, thuận chiều đi */
-      var arcs = [].slice.call(svg.querySelectorAll("path[marker-end]"));
-      chk(arcs.length === 3, "L12 ✗ " + ten + ": phải có đúng 3 vòng cung (3 bậc), đang có " + arcs.length);
+      /* 2 · chuỗi cung NỐI TIẾP: cất ở cột đề, đáp từng bậc, CÚI ở đúng ô tô xanh */
+      var arcs = [].slice.call(svg.querySelectorAll("path.cung"));
+      chk(arcs.length === soBuoc, "L12 ✗ " + ten + ": phải có đúng " + soBuoc + " vòng cung (" + soBuoc + " bậc), đang có " + arcs.length);
       var dau = [], cuoi = [];
       arcs.forEach(function (a) {
         var n = soTrongD(a.getAttribute("d"));
         chk(n.length === 6, 'L12 ✗ ' + ten + ': cung "' + a.getAttribute("d") + '" không có dạng M x,y Q mx,my x,y');
         if (n.length !== 6) return;
-        chk(n[1] === 58 && n[5] === 58 && n[3] < 58,
+        chk(n[1] === 56 && n[5] === 56 && n[3] < 56,
           "L12 ✗ " + ten + ": cung cất ở y=" + n[1] + ", đáp ở y=" + n[5] + ", đỉnh y=" + n[3] + " — mọi bậc phải cùng cao độ và vồng lên trên thang, khác là thang bị méo");
         chk(cot.indexOf(n[0]) >= 0 && cot.indexOf(n[4]) >= 0,
-          'L12 ✗ ' + ten + ': cung "' + a.getAttribute("d") + '" cất/đáp ở x=' + n[0] + "→" + n[4] + ", không trùng tâm cột nào (" + cot.join(", ") + ") — mũi tên chỉ ra ngoài thang");
+          'L12 ✗ ' + ten + ': cung "' + a.getAttribute("d") + '" cất/đáp ở x=' + n[0] + "→" + n[4] + ", không trùng tâm cột nào — mũi tên chỉ ra ngoài thang");
         chk(Math.abs(n[2] - (n[0] + n[4]) / 2) < 0.01,
-          "L12 ✗ " + ten + ": đỉnh cung lệch khỏi giữa hai cột (đỉnh x=" + n[2] + ", giữa phải là " + (n[0] + n[4]) / 2 + ") — mũi tên không chỉ sang cột kề");
+          "L12 ✗ " + ten + ": đỉnh cung lệch khỏi giữa hai cột (đỉnh x=" + n[2] + ") — mũi tên không chỉ sang cột kề");
+        chk(Math.abs(Number(a.getAttribute("data-den")) - Number(a.getAttribute("data-tu"))) === 1,
+          "L12 ✗ " + ten + ': cung "' + a.getAttribute("data-tu") + '" ➔ "' + a.getAttribute("data-den") + '" nhảy TẮT cột — bé sẽ đếm thiếu bậc');
         dau.push(n[0]); cuoi.push(n[4]);
       });
       for (var j = 0; j < dau.length; j++)
@@ -699,51 +718,83 @@ window.addEventListener("load", function () {
       for (j = 1; j < dau.length; j++)
         chk(dau[j] === cuoi[j - 1],
           "L12 ✗ " + ten + ": cung " + (j + 1) + " không nối tiếp cung " + j + " (" + cuoi[j - 1] + " → " + dau[j] + ") — thang bị đứt, bé đếm thiếu bậc");
+      chk(arcs.length && Number(arcs[0].getAttribute("data-tu")) === e.from,
+        "L12 ✗ " + ten + ": cú nhảy đầu cất ở cột " + (arcs[0] ? arcs[0].getAttribute("data-tu") : "?") + ", phải là cột của đề " + e.from);
+      chk(arcs.length && Number(arcs[arcs.length - 1].getAttribute("data-den")) === e.to,
+        "L12 ✗ " + ten + ": cú nhảy CUỐI dừng ở cột " + (arcs.length ? arcs[arcs.length - 1].getAttribute("data-den") : "?") + ", phải dừng đúng cột đích " + e.to + " — nhảy quá đích là bé tô nhầm chỗ");
 
-      /* 3 · nhãn ba bậc: đúng lời, đối nhau từng chữ, và đánh số theo chiều ĐI */
+      /* 3 · dấu từng bậc: đúng số lần gấp của một bậc, đánh số theo chiều ĐI, không lẫn chiều kia */
       var bac = [].slice.call(svg.querySelectorAll("text.bac"));
       var nhat = bac.map(function (t) { return t.textContent; });
-      chk(nhat.length === 3, "L12 ✗ " + ten + ": lược đồ phải có 3 nhãn bậc, đang có " + nhat.length);
-      var loi = xuong ? "thêm 1 chữ số 0 (×10)" : "bớt 1 chữ số 0 (÷10)";
-      var kia = xuong ? "÷10" : "×10";
+      chk(nhat.length === soBuoc, "L12 ✗ " + ten + ": lược đồ phải có " + soBuoc + " dấu bậc, đang có " + nhat.length);
       nhat.forEach(function (v, k) {
-        chk(v === "Bước " + (k + 1) + ": " + loi,
-          'L12 ✗ ' + ten + ': bậc ' + (k + 1) + ' ghi "' + v + '" — phải là "Bước ' + (k + 1) + ': ' + loi + '"');
+        chk(v === (k + 1) + " · " + (xuong ? "×" : "÷") + boc,
+          'L12 ✗ ' + ten + ': bậc ' + (k + 1) + ' ghi "' + v + '" — phải là "' + (k + 1) + " · " + (xuong ? "×" : "÷") + boc + '"');
       });
-      chk(nhat.join(",").indexOf(kia) < 0, "L12 ✗ " + ten + ": nhãn bậc lẫn cả dấu của chiều kia (" + kia + ") — bé không biết nhân hay chia");
-      var thuTu = bac.slice().sort(theoX)
-        .map(function (t) { return t.textContent.charAt(t.textContent.indexOf(":") - 1); }).join("");
-      chk(thuTu === (xuong ? "123" : "321"),
+      chk(nhat.join(",").indexOf(xuong ? "÷" : "×") < 0, "L12 ✗ " + ten + ": dấu bậc lẫn phép của chiều kia — bé không biết nhân hay chia");
+      var thuTu = bac.slice().sort(theoX).map(function (t) { return t.textContent.charAt(0); }).join("");
+      chk(thuTu === (xuong ? "123".slice(0, soBuoc) : "321".slice(3 - soBuoc)),
         "L12 ✗ " + ten + ": đọc từ trái sang thấy bậc " + thuTu + " — bậc 1 phải ở nơi ếch BẮT ĐẦU (" + (xuong ? "trái" : "phải") + ")");
 
-      /* 4 · cái thang đứng yên: hàng đơn vị luôn là ki-lô-mét → mét từ trái sang, không viết tắt */
-      var donVi = dv.map(function (t) { return t.textContent; }).join(",");
-      chk(donVi === "ki-lô-mét,héc-tô-mét,đề-ca-mét,mét", 'L12 ✗ ' + ten + ': hàng đơn vị đọc "' + donVi.replace(/,/g, " ") + '" — cái thang phải đứng nguyên, chỉ mũi tên đổi chiều');
-
-      /* 5 · hàng số: một giá trị viết ở 4 cột, đúng MỘT ô xanh và ô đó là đích của chiều này */
+      /* 4 · ô tô xanh là ĐÍCH của đề, cột chưa đi tới thì mờ và không có hàng số */
+      var Dich = [].slice.call(svg.querySelectorAll("rect[data-dich]"));
+      chk(Dich.length === 1, "L12 ✗ " + ten + ": có " + Dich.length + " ô tô xanh, lược đồ phải tô đúng 1 ô đích");
+      chk(Dich[0] && Dich[0].getAttribute("data-i") === String(e.to),
+        "L12 ✗ " + ten + ": ô tô xanh ở cột " + (Dich[0] ? Dich[0].getAttribute("data-i") : "?") + ", phải là cột đích " + e.to);
+      var Nguon = [].slice.call(svg.querySelectorAll("rect[data-nguon]"));
+      chk(Nguon.length === 1 && Nguon[0].getAttribute("data-i") === String(e.from),
+        'L12 ✗ ' + ten + ': ô đánh dấu "đề bài" phải ở cột nguồn ' + e.from);
       var so = [].slice.call(svg.querySelectorAll("text.so")).sort(theoX);
-      var daySo = so.map(function (t) { return t.textContent; });
-      chk(daySo.join(",") === "3 km,30 hm,300 dam,3 000 m",
-        'L12 ✗ ' + ten + ': hàng số đọc "' + daySo.join(" ") + '" — phải là cùng một giá trị viết ở 4 cột');
-      var dich = so.filter(function (t) { return t.getAttribute("fill") === "#1E8449"; });
-      chk(dich.length === 1, "L12 ✗ " + ten + ": hàng số phải có ĐÚNG 1 ô xanh (đích), đang có " + dich.length + ": " + dich.map(function (t) { return t.textContent; }).join(" / "));
-      chk(dich[0] && dich[0].textContent === (xuong ? "3 000 m" : "3 km"),
-        'L12 ✗ ' + ten + ': ô xanh là "' + (dich[0] ? dich[0].textContent : "?") + '", phải là "' + (xuong ? "3 000 m" : "3 km") + '" — ếch đáp đâu thì đích ở đó');
-      chk(dich[0] && Number(dich[0].getAttribute("x")) === (xuong ? cot[3] : cot[0]),
-        "L12 ✗ " + ten + ": ô đích không nằm ở cột cuối của chiều đó (x=" + (dich[0] ? dich[0].getAttribute("x") : "?") + ") — bé sẽ tô nhầm chỗ phải dừng");
+      chk(so.length === soBuoc + 1, "L12 ✗ " + ten + ": hàng số có ở " + so.length + " cột, phải có ở đúng " + (soBuoc + 1) + " cột đã đi qua (nguồn + " + soBuoc + " bậc)");
+      var ngoai = so.filter(function (t) { var i = Number(t.getAttribute("data-i")); return i < Math.min(e.from, e.to) || i > Math.max(e.from, e.to); });
+      chk(ngoai.length === 0, "L12 ✗ " + ten + ": in số vào cột chưa đi tới (" + ngoai.map(function (t) { return t.getAttribute("data-i"); }).join(",") + ") — bé sẽ nhảy nhầm chỗ");
+      var dichSo = so.filter(function (t) { return t.getAttribute("data-dich") === "1"; });
+      chk(dichSo.length === 1, "L12 ✗ " + ten + ": hàng số không có ô đích tô xanh");
 
-      /* 6 · chú thích + mô tả cho máy đọc màn hình nói CÙNG lời với nhãn */
+      /* 5 · chữ số 0 THÊM / XOÁ nhìn thấy được trên TỪNG cột cách cột đề */
+      so.forEach(function (t) {
+        var i = Number(t.getAttribute("data-i")), k = Math.abs(i - e.from) * slots;
+        var dEm = "", dXoa = "";
+        [].slice.call(t.querySelectorAll("tspan[data-them]")).forEach(function (p) { dEm += p.textContent; });
+        [].slice.call(t.querySelectorAll("tspan[data-xoa]")).forEach(function (p) { dXoa += p.textContent; });
+        var chuSo = dEm.replace(/0/g, "") + dXoa.replace(/0/g, "");
+        chk(chuSo === "", 'L12 ✗ ' + ten + ': cột ' + i + ' đánh dấu "' + (dEm + dXoa) + '" — chỉ được đánh dấu chữ số 0');
+        if (i >= e.from)
+          chk(dEm.length === k && dXoa === "",
+            'L12 ✗ ' + ten + ': cột ' + i + ' cách cột đề ' + (i - e.from) + ' bậc xuôi, phải in rõ ' + k + ' chữ số 0 THÊM, đang in "' + dEm + '"');
+        if (i <= e.from)
+          chk(dXoa.length === k && dEm === "",
+            'L12 ✗ ' + ten + ': cột ' + i + ' cách cột đề ' + (e.from - i) + ' bậc ngược, phải gạch ' + k + ' chữ số 0 BỊ XOÁ, đang gạch "' + dXoa + '"');
+      });
+      var chuXoa = [].slice.call(svg.querySelectorAll("tspan[data-xoa]"));
+      if (xuong) chk(chuXoa.length === 0, "L12 ✗ " + ten + ": chiều xuôi mà có chữ số gạch xoá — hai chiều lẫn vào nhau, bé không biết đang thêm hay bớt");
+      else chk(chuXoa.length === soBuoc && chuXoa.every(function (p) { return p.getAttribute("text-decoration") === "line-through"; }),
+        "L12 ✗ " + ten + ": chữ số 0 bị xoá phải còn nhìn thấy (gạch ngang) ở cả " + soBuoc + " bậc đã đi");
+
+      /* 6 · lời kể, chú thích và mô tả cho máy đọc phải CÙNG lời với dấu bậc */
+      var loiSvg = svg.querySelector("text.loi");
+      var dungLoi = "mỗi bước " + doi + " " + slots + " chữ số 0 (" + (xuong ? "×" : "÷") + boc + ")";
+      var saiLoi = "mỗi bước " + doi + " " + slots + " chữ số 0 (" + (xuong ? "×" : "÷") + (boc === 10 ? 100 : 10) + ")";
+      chk(!!loiSvg, "L12 ✗ " + ten + ": lược đồ mất dòng chữ kể chuyện");
+      if (loiSvg) {
+        chk(loiSvg.textContent.indexOf(dungLoi) >= 0, 'L12 ✗ ' + ten + ': dòng kể "' + loiSvg.textContent + '" thiếu "' + dungLoi + '"');
+        chk(loiSvg.textContent.indexOf(saiLoi) < 0, "L12 ✗ " + ten + ": dòng kể nói nhầm số lần gấp của một bậc (phải là " + boc + ")");
+        chk(loiSvg.textContent.indexOf("dừng ở ô tô xanh") >= 0, "L12 ✗ " + ten + ': dòng kể không nói chỗ phải dừng: "' + loiSvg.textContent + '"');
+        chk(loiSvg.textContent.indexOf(nguoc + " " + slots + " chữ số 0") < 0, "L12 ✗ " + ten + ": dòng kể lẫn lời của chiều kia (" + nguoc + ")");
+      }
       var cap = document.getElementById("flow-cap").textContent;
-      chk(cap.indexOf(xuong ? "thêm" : "bớt") >= 0, "L12 ✗ " + ten + ": chú thích không nói " + (xuong ? "THÊM" : "BỚT") + ": " + cap.slice(0, 60));
-      chk(cap.indexOf(xuong ? "gấp 10 lần" : "giảm 10 lần") >= 0,
-        "L12 ✗ " + ten + ": chú thích không ghi phép tính thật (" + (xuong ? "gấp" : "giảm") + " 10 lần): " + cap.slice(0, 60));
+      chk(cap.indexOf(doi) >= 0, "L12 ✗ " + ten + ": chú thích không nói " + doi.toUpperCase() + ": " + cap.slice(0, 60));
+      chk(cap.indexOf((xuong ? "gấp lên " : "giảm đi ") + boc + " lần") >= 0,
+        "L12 ✗ " + ten + ": chú thích không ghi phép tính thật (" + (xuong ? "gấp lên " : "giảm đi ") + boc + " lần): " + cap.slice(0, 70));
       var nhien = svg.getAttribute("aria-label") || "";
-      chk(nhien.indexOf(xuong ? "thêm" : "bớt") >= 0, "L12 ✗ " + ten + ": mô tả cho máy đọc không cùng lời với nhãn bậc: " + nhien);
-      KQ["flow" + (xuong ? "Xuoi" : "Nguoc")] = nhat[0] + " · " + dau.join(">") + "→" + cuoi.join(">") + " · đích " + (dich[0] ? dich[0].textContent : "?");
+      chk(nhic(nhien, doi) && nhic(nhien, "dừng ở ô tô xanh"), "L12 ✗ " + ten + ": mô tả cho máy đọc không cùng lời với lược đồ: " + nhien.slice(0, 80));
+      KQ["flow" + (xuong ? "Xuoi" : "Nguoc") + "_" + e.fam] = U.length + " cột · " + dau.join(">") + "→" + cuoi.join(">") +
+        " · đích cột " + e.to + " · " + dungLoi;
     }, 120);
   }
-  doLuocDo(1, false);
-  doLuocDo(0, true);
+  doLuocDo(1, 3);   /* 5 000 m ➔ km — ngược chiều, 3 bậc ×10, đủ 7 cột độ dài */
+  doLuocDo(0, 0);   /* 5 km ➔ m — xuôi chiều, 3 bậc ×10 */
+  doLuocDo(1, 4);   /* 500 dm² ➔ m² — hệ ×100: 1 bậc nhưng mỗi bậc gạch 2 chữ số 0 */
 
   /* ================= 15 · SỐ ĐO KÉP ĐI TRÊN CHÍNH CÁI THANG ================= */
   function chayKep(i) {

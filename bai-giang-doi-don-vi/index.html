@@ -692,7 +692,6 @@
   .bth-th-loai { width: 13%; font-size: clamp(9.5px, 1.8vw, 11.5px); font-weight: 900; background: #EDE8DE; color: #5B5347; }
   .bth-th-nhom { font-size: clamp(9px, 1.5vw, 11px); font-weight: 800; background: #F4EAD4; color: #7A6E5C; }
   .bth-th-nhom.base { background: #FEF3C7; color: #B45309; font-weight: 900; }
-  .bth-th-luat { width: 14%; font-size: clamp(9px, 1.5vw, 11px); font-weight: 800; background: #EDE8DE; color: #5B5347; }
   
   .bth-col-name { font-weight: 900; font-size: clamp(10.5px, 1.8vw, 13px); text-align: left; padding-left: 4px !important; }
   .bth-col-name.len { color: var(--blue); background: #EBF3FC; }
@@ -710,12 +709,6 @@
 
   .bth-row.area td { background: #FAF6FD; color: var(--purple); border: 1px solid #ECDDF9; }
   .bth-row.area td.base { background: #EBDCF7; border-color: var(--purple); color: #4F226E; }
-
-  .bth-col-rule { font-size: clamp(10px, 1.7vw, 11.5px); font-weight: 900; text-align: center; }
-  .bth-row.len .bth-col-rule { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
-  .bth-row.mass .bth-col-rule { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
-  .bth-row.area .bth-col-rule { background: #F3E8FF; color: var(--purple); border-color: #D8B4FE; }
-  .bth-sub-rule { display: block; font-size: clamp(8.5px, 1.4vw, 10px); font-weight: 800; opacity: .9; }
 </style>
 </head>
 <body>
@@ -760,7 +753,6 @@
             <th colspan="3" class="bth-th-nhom">Lớn hơn</th>
             <th class="bth-th-nhom base">Chuẩn ⭐</th>
             <th colspan="3" class="bth-th-nhom">Bé hơn</th>
-            <th class="bth-th-luat">Mỗi bước kề</th>
           </tr>
         </thead>
         <tbody>
@@ -773,7 +765,6 @@
             <td><b>dm</b><small>đề-xi-mét</small></td>
             <td><b>cm</b><small>xăng-ti-mét</small></td>
             <td><b>mm</b><small>mi-li-mét</small></td>
-            <td class="bth-col-rule"><b>×10 / ÷10</b><span class="bth-sub-rule">±1 số 0</span></td>
           </tr>
           <tr class="bth-row mass">
             <td class="bth-col-name mass">⚖️ Khối lượng</td>
@@ -784,7 +775,6 @@
             <td><b>hg</b><small>héc-tô-gam</small></td>
             <td><b>dag</b><small>đề-ca-gam</small></td>
             <td><b>g</b><small>gam</small></td>
-            <td class="bth-col-rule"><b>×10 / ÷10</b><span class="bth-sub-rule">±1 số 0</span></td>
           </tr>
           <tr class="bth-row area">
             <td class="bth-col-name area">⬜ Diện tích</td>
@@ -795,7 +785,6 @@
             <td><b>dm²</b><small>dm vuông</small></td>
             <td><b>cm²</b><small>cm vuông</small></td>
             <td><b>mm²</b><small>mm vuông</small></td>
-            <td class="bth-col-rule"><b>×100 / ÷100</b><span class="bth-sub-rule">±2 số 0</span></td>
           </tr>
         </tbody>
       </table>
@@ -806,7 +795,7 @@
       <button type="button" class="demo" data-dir="nguoc">⬅ Chiều ngược (Bớt 0)</button>
     </div>
 
-    <div class="viewport" id="flow-stage" style="background:#fff;border:2px solid var(--line);border-radius:14px;max-height:140px;padding:6px;margin:6px 0 4px"></div>
+    <div class="viewport" id="flow-stage" style="background:#fff;border:2px solid var(--line);border-radius:14px;max-height:210px;padding:6px;margin:6px 0 4px"></div>
     <p class="utab-cap" id="flow-cap"></p>
 
     <div class="predict hidden" id="pred-1">
@@ -2027,6 +2016,9 @@ function hienBangFam(fam) {
       if (k === fam && UTAB[k]) setTimeout(function () { UTAB[k].veLai(); }, 15);
     }
   });
+  /* Lược đồ đầu trang LUÔN đi theo cái thang đang hiện ra — bật sang hệ nào là thang
+     của hệ đó hiện lên lược đồ, đủ cột, nhảy đúng chiều đang chọn. */
+  if (window.FLOW) { FLOW.fam = fam; if (typeof veFlow === 'function') veFlow(); }
 }
 (function ganTabFam() {
   var bar = document.getElementById('utab-fam-bar');
@@ -2087,6 +2079,9 @@ function chipLabel(e) {
       b.onclick = function () {
         for (j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', j === idx);
         var e = EX1[idx];
+        /* Bấm đề là đổi CẢ thang lẫn lược đồ: lược đồ vẽ đúng đề vừa bấm, cùng hệ, cùng chiều. */
+        FLOW.de = idx; FLOW.dir = (e.to >= e.from ? 'xuong' : 'nguoc');
+        dongNutChieu();
         hienBangFam(e.fam); UTAB[e.fam].set(e.v, e.from, e.to, e.kep || null, e.giu || null);
       };
     })(tabs[i], i);
@@ -2094,78 +2089,125 @@ function chipLabel(e) {
 })();
 
 /* ================= FLOW DUY NHẤT — LƯỠC ĐỒ CUNG NHẢY =================
-   Cả bài chỉ đi trên một cái thang: chiều xuôi thì THÊM chữ số 0,
-   chiều ngược thì BỚT. Đổi công tắc là vẽ lại cung, đổi nhãn ×10/÷10
-   và đổi số đếm bậc theo chiều đi. */
-var FLOW = { dir: 'xuong' };
-/* LƯƯỢC ĐỒ TINH — không ếch bay, không animateMotion (tab nền là ếch đứng im, bé
-   không thấy chiều đi). Cái thang nằm nguyên: hàng đơn vị và hàng số KHÔNG đổi chỗ khi
-   lật công tắc. Hai chiều chỉ khác nhau ba thứ, và đúng ba thứ đó thôi:
-     · mũi cung bay thuận chiều hay ngược chiều,
-     · bậc đánh số theo chiều ĐI (xuôi thì 1·2·3 từ trái, ngược thì 3·2·1 từ trái),
-     · ô ĐÍCH tô xanh là cột con ếch đáp, tức cột cuối của chiều đó.
-   Thế là bé đọc được trên cùng một hình: sang phải = thêm 1 chữ số 0, sang trái = bớt 1. */
-var FLOW_COT = [105, 315, 525, 735];
-var FLOW_GIA_TRI = ['3 km', '30 hm', '300 dam', '3 000 m'];
-var FLOW_DON_VI = ['ki-lô-mét', 'héc-tô-mét', 'đề-ca-mét', 'mét'];
-function taoFlowSvgTinh(xuong) {
-  var c = FLOW_COT, n = c.length, h, i, d, nh, t;
-  var nhan = xuong ? 'thêm 1 chữ số 0 (×10)' : 'bớt 1 chữ số 0 (÷10)';
-  var cach = xuong ? 'ki-lô-mét đến mét, gấp lên 10 lần mỗi bậc' : 'mét đến ki-lô-mét, giảm đi 10 lần mỗi bậc';
+   Cái thang trong lược đồ CHÍNH LÀ cái thang bé nhảy bên dưới: đủ mọi cột của hệ đo đang
+   chọn (km · hm · dam · m · dm · cm · mm), số của đề đứng ở cột của nó, mỗi cú nhảy đi
+   thêm một bậc và DỪNG ở ô tô xanh — ô ĐÍCH. Cột chưa đi tới đứng mờ.
+   Mỗi bậc in rõ chữ số 0 vừa THÊM (màu hổ.lục) hay vừa BỊ XOÁ (gạch ngang, còn nhìn thấy). */
+var FLOW = { dir: 'xuong', fam: 'len', de: 0 };
+function deCungChieu(fam, xuong) {
+  var i;
+  for (i = 0; i < EX1.length; i++)
+    if (EX1[i].fam === fam && (EX1[i].to >= EX1[i].from) === xuong) return i;
+  for (i = 0; i < EX1.length; i++) if ((EX1[i].to >= EX1[i].from) === xuong) return i;
+  return 0;
+}
+/* Đề mà lược đồ đang vẽ: đúng đề bé bấm nếu cùng hệ và cùng chiều, nếu không thì
+   đề đại diện cho hệ + chiều đang bật — để lúc nào cũng có một câu chuyện thật trên thang. */
+function flowDe() {
+  var e = EX1[FLOW.de];
+  if (e && e.fam === FLOW.fam && ((e.to >= e.from) === (FLOW.dir === 'xuong'))) return e;
+  return EX1[deCungChieu(FLOW.fam, FLOW.dir === 'xuong')];
+}
+function taoFlowSvgTinh(de) {
+  var U = UFAM[de.fam].units, slots = UFAM[de.fam].slots, n = U.length;
+  var W = 840, boc = Math.floor((W - 120) / (n - 1)), le = (W - boc * (n - 1)) / 2, c = [], i, d;
+  for (i = 0; i < n; i++) c.push(le + i * boc);   /* tâm cột NGUYÊN và cách đều nhau — cửa đo sẽ đỏ nếu bậc thang lệch */
+  var bw = Math.min(boc - 10, 168);
+  var tu = de.from, den = de.to, xuong = den >= tu, soBuoc = Math.abs(den - tu);
+  var t = Math.pow(10, slots);
+  var nhan = xuong ? 'thêm ' + slots + ' chữ số 0 (×' + t + ')' : 'bớt ' + slots + ' chữ số 0 (÷' + t + ')';
   var mui = xuong ? '#F59E0B' : '#EF4444';
   var nen = xuong ? '#FEF3C7' : '#FEE2E2';
   var vien = xuong ? '#F59E0B' : '#EF4444';
   var chu = xuong ? '#B45309' : '#DC2626';
-  h = '<svg viewBox="0 0 840 150" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"' +
+  var B = digitsOnly(de.v);
+  /* Ba phần của một ô: chữ ĐỨNG NGUYÊN · chữ số 0 THÊM VÀO · chữ số 0 bị XOÁ còn nhìn thấy */
+  function choTam(i) {
+    var k = (i - tu) * slots;
+    if (k > 0) return { giu: B, them: zeros(k), xoa: '' };
+    if (k < 0) {
+      var m = -k, guot = B.slice(B.length - m);
+      if (m > B.length - 1 || !/^0+$/.test(guot)) return { giu: B, them: '', xoa: '' };
+      return { giu: B.slice(0, B.length - m), them: '', xoa: guot };
+    }
+    return { giu: B, them: '', xoa: '' };
+  }
+  var diTu = Math.min(tu, den), diDen = Math.max(tu, den);
+  var loi = fmt(Number(de.v)) + ' ' + U[tu].name + (de.kep ? ' ' + fmt(de.kep.v) + ' ' + labelOf(de.kep.unit) : '') +
+    ' ➔ ' + U[den].name + ' · nhảy ' + soBuoc + ' bước, mỗi bước ' + nhan + ', dừng ở ô tô xanh';
+  if (de.giu) loi += ' · phần ' + fmt(de.giu.v) + ' ' + labelOf(de.giu.unit) + ' đứng lại ở cột ' + U[tu].name;
+  else if (de.kep) loi += ' · rồi cộng ' + fmt(de.kep.v) + ' ' + labelOf(de.kep.unit) + ' đã đứng sẵn ở cột đích';
+  var h = '<svg viewBox="0 0 840 148" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"' +
     ' font-family="system-ui, -apple-system, sans-serif" role="img" id="flow-svg"' +
-    ' aria-label="Lược đồ nhảy: chiều ' + (xuong ? 'xuôi' : 'ngược') + ', mỗi bậc ' + nhan +', đi từ ' + cach + '.">' +
+    ' data-fam="' + de.fam + '" data-cot="' + n + '" data-tu="' + tu + '" data-den="' + den + '"' +
+    ' data-nhay="' + soBuoc + '" data-xuong="' + (xuong ? 1 : 0) + '"' +
+    ' aria-label="Lược đồ thang ' + U[0].name + ' đến ' + U[n - 1].name + ' đủ ' + n + ' cột: ' + loi + '.">' +
     '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"' +
     ' orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="' + mui + '"/></marker></defs>';
-  /*Ba vòng cung NỐI TIẾP nhau tại tâm cột, đi theo đúng chiều bé nhảy.*/
+  /* Cung NỐI TIẾP nhau tại tâm cột, cất ở cột nguồn và đáp đúng ở cột đích — không nhảy tắt. */
   h += '<g fill="none" stroke="' + mui + '" stroke-width="2.5" stroke-linecap="round">';
-  for (i = 0; i < n - 1; i++) {
-    /* cung thứ i theo chiều đi: thuận thì cất ở cột trái, ngược thì cất ở cột PHẢI */
-    d = xuong ? i : n - 2 - i;
-    h += '<path d="M' + (xuong ? c[d] : c[d + 1]) + ',58 Q' + ((c[d] + c[d + 1]) / 2) + ',30 ' +
-      (xuong ? c[d + 1] : c[d]) + ',58" marker-end="url(#arr)"/>';
+  for (i = 0; i < soBuoc; i++) {
+    d = xuong ? tu + i : tu - 1 - i;      /* bậc d ➔ d+1, ngược chiều thì đi từ phải sang trái */
+    var cat = xuong ? d : d + 1, dap = xuong ? d + 1 : d;   /* cột CẤT và cột ĐÁP theo chiều ĐI */
+    h += '<path class="cung" data-tu="' + cat + '" data-den="' + dap + '" d="M' + c[cat] +
+      ',56 Q' + ((c[d] + c[d + 1]) / 2) + ',14 ' + c[dap] + ',56" marker-end="url(#arr)"/>';
   }
   h += '</g>';
-  /*Nhãn ba bậc: số thứ tự đánh theo chiều ĐI, lời văn đối nhau từng chữ.*/
-  h += '<g text-anchor="middle" font-weight="900" font-size="11.5">';
-  for (i = 0; i < n - 1; i++) {
-    d = xuong ? i : n - 2 - i;
-    nh = i + 1;
-    t = (c[d] + c[d + 1]) / 2;
-    h += '<rect x="' + (t - 78) + '" y="4" width="156" height="24" rx="12" fill="' + nen + '"' +
-      ' stroke="' + vien + '" stroke-width="1.5"/>';
-    h += '<text class="bac" x="' + t + '" y="20" fill="' + chu + '">Bước ' + nh + ': ' + nhan + '</text>';
+  /* Mỗi cú nhảy một con dấu: số thứ tự theo chiều ĐI nhân với số lần gấp của một bậc. */
+  h += '<g text-anchor="middle" font-weight="900" font-size="11">';
+  for (i = 0; i < soBuoc; i++) {
+    d = xuong ? tu + i : tu - 1 - i;
+    var giua = (c[d] + c[d + 1]) / 2, nhanChip = (i + 1) + ' · ' + (xuong ? '×' : '÷') + t;
+    var ng = Math.min(nhanChip.length * 6.6 + 12, boc - 6);
+    h += '<rect x="' + (giua - ng / 2) + '" y="4" width="' + ng + '" height="22" rx="11" fill="' + nen +
+      '" stroke="' + vien + '" stroke-width="1.5"/>';
+    h += '<text class="bac" x="' + giua + '" y="19" fill="' + chu + '">' + nhanChip + '</text>';
   }
   h += '</g>';
-  /*Bốn cột của cái thang — hàng số và hàng đơn vị đứng nguyên, chỉ đổi ô đích.*/
-  var dich = xuong ? n - 1 : 0;
+  /* Đủ mọi cột của hệ đo: hàng số, hàng tên đơn vị đứng nguyên, chỉ ô đích đổi màu. */
   h += '<g text-anchor="middle">';
   for (i = 0; i < n; i++) {
-    var laDich = i === dich;
-    h += '<rect x="' + (c[i] - 55) + '" y="66" width="110" height="54" rx="12"' +
-      ' fill="' + (laDich ? '#D8F0E1' : '#fff') + '" stroke="' + (laDich ? '#16A34A' : '#93C5FD') + '"' +
-      ' stroke-width="' + (laDich ? '2.5' : '2') + '"/>';
-    h += '<text class="so" x="' + c[i] + '" y="90" font-size="17" font-weight="900"' +
-      ' fill="' + (laDich ? '#1E8449' : '#1E3A8A') + '">' + FLOW_GIA_TRI[i] + '</text>';
-    h += '<text class="dv" x="' + c[i] + '" y="109" font-size="11" font-weight="700"' +
-      ' fill="' + (laDich ? '#166534' : '#6B7280') + '">' + FLOW_DON_VI[i] + '</text>';
+    var laDich = i === den, diQua = (i >= diTu && i <= diDen), laNguon = i === tu;
+    var tam = diQua ? choTam(i) : null;
+    h += '<rect class="cot" data-i="' + i + '"' + (laDich ? ' data-dich="1"' : (laNguon ? ' data-nguon="1"' : '')) +
+      ' x="' + (c[i] - bw / 2) + '" y="58" width="' + bw + '" height="66" rx="12"' +
+      ' fill="' + (laDich ? '#D8F0E1' : diQua ? '#fff' : '#F8FAFC') + '"' +
+      ' stroke="' + (laDich ? '#16A34A' : diQua ? '#93C5FD' : '#E2E8F0') + '"' +
+      ' stroke-width="' + (laDich ? '3' : '2') + '"/>';
+    if (laDich) h += '<text class="dich" x="' + c[i] + '" y="74" font-size="9" font-weight="900" fill="#166534">đích</text>';
+    else if (laNguon) h += '<text class="nguon" x="' + c[i] + '" y="74" font-size="9" font-weight="900" fill="#1D4ED8">đề bài</text>';
+    if (tam) {
+      h += '<text class="so" data-i="' + i + '"' + (laDich ? ' data-dich="1"' : '') +
+        ' x="' + c[i] + '" y="92" font-size="16" font-weight="900">' +
+        '<tspan fill="#1E3A8A">' + tam.giu + '</tspan>' +
+        (tam.them ? '<tspan data-them="1" fill="#047857">' + tam.them + '</tspan>' : '') +
+        (tam.xoa ? '<tspan data-xoa="1" fill="#DC2626" text-decoration="line-through">' + tam.xoa + '</tspan>' : '') +
+        '</text>';
+    }
+    h += '<text class="dv" x="' + c[i] + '" y="107" font-size="12" font-weight="900"' +
+      ' fill="' + (laDich ? '#166534' : diQua ? '#334155' : '#94A3B8') + '">' + U[i].label + '</text>';
+    h += '<text class="ten" x="' + c[i] + '" y="119" font-size="8.5" font-weight="700"' +
+      ' fill="' + (diQua ? '#6B7280' : '#CBD5E1') + '">' + U[i].name + '</text>';
   }
-  h += '</g></svg>';
+  h += '</g>';
+  h += '<text class="loi" x="' + (W / 2) + '" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="' + chu + '">' + loi + '</text>';
+  h += '</svg>';
   return h;
 }
 function veFlow() {
   var stage = document.getElementById('flow-stage');
   if (!stage) return;
-  var xuong = FLOW.dir === 'xuong';
-  stage.innerHTML = taoFlowSvgTinh(xuong);
+  var de = flowDe(), xuong = de.to >= de.from, slots = UFAM[de.fam].slots;
+  stage.innerHTML = taoFlowSvgTinh(de);
   var cap = document.getElementById('flow-cap');
   if (cap) cap.innerHTML = xuong
-    ? '<span style="color:#B45309;font-weight:800;font-size:14px">💡 <b>Chiều xuôi (lớn ➔ bé):</b> Mỗi bước sang phải <b>thêm 1 số 0</b> (gấp 10 lần).</span>'
-    : '<span style="color:#2563EB;font-weight:800;font-size:14px">💡 <b>Chiều ngược (bé ➔ lớn):</b> Mỗi bước sang trái <b>bớt 1 số 0</b> (giảm 10 lần).</span>';
+    ? '<span style="color:#B45309;font-weight:800;font-size:14px">💡 <b>Chiều xuôi (đơn vị lớn ➔ đơn vị bé):</b> mỗi bước sang phải <b>thêm ' + slots + ' chữ số 0</b> (gấp lên ' + Math.pow(10, slots) + ' lần).</span>'
+    : '<span style="color:#2563EB;font-weight:800;font-size:14px">💡 <b>Chiều ngược (đơn vị bé ➔ đơn vị lớn):</b> mỗi bước sang trái <b>bớt ' + slots + ' chữ số 0</b> (giảm đi ' + Math.pow(10, slots) + ' lần).</span>';
+}
+function dongNutChieu() {
+  var nut = document.querySelectorAll('#flow-dir .demo');
+  for (var i = 0; i < nut.length; i++)
+    nut[i].classList.toggle('active', nut[i].getAttribute('data-dir') === FLOW.dir);
 }
 (function noiCongTacChieu() {
   var nut = document.querySelectorAll('#flow-dir .demo');
@@ -2176,8 +2218,8 @@ function veFlow() {
         FLOW.dir = b.getAttribute('data-dir');
         veFlow();
         coNoi('flow-' + FLOW.dir, FLOW.dir === 'xuong'
-          ? 'Chiều xuôi em nhé — mỗi lần nhảy sang cột bên phải là thêm một chữ số 0.'
-          : 'Chiều ngược thì bớt đi một chữ số 0, số sẽ co lại.', 'ok');
+          ? 'Chiều xuôi em nhé — mỗi lần nhảy sang cột bên phải là thêm chữ số 0, nhớ dừng ở ô tô xanh.'
+          : 'Chiều ngược thì bớt đi chữ số 0, số sẽ co lại, vẫn dừng ở ô tô xanh của cột đích.', 'ok');
       };
     })(nut[i]);
   }
@@ -3106,11 +3148,67 @@ function selfTest() {
   var maFlow = String(taoFlowSvgTinh);
   if (maFlow.indexOf('animateMotion') >= 0)
     err.push('Lược đồ flow còn dùng animateMotion — tab nền hoặc tắt hiệu ứng là ếch đứng im, bé không nhìn thấy chiều đi');
-  if (maFlow.indexOf("'thêm 1 chữ số 0 (×10)'") < 0 || maFlow.indexOf("'bớt 1 chữ số 0 (÷10)'") < 0)
-    err.push('Nhãn bậc hai chiều không đối lời nhau — phải có đủ "thêm 1 chữ số 0 (×10)" và "bớt 1 chữ số 0 (÷10)"');
+  if (maFlow.indexOf("chữ số 0 (×'") < 0 || maFlow.indexOf("chữ số 0 (÷'") < 0)
+    err.push('Nhãn bậc hai chiều không đối lời nhau — phải dựng đủ "thêm … chữ số 0 (×…)" và "bớt … chữ số 0 (÷…)"');
   if (/\+1 số 0|-1 số 0/.test(maFlow))
     err.push('Nhãn bậc còn viết tắt "+1 số 0" — bé đọc thành dấu cộng, không ra lời "thêm một chữ số 0"');
   if (maFlow.indexOf('marker-end') < 0) err.push('Lược đồ flow mất mũi tên — không đọc ra chiều đi');
+  /* LƯỢC ĐỒ PHẢI LÀ ĐỦ CÁI THANG, KHÔNG PHẢI MỘT MẢNH GỢI Ý: mọi cột của hệ đo hiện ra,
+     số của đề đứng ở cột của nó, chuỗi cung đi từng bậc và DỪNG ở ô tô xanh (cột đích),
+     mỗi bậc in rõ chữ số 0 thêm vào hay bị xoá đi. Dò trên 11 đề bằng SVG tạm — không bấm
+     vào trang thật, vì tự kiểm phải đo lúc trang còn nguyên sơ. */
+  luatFlow++;
+  EX1.forEach(function (e, ei) {
+    var U = UFAM[e.fam].units, slots = UFAM[e.fam].slots, boc = Math.pow(10, slots);
+    var ng = document.createElement('div');
+    ng.innerHTML = taoFlowSvgTinh(e);
+    var ten = chipLabel(e), dv = [], cung = [], d, t;
+    ng.querySelectorAll('text.dv').forEach(function (o) { dv.push(o.textContent); });
+    ng.querySelectorAll('path.cung').forEach(function (o) { cung.push([o.getAttribute('data-tu'), o.getAttribute('data-den')]); });
+    if (dv.length !== U.length)
+      err.push('Đề "' + ten + '": lược đồ có ' + dv.length + ' cột, thang phải đủ ' + U.length + ' cột');
+    if (dv.join(',') !== U.map(function (o) { return o.label; }).join(','))
+      err.push('Đề "' + ten + '": hàng đơn vị lược đồ "' + dv.join(',') + '" lệch thang "' +
+        U.map(function (o) { return o.label; }).join(',') + '"');
+    if (slots === 1 && U.length !== 7)
+      err.push('Hệ ×10 "' + e.fam + '": lược đồ phải đủ 7 cột như bảng chuẩn, đang có ' + U.length);
+    if (cung.length !== Math.abs(e.to - e.from))
+      err.push('Đề "' + ten + '": có ' + cung.length + ' vòng cung nhưng phải nhảy ' + Math.abs(e.to - e.from) + ' bước');
+    for (d = 1; d < cung.length; d++)
+      if (cung[d][0] !== cung[d - 1][1])
+        err.push('Đề "' + ten + '": cung ' + (d + 1) + ' cất ở cột ' + cung[d][0] + ' nhưng cung trước đáp ở cột ' + cung[d - 1][1]);
+    if (cung.length && cung[cung.length - 1][1] !== String(e.to))
+      err.push('Đề "' + ten + '": cú nhảy cuối dừng ở cột ' + cung[cung.length - 1][1] + ', phải dừng đúng cột đích ' + e.to);
+    t = ng.querySelectorAll('rect[data-dich]');
+    if (t.length !== 1) err.push('Đề "' + ten + '": có ' + t.length + ' ô tô xanh, lược đồ phải tô đúng 1 ô đích');
+    else if (t[0].getAttribute('data-i') !== String(e.to))
+      err.push('Đề "' + ten + '": ô tô xanh ở cột ' + t[0].getAttribute('data-i') + ', phải là cột đích ' + e.to);
+    /* Chữ số 0 THÊM / XOÁ phải nhìn thấy được ở TỪNG cột, không chỉ nói trong lời. */
+    ng.querySelectorAll('text.so').forEach(function (o) {
+      var i = Number(o.getAttribute('data-i')), k = Math.abs(i - e.from) * slots, dEm = '', dXoa = '';
+      o.querySelectorAll('tspan[data-them]').forEach(function (p) { dEm += p.textContent; });
+      o.querySelectorAll('tspan[data-xoa]').forEach(function (p) { dXoa += p.textContent; });
+      if (!/^[0-9]*$/.test(dEm + dXoa))
+        err.push('Đề "' + ten + '": cột ' + i + ' đánh dấu chữ số 0 bằng "' + (dEm + dXoa) + '", phải toàn số 0');
+      if (i >= e.from && dEm.length !== k)
+        err.push('Đề "' + ten + '": cột ' + i + ' cách cột nguồn ' + (i - e.from) + ' bậc chiều xuôi, phải in rõ ' + k + ' chữ số 0 THÊM, đang in ' + dEm.length);
+      if (i <= e.from && dXoa.length !== k)
+        err.push('Đề "' + ten + '": cột ' + i + ' cách cột nguồn ' + (e.from - i) + ' bậc chiều ngược, phải gạch ' + k + ' chữ số 0 BỊ XOÁ, đang gạch ' + dXoa.length);
+    });
+    var loi = ng.querySelector('text.loi');
+    var xuongDe = e.to >= e.from;
+    /* So bằng CHUỖI, không dùng regex: "(×10)" vào regex mất ngoặc thành nhóm bắt buộc. */
+    var dung = 'mỗi bước ' + (xuongDe ? 'thêm' : 'bớt') + ' ' + slots + ' chữ số 0 (' + (xuongDe ? '×' : '÷') + boc + ')';
+    var sai = 'mỗi bước ' + (xuongDe ? 'thêm' : 'bớt') + ' ' + slots + ' chữ số 0 (' + (xuongDe ? '×' : '÷') + (boc === 10 ? 100 : 10) + ')';
+    if (!loi) err.push('Đề "' + ten + '": lược đồ mất dòng chữ kể chuyện');
+    else if (loi.textContent.indexOf(dung) < 0)
+      err.push('Đề "' + ten + '": dòng kể "' + loi.textContent + '" thiếu "' + dung + '"');
+    else if (loi.textContent.indexOf(sai) >= 0)
+      err.push('Đề "' + ten + '": dòng kể nói nhầm số lần gấp của một bậc (phải là ' + boc + ')');
+  });
+  var svgS = document.querySelector('#flow-stage svg');
+  if (svgS && svgS.getAttribute('data-cot') !== String(UFAM[FLOW.fam].units.length))
+    err.push('Lược đồ đang vẽ ' + svgS.getAttribute('data-cot') + ' cột nhưng hệ ' + UFAM[FLOW.fam].title + ' có ' + UFAM[FLOW.fam].units.length);
   /* BẤM NÚT và KÉO THẺ phải dùng chung MỘT luật chặn: đi hai đường khác nhau là một đường
      xoá được chữ số thật (5 500 m bấm thành "5 km"), đường kia bị chặn — bé lớn lên với hai
      niềm tin trái ngược nhau trên cùng cái bảng. */
