@@ -606,29 +606,6 @@
   .nh-mini .dem-buoc.ngoai { color: var(--red); background: #FDF2F2; border-color: var(--red); }
   .nh-mini p { margin: 4px 0 0; font-size: 13.5px; font-weight: 800; color: #5B5347; }
   .nh-mini p b { color: var(--blue); }
-  .flow-mini-steps {
-    display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
-    margin: 4px auto; padding: 3px 8px; background: #FFFDF9; border: 1.5px solid var(--line);
-    border-radius: 999px; font-size: 12px; font-weight: 800;
-  }
-  .flow-step-node {
-    padding: 1px 7px; border-radius: 6px; background: #EAF2FB; border: 1.5px solid var(--blue);
-    color: var(--blue); font-weight: 900; font-size: 12.5px;
-  }
-  .flow-step-node.dau { background: var(--blue); color: #fff; }
-  .flow-step-node.den { background: var(--orange); border-color: #B45309; color: #fff; }
-  .flow-step-arrow {
-    display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 999px;
-    font-size: 11px; font-weight: 900;
-  }
-  .flow-step-arrow.xuoi { background: #FEF3C7; color: #B45309; }
-  .flow-step-arrow.nguoc { background: #FEE2E2; color: #DC2626; }
-  .flow-summary-tag {
-    display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 900;
-  }
-  .flow-summary-tag.xuoi { background: #D8F0E1; color: var(--green); }
-  .flow-summary-tag.nguoc { background: #FDE8CB; color: #B45309; }
   /* ---------- 3 BƯỚC TINH GỌN & TABS MỤC 1 ---------- */
   .steps-compact {
     display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
@@ -1760,7 +1737,7 @@ function veBangNhay(famKey) {
     baoRong(lo, st.node.tuan);
     if (!st.datSo) return;
     for (var i = 0; i < st.buoc.length; i++)
-      veCung(lo, st.node.tuan, st.node.o[st.buoc[i].tu], st.node.o[st.buoc[i].den], i + 1, false, (st.buoc[i].den >= st.buoc[i].tu ? ('+' + slots + ' số 0') : ('bớt ' + slots + ' số 0')));
+      veCung(lo, st.node.tuan, st.node.o[st.buoc[i].tu], st.node.o[st.buoc[i].den], i + 1, false, (st.buoc[i].den >= st.buoc[i].tu ? ('thêm ' + slots + ' chữ số 0') : ('bớt ' + slots + ' chữ số 0')));
     veEch(lo, st.node.tuan, st.node.o[st.vi]);
   }
   /* số của đề viết vào cột nguồn; đi lên thì chữ số TỰ DÀN sang trái (5000 m = 5·1000) */
@@ -1876,8 +1853,8 @@ function veBangNhay(famKey) {
       } else {
         var nextC = st.vi + huong();
         nhayBtn.innerHTML = (huong() > 0
-          ? '🐸 Bấm nhảy sang ' + ten(nextC) + ' (+' + slots + ' số 0) →'
-          : '🐸 ← Bấm nhảy sang ' + ten(nextC) + ' (bớt ' + slots + ' số 0)');
+          ? '🐸 Bấm nhảy sang ' + ten(nextC) + ' (thêm ' + slots + ' chữ số 0) →'
+          : '🐸 ← Bấm nhảy sang ' + ten(nextC) + ' (bớt ' + slots + ' chữ số 0)');
         nhayBtn.style.background = '#fff';
         nhayBtn.style.borderColor = '#B45309';
         nhayBtn.style.color = '#92400E';
@@ -2275,47 +2252,47 @@ var SEND_READY = FORM_ENDPOINT.indexOf('http') === 0;
 var LEVELS = {
   1: { title: 'Cấp 1: Thứ tự trên thang', hint: 'Ôn — nhìn cái thang ở Mục 1 mà trả lời.', graded: false,
     qs: [
-      { q: 'Đứng ngay SAU m (đi xuống) là ...', ans: 'dm', exp: 'km→hm→dam→m→<b>dm</b>→cm→mm.', cat: 'Mèo quên: đi xuống là bậc thấp hơn!' },
+      { q: 'Đứng ngay SAU m (đi xuống) là ...', ans: 'dm', exp: 'Sau m là héc-tô-mét.', cat: 'Mèo quên: đi xuống là bậc thấp hơn!' },
       { q: 'Đứng ngay TRƯỚC m (đi lên) là ...', ans: 'dam', exp: 'Trước m là <b>dam</b>.' },
       { q: 'Đơn vị độ dài LỚN nhất là ...', ans: 'km', exp: '<b>km</b> đứng đầu thang.' },
       { q: 'Đơn vị độ dài NHỎ nhất là ...', ans: 'mm', exp: '<b>mm</b> đứng cuối thang.' },
-      { q: 'Đứng ngay SAU km (đi xuống) là ...', ans: 'hm', exp: 'km→<b>hm</b>→dam→m. Sau km là héc-tô-mét.' },
+      { q: 'Đứng ngay SAU km (đi xuống) là ...', ans: 'hm', exp: 'Sau km là héc-tô-mét.' },
       { q: 'Đứng ngay TRƯỚC cm (đi lên) là ...', ans: 'dm', exp: 'Trên cm một bậc là <b>dm</b>.' },
-      { q: 'Đứng ngay TRƯỚC kg (đi lên) là ...', ans: 'yen', exp: 'tấn→tạ→yến→kg. Trước kg là <b>yến</b>.' },
-      { q: 'Đứng ngay SAU m² (đi xuống) là ...', ans: 'dm2', exp: 'm²→<b>dm²</b>→cm²→mm². Sau m² là dm².' }
+      { q: 'Đứng ngay TRƯỚC kg (đi lên) là ...', ans: 'yen', exp: 'Trước kg là yến.' },
+      { q: 'Đứng ngay SAU m² (đi xuống) là ...', ans: 'dm2', exp: 'Sau m² là dm².' }
     ] },
-  2: { title: 'Cấp 2: Độ dài đi XUỐNG', hint: 'Ôn — Thuận chiều: mỗi bậc THÊM 1 số 0 (×10).', graded: false,
+  2: { title: 'Cấp 2: Độ dài đi XUỐNG', hint: 'Ôn — Thuận chiều: mỗi bậc THÊM 1 chữ số 0 (×10).', graded: false,
     qs: [
-      { q: '2 km = … m', ans: 2000, exp: 'km→m 3 bậc thuận → thêm 3 số 0. 2 × 1 000 = <b>2 000</b>.', parts: [{ val: 2, unit: 'km' }], target: 'm' },
-      { q: '5 m = … cm', ans: 500, exp: 'm→cm 2 bậc thuận → thêm 2 số 0. 5 × 100 = <b>500</b>.', parts: [{ val: 5, unit: 'm' }], target: 'cm' },
-      { q: '7 dm = … mm', ans: 700, exp: 'dm→mm 2 bậc thuận → thêm 2 số 0. 7 × 100 = <b>700</b>.', parts: [{ val: 7, unit: 'dm' }], target: 'mm' },
-      { q: '4 hm = … dam', ans: 40, exp: '1 bậc thuận → thêm 1 số 0. 4 × 10 = <b>40</b>.', parts: [{ val: 4, unit: 'hm' }], target: 'dam' },
-      { q: '6 m = … mm', ans: 6000, exp: 'm→mm 3 bậc thuận → thêm 3 số 0. 6 × 1 000 = <b>6 000</b>.', parts: [{ val: 6, unit: 'm' }], target: 'mm', cat: 'Mèo đếm 2 bậc nên viết 600!' },
-      { q: '3 km = … dam', ans: 300, exp: 'km→dam 2 bậc thuận → thêm 2 số 0. 3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'km' }], target: 'dam' },
-      { q: '4 m 5 dm = … dm', ans: 45, exp: '4 m = 40 dm (thêm 1 số 0). 40 + 5 = <b>45 dm</b>.', parts: [{ val: 4, unit: 'm' }, { val: 5, unit: 'dm' }], target: 'dm' },
-      { q: '2 km 350 m = … m', ans: 2350, exp: '2 km = 2 000 m (thêm 3 số 0). 2 000 + 350 = <b>2 350 m</b>.', parts: [{ val: 2, unit: 'km' }, { val: 350, unit: 'm' }], target: 'm' }
+      { q: '2 km = … m', ans: 2000, exp: '2 × 1 000 = <b>2 000</b>.', parts: [{ val: 2, unit: 'km' }], target: 'm' },
+      { q: '5 m = … cm', ans: 500, exp: '5 × 100 = <b>500</b>.', parts: [{ val: 5, unit: 'm' }], target: 'cm' },
+      { q: '7 dm = … mm', ans: 700, exp: '7 × 100 = <b>700</b>.', parts: [{ val: 7, unit: 'dm' }], target: 'mm' },
+      { q: '4 hm = … dam', ans: 40, exp: '4 × 10 = <b>40</b>.', parts: [{ val: 4, unit: 'hm' }], target: 'dam' },
+      { q: '6 m = … mm', ans: 6000, exp: '6 × 1 000 = <b>6 000</b>.', parts: [{ val: 6, unit: 'm' }], target: 'mm', cat: 'Mèo đếm 2 bậc nên viết 600!' },
+      { q: '3 km = … dam', ans: 300, exp: '3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'km' }], target: 'dam' },
+      { q: '4 m 5 dm = … dm', ans: 45, exp: '4 m = 40 dm (thêm 1 chữ số 0). 40 + 5 = <b>45 dm</b>.', parts: [{ val: 4, unit: 'm' }, { val: 5, unit: 'dm' }], target: 'dm' },
+      { q: '2 km 350 m = … m', ans: 2350, exp: '2 km = 2 000 m (thêm 3 chữ số 0). 2 000 + 350 = <b>2 350 m</b>.', parts: [{ val: 2, unit: 'km' }, { val: 350, unit: 'm' }], target: 'm' }
     ] },
-  3: { title: 'Cấp 3: Độ dài đi LÊN', hint: 'Ôn — Ngược chiều: mỗi bậc BỚT 1 số 0 (÷10).', graded: false,
+  3: { title: 'Cấp 3: Độ dài đi LÊN', hint: 'Ôn — Ngược chiều: mỗi bậc BỚT 1 chữ số 0 (÷10).', graded: false,
     qs: [
-      { q: '300 cm = … m', ans: 3, exp: 'cm→m 2 bậc ngược → bớt 2 số 0. 300 ÷ 100 = <b>3</b>.', parts: [{ val: 300, unit: 'cm' }], target: 'm' },
-      { q: '50 dm = … m', ans: 5, exp: '1 bậc ngược → bớt 1 số 0. 50 ÷ 10 = <b>5</b>.', parts: [{ val: 50, unit: 'dm' }], target: 'm' },
-      { q: '2 000 m = … km', ans: 2, exp: '3 bậc ngược → bớt 3 số 0. 2 000 ÷ 1 000 = <b>2</b>.', parts: [{ val: 2000, unit: 'm' }], target: 'km' },
-      { q: '90 mm = … cm', ans: 9, exp: '1 bậc ngược → bớt 1 số 0. 90 ÷ 10 = <b>9</b>.', parts: [{ val: 90, unit: 'mm' }], target: 'cm' },
-      { q: '700 cm = … m', ans: 7, exp: 'cm→m 2 bậc ngược → bớt 2 số 0. 700 ÷ 100 = <b>7</b>.', parts: [{ val: 700, unit: 'cm' }], target: 'm' },
-      { q: '4 000 m = … dam', ans: 400, exp: 'm→dam 1 bậc ngược → bớt 1 số 0. 4 000 ÷ 10 = <b>400</b>.', parts: [{ val: 4000, unit: 'm' }], target: 'dam', cat: 'Mèo xoá hai chữ số 0 thành 40!' },
-      { q: '1 500 m = … km … m', ans: 1, ans2: 500, tach: true, exp: 'Tách 1 500 m = 1 000 m + 500 m. 1 000 m bớt 3 số 0 = 1 km, 500 m đứng lại → <b>1 km 500 m</b>.', parts: [{ val: 1500, unit: 'm' }], target: 'km' },
-      { q: '450 cm = … m … cm', ans: 4, ans2: 50, tach: true, exp: 'Tách 450 cm = 400 cm + 50 cm. 400 cm bớt 2 số 0 = 4 m, 50 cm đứng lại → <b>4 m 50 cm</b>.', parts: [{ val: 450, unit: 'cm' }], target: 'm' }
+      { q: '300 cm = … m', ans: 3, exp: '300 ÷ 100 = <b>3</b>.', parts: [{ val: 300, unit: 'cm' }], target: 'm' },
+      { q: '50 dm = … m', ans: 5, exp: '50 ÷ 10 = <b>5</b>.', parts: [{ val: 50, unit: 'dm' }], target: 'm' },
+      { q: '2 000 m = … km', ans: 2, exp: '2 000 ÷ 1 000 = <b>2</b>.', parts: [{ val: 2000, unit: 'm' }], target: 'km' },
+      { q: '90 mm = … cm', ans: 9, exp: '90 ÷ 10 = <b>9</b>.', parts: [{ val: 90, unit: 'mm' }], target: 'cm' },
+      { q: '700 cm = … m', ans: 7, exp: '700 ÷ 100 = <b>7</b>.', parts: [{ val: 700, unit: 'cm' }], target: 'm' },
+      { q: '4 000 m = … dam', ans: 400, exp: '4 000 ÷ 10 = <b>400</b>.', parts: [{ val: 4000, unit: 'm' }], target: 'dam', cat: 'Mèo xoá hai chữ số 0 thành 40!' },
+      { q: '1 500 m = … km … m', ans: 1, ans2: 500, tach: true, exp: 'Tách 1 500 m = 1 000 m + 500 m. 1 000 m bớt 3 chữ số 0 = 1 km, 500 m đứng lại → <b>1 km 500 m</b>.', parts: [{ val: 1500, unit: 'm' }], target: 'km' },
+      { q: '450 cm = … m … cm', ans: 4, ans2: 50, tach: true, exp: 'Tách 450 cm = 400 cm + 50 cm. 400 cm bớt 2 chữ số 0 = 4 m, 50 cm đứng lại → <b>4 m 50 cm</b>.', parts: [{ val: 450, unit: 'cm' }], target: 'm' }
     ] },
   4: { title: 'Cấp 4: Khối lượng', hint: 'Chấm điểm — thuận thêm 0, ngược bớt 0.', graded: true,
     qs: [
-      { q: '3 tạ = … kg', ans: 300, exp: 'tạ→kg 2 bậc thuận → thêm 2 số 0. 3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'ta' }], target: 'kg', cat: 'Mèo đếm thiếu 1 bậc!' },
-      { q: '5 000 g = … kg', ans: 5, exp: 'g→kg 3 bậc ngược → bớt 3 số 0. 5 000 ÷ 1 000 = <b>5</b>.', parts: [{ val: 5000, unit: 'g' }], target: 'kg', cat: 'Mèo coi kg→g là ×100!' },
-      { q: '6 yến = … kg', ans: 60, exp: 'yến→kg 1 bậc thuận → thêm 1 số 0. 6 × 10 = <b>60</b>.', parts: [{ val: 6, unit: 'yen' }], target: 'kg' },
-      { q: '40 tạ = … tấn', ans: 4, exp: '1 bậc ngược → bớt 1 số 0. 40 ÷ 10 = <b>4</b>.', parts: [{ val: 40, unit: 'ta' }], target: 'tan' },
-      { q: '2 tấn = … kg', ans: 2000, exp: 'tấn→kg 3 bậc thuận → thêm 3 số 0. 2 × 1 000 = <b>2 000</b>.', parts: [{ val: 2, unit: 'tan' }], target: 'kg', cat: 'Mèo viết 200 — thiếu 1 chữ số 0!' },
-      { q: '800 kg = … tạ', ans: 8, exp: 'kg→tạ 2 bậc ngược → bớt 2 số 0. 800 ÷ 100 = <b>8</b>.', parts: [{ val: 800, unit: 'kg' }], target: 'ta' },
-      { q: '4 tấn 5 tạ = … tạ', ans: 45, exp: '4 tấn = 40 tạ (thêm 1 số 0). 40 + 5 = <b>45 tạ</b>.', parts: [{ val: 4, unit: 'tan' }, { val: 5, unit: 'ta' }], target: 'ta' },
-      { q: '5 400 kg = … tấn … kg', ans: 5, ans2: 400, tach: true, exp: 'Tách 5 400 kg = 5 000 kg + 400 kg. 5 000 kg bớt 3 số 0 = 5 tấn, 400 kg đứng lại → <b>5 tấn 400 kg</b>.', parts: [{ val: 5400, unit: 'kg' }], target: 'tan' }
+      { q: '3 tạ = … kg', ans: 300, exp: '3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'ta' }], target: 'kg', cat: 'Mèo đếm thiếu 1 bậc!' },
+      { q: '5 000 g = … kg', ans: 5, exp: '5 000 ÷ 1 000 = <b>5</b>.', parts: [{ val: 5000, unit: 'g' }], target: 'kg', cat: 'Mèo coi kg→g là ×100!' },
+      { q: '6 yến = … kg', ans: 60, exp: '6 × 10 = <b>60</b>.', parts: [{ val: 6, unit: 'yen' }], target: 'kg' },
+      { q: '40 tạ = … tấn', ans: 4, exp: '40 ÷ 10 = <b>4</b>.', parts: [{ val: 40, unit: 'ta' }], target: 'tan' },
+      { q: '2 tấn = … kg', ans: 2000, exp: '2 × 1 000 = <b>2 000</b>.', parts: [{ val: 2, unit: 'tan' }], target: 'kg', cat: 'Mèo viết 200 — thiếu 1 chữ số 0!' },
+      { q: '800 kg = … tạ', ans: 8, exp: '800 ÷ 100 = <b>8</b>.', parts: [{ val: 800, unit: 'kg' }], target: 'ta' },
+      { q: '4 tấn 5 tạ = … tạ', ans: 45, exp: '4 tấn = 40 tạ (thêm 1 chữ số 0). 40 + 5 = <b>45 tạ</b>.', parts: [{ val: 4, unit: 'tan' }, { val: 5, unit: 'ta' }], target: 'ta' },
+      { q: '5 400 kg = … tấn … kg', ans: 5, ans2: 400, tach: true, exp: 'Tách 5 400 kg = 5 000 kg + 400 kg. 5 000 kg bớt 3 chữ số 0 = 5 tấn, 400 kg đứng lại → <b>5 tấn 400 kg</b>.', parts: [{ val: 5400, unit: 'kg' }], target: 'tan' }
     ] },
   5: { title: 'Cấp 5: Số đo kép', hint: 'Chấm điểm — đổi phần lớn sang cột đích (thêm 0) rồi CỘNG phần nhỏ.', graded: true,
     qs: [
@@ -2324,46 +2301,46 @@ var LEVELS = {
       { q: '3 kg 45 g = … g', ans: 3045, exp: '3 kg = 3 000 g. 3 000 + 45 = <b>3 045</b>.', parts: [{ val: 3, unit: 'kg' }, { val: 45, unit: 'g' }], target: 'g', cat: 'Mèo viết 3 450 — quên 45 g chỉ thêm 2 chữ số!' },
       { q: '5 km 7 hm = … hm', ans: 57, exp: '5 km = 50 hm. 50 + 7 = <b>57</b>.', parts: [{ val: 5, unit: 'km' }, { val: 7, unit: 'hm' }], target: 'hm' },
       { q: '7 tạ 5 kg = … kg', ans: 705, exp: '7 tạ = 700 kg. 700 + 5 = <b>705</b>.', parts: [{ val: 7, unit: 'ta' }, { val: 5, unit: 'kg' }], target: 'kg', cat: 'Mèo viết 75 — quên 7 tạ là 700 kg!' },
-      { q: '2 km 5 m = … m', ans: 2005, exp: '2 km = 2 000 m. 2 000 + 5 = <b>2 005</b>.', parts: [{ val: 2, unit: 'km' }, { val: 5, unit: 'm' }], target: 'm', cat: 'Mèo viết 25 — hai số 0 ở giữa bị quên!' },
+      { q: '2 km 5 m = … m', ans: 2005, exp: '2 km = 2 000 m. 2 000 + 5 = <b>2 005</b>.', parts: [{ val: 2, unit: 'km' }, { val: 5, unit: 'm' }], target: 'm', cat: 'Mèo viết 25 — hai chữ số 0 ở giữa bị quên!' },
       { q: '4 m 5 cm = … cm', ans: 405, exp: '4 m = 400 cm. 400 + 5 = <b>405</b>.', parts: [{ val: 4, unit: 'm' }, { val: 5, unit: 'cm' }], target: 'cm' },
       { q: '8 kg 30 g = … g', ans: 8030, exp: '8 kg = 8 000 g. 8 000 + 30 = <b>8 030</b>.', parts: [{ val: 8, unit: 'kg' }, { val: 30, unit: 'g' }], target: 'g', cat: 'Mèo viết 8 300 — 30 g chỉ thêm 2 chữ số!' },
       { q: '3 km 2 hm 5 dam = … dam', ans: 325, exp: '3 km = 300 dam, 2 hm = 20 dam. 300 + 20 + 5 = <b>325 dam</b>.', parts: [{ val: 3, unit: 'km' }, { val: 2, unit: 'hm' }, { val: 5, unit: 'dam' }], target: 'dam' },
       { q: '2 tấn 4 tạ 50 kg = … kg', ans: 2450, exp: '2 tấn = 2 000 kg, 4 tạ = 400 kg. 2 000 + 400 + 50 = <b>2 450 kg</b>.', parts: [{ val: 2, unit: 'tan' }, { val: 4, unit: 'ta' }, { val: 50, unit: 'kg' }], target: 'kg' }
     ] },
-  6: { title: 'Cấp 6: Bẫy diện tích', hint: 'Chấm điểm — thấy ² là thuận thêm 2 số 0, ngược bớt 2 số 0 mỗi bậc.', graded: true,
+  6: { title: 'Cấp 6: Bẫy diện tích', hint: 'Chấm điểm — thấy ² là thuận thêm 2 chữ số 0, ngược bớt 2 chữ số 0 mỗi bậc.', graded: true,
     qs: [
-      { q: '1 m² = … dm²', ans: 100, exp: 'Diện tích 1 bậc thuận → <b>thêm 2 số 0 (×100)</b> = <b>100</b>.', parts: [{ val: 1, unit: 'm2' }], target: 'dm2', cat: 'Mèo nhân 10 vì quen đổi độ dài!' },
-      { q: '3 dm² = … cm²', ans: 300, exp: '1 bậc thuận → thêm 2 số 0. 3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'dm2' }], target: 'cm2', cat: 'Mèo viết 30 — thiếu 1 chữ số 0!' },
-      { q: '200 cm² = … dm²', ans: 2, exp: '1 bậc ngược → bớt 2 số 0. 200 ÷ 100 = <b>2</b>.', parts: [{ val: 200, unit: 'cm2' }], target: 'dm2' },
-      { q: '2 m² = … cm²', ans: 20000, exp: 'm²→cm² 2 bậc thuận → thêm 4 số 0. 2 × 10 000 = <b>20 000</b>.', parts: [{ val: 2, unit: 'm2' }], target: 'cm2', cat: 'Mèo đếm 1 bậc nên ra 200!' },
-      { q: '500 dm² = … m²', ans: 5, exp: 'dm²→m² 1 bậc ngược → bớt 2 số 0. 500 ÷ 100 = <b>5</b>.', parts: [{ val: 500, unit: 'dm2' }], target: 'm2', cat: 'Mèo xoá 1 chữ số 0 thay vì 2!' },
-      { q: '7 m² = … dm²', ans: 700, exp: '1 bậc diện tích thuận thêm 2 số 0 → 7 × 100 = <b>700</b>.', parts: [{ val: 7, unit: 'm2' }], target: 'dm2' },
-      { q: '4 m² 25 dm² = … dm²', ans: 425, exp: '4 m² = 400 dm² (thêm 2 số 0). 400 + 25 = <b>425 dm²</b>.', parts: [{ val: 4, unit: 'm2' }, { val: 25, unit: 'dm2' }], target: 'dm2' },
-      { q: '320 dm² = … m² … dm²', ans: 3, ans2: 20, tach: true, exp: 'Tách 320 dm² = 300 dm² + 20 dm². 300 dm² bớt 2 số 0 = 3 m², 20 dm² đứng lại → <b>3 m² 20 dm²</b>.', parts: [{ val: 320, unit: 'dm2' }], target: 'm2' }
+      { q: '1 m² = … dm²', ans: 100, exp: '1 × 100 = <b>100</b>.', parts: [{ val: 1, unit: 'm2' }], target: 'dm2', cat: 'Mèo nhân 10 vì quen đổi độ dài!' },
+      { q: '3 dm² = … cm²', ans: 300, exp: '3 × 100 = <b>300</b>.', parts: [{ val: 3, unit: 'dm2' }], target: 'cm2', cat: 'Mèo viết 30 — thiếu 1 chữ số 0!' },
+      { q: '200 cm² = … dm²', ans: 2, exp: '200 ÷ 100 = <b>2</b>.', parts: [{ val: 200, unit: 'cm2' }], target: 'dm2' },
+      { q: '2 m² = … cm²', ans: 20000, exp: '2 × 10 000 = <b>20 000</b>.', parts: [{ val: 2, unit: 'm2' }], target: 'cm2', cat: 'Mèo đếm 1 bậc nên ra 200!' },
+      { q: '500 dm² = … m²', ans: 5, exp: '500 ÷ 100 = <b>5</b>.', parts: [{ val: 500, unit: 'dm2' }], target: 'm2', cat: 'Mèo xoá 1 chữ số 0 thay vì 2!' },
+      { q: '7 m² = … dm²', ans: 700, exp: '7 × 100 = <b>700</b>.', parts: [{ val: 7, unit: 'm2' }], target: 'dm2' },
+      { q: '4 m² 25 dm² = … dm²', ans: 425, exp: '4 m² = 400 dm² (thêm 2 chữ số 0). 400 + 25 = <b>425 dm²</b>.', parts: [{ val: 4, unit: 'm2' }, { val: 25, unit: 'dm2' }], target: 'dm2' },
+      { q: '320 dm² = … m² … dm²', ans: 3, ans2: 20, tach: true, exp: 'Tách 320 dm² = 300 dm² + 20 dm². 300 dm² bớt 2 chữ số 0 = 3 m², 20 dm² đứng lại → <b>3 m² 20 dm²</b>.', parts: [{ val: 320, unit: 'dm2' }], target: 'm2' }
     ] },
   7: { title: 'Cấp 7: Lời văn và số ghép ngược', hint: 'Chấm điểm — ghép xuôi thì cộng lại, ghép ngược thì TÁCH ra hai số.', graded: true,
     qs: [
       { q: 'Dây 5 m và dây 30 dm. Cả hai dài … cm', ans: 800, exp: '5 m = 500 cm, 30 dm = 300 cm → <b>800</b>.', parts: [{ val: 5, unit: 'm' }, { val: 30, unit: 'dm' }], target: 'cm' },
       { q: 'Gạo 5 yến, đường 3 tạ. Cả hai nặng … kg', ans: 350, exp: '5 yến = 50 kg, 3 tạ = 300 kg → <b>350</b>.', parts: [{ val: 5, unit: 'yen' }, { val: 3, unit: 'ta' }], target: 'kg' },
-      { q: '2 giờ = … phút', ans: 120, exp: '1 giờ = 60 phút → 2 × 60 = <b>120</b>. Thời gian KHÔNG ×10.', val: 120, manual: true, outLabel: 'phút', ngoaiThang: { tu: 'giờ', den: 'phút', nhip: '×60' }, cat: 'Mèo thêm 1 số 0 thành 20 phút!' },
-      { q: 'Sân 4 m² = … dm²', ans: 400, exp: 'Diện tích thuận thêm 2 số 0 → <b>400</b>.', parts: [{ val: 4, unit: 'm2' }], target: 'dm2' },
+      { q: '2 giờ = … phút', ans: 120, exp: '1 giờ = 60 phút → 2 × 60 = <b>120</b>. Thời gian KHÔNG ×10.', val: 120, manual: true, outLabel: 'phút', ngoaiThang: { tu: 'giờ', den: 'phút', nhip: '×60' }, cat: 'Mèo thêm 1 chữ số 0 thành 20 phút!' },
+      { q: 'Sân 4 m² = … dm²', ans: 400, exp: '4 × 100 = <b>400</b>.', parts: [{ val: 4, unit: 'm2' }], target: 'dm2' },
       { q: '6 470 g = … kg … g', ans: 6, ans2: 470, tach: true,
-        exp: 'Tách 6 470 g = 6 000 g + 470 g. 6 000 g nhảy ngược 3 bậc bớt 3 số 0 = 6 kg, 470 g đứng lại → <b>6 kg 470 g</b>.',
+        exp: 'Tách 6 470 g = 6 000 g + 470 g. 6 000 g nhảy ngược 3 bậc bớt 3 chữ số 0 = 6 kg, 470 g đứng lại → <b>6 kg 470 g</b>.',
         parts: [{ val: 6470, unit: 'g' }], target: 'kg', cat: 'Mèo chia ra 6,47 kg — lớp 4 chưa học số thập phân!' },
       { q: '3 250 m = … km … m', ans: 3, ans2: 250, tach: true,
-        exp: 'Tách 3 250 m = 3 000 m + 250 m. 3 000 m bớt 3 số 0 = 3 km, 250 m đứng lại → <b>3 km 250 m</b>.',
+        exp: 'Tách 3 250 m = 3 000 m + 250 m. 3 000 m bớt 3 chữ số 0 = 3 km, 250 m đứng lại → <b>3 km 250 m</b>.',
         parts: [{ val: 3250, unit: 'm' }], target: 'km', cat: 'Mèo viết 3 km 25 m — mất 1 chữ số 0!' },
       { q: '2 075 kg = … tấn … kg', ans: 2, ans2: 75, tach: true,
-        exp: 'Tách 2 075 kg = 2 000 kg + 75 kg. 2 000 kg bớt 3 số 0 = 2 tấn, 75 kg đứng lại → <b>2 tấn 75 kg</b>.',
+        exp: 'Tách 2 075 kg = 2 000 kg + 75 kg. 2 000 kg bớt 3 chữ số 0 = 2 tấn, 75 kg đứng lại → <b>2 tấn 75 kg</b>.',
         parts: [{ val: 2075, unit: 'kg' }], target: 'tan', cat: 'Mèo viết 2 tấn 750 kg — chữ số 0 giữa bị dịch chỗ!' },
       { q: '7 050 m = … km … m', ans: 7, ans2: 50, tach: true,
-        exp: 'Tách 7 050 m = 7 000 m + 50 m. 7 000 m bớt 3 số 0 = 7 km, 50 m đứng lại → <b>7 km 50 m</b>.',
+        exp: 'Tách 7 050 m = 7 000 m + 50 m. 7 000 m bớt 3 chữ số 0 = 7 km, 50 m đứng lại → <b>7 km 50 m</b>.',
         parts: [{ val: 7050, unit: 'm' }], target: 'km', cat: 'Mèo viết 7 km 5 m — quên chữ số 0 ở hàng chục!' },
       { q: '4 008 m = … km … m', ans: 4, ans2: 8, tach: true,
-        exp: 'Tách 4 008 m = 4 000 m + 8 m. 4 000 m bớt 3 số 0 = 4 km, 8 m đứng lại → <b>4 km 8 m</b>.',
+        exp: 'Tách 4 008 m = 4 000 m + 8 m. 4 000 m bớt 3 chữ số 0 = 4 km, 8 m đứng lại → <b>4 km 8 m</b>.',
         parts: [{ val: 4008, unit: 'm' }], target: 'km' },
       { q: '8 050 kg = … tấn … kg', ans: 8, ans2: 50, tach: true,
-        exp: 'Tách 8 050 kg = 8 000 kg + 50 kg. 8 000 kg bớt 3 số 0 = 8 tấn, 50 kg đứng lại → <b>8 tấn 50 kg</b>.',
+        exp: 'Tách 8 050 kg = 8 000 kg + 50 kg. 8 000 kg bớt 3 chữ số 0 = 8 tấn, 50 kg đứng lại → <b>8 tấn 50 kg</b>.',
         parts: [{ val: 8050, unit: 'kg' }], target: 'tan' }
     ] }
 };
@@ -2385,27 +2362,11 @@ function catSvg(size) {
     '<line x1="66" y1="68" x2="90" y2="68" stroke="#78350F" stroke-width="2"/>' +
     '<line x1="66" y1="78" x2="90" y2="78" stroke="#78350F" stroke-width="2"/></svg>';
 }
+/* Nhãn đã ghi "Bẫy của bạn Mèo" nên lời của Mèo không cần gọi lại tên — bỏ hai chữ thừa. */
+function loiMeo(c) { return String(c).replace(/^Mèo\s+/, '').replace(/^quên:\s*/, ''); }
 function diagHtml(item, correctVal, userVal) {
-  if (!item.cat) return ''; return '<div class="catline">' + catSvg(24) + '<span><b>Bẫy của bạn Mèo:</b> ' + item.cat + '</span></div>'; /*
-  var h = '<div class="diag"><div class="t">' + catSvg(30) +
-    '<span>Sai rồi — em ghi ' + userVal + ', đáp số đúng ' + fmt(correctVal) + (unitTxt ? ' ' + unitTxt : '') + '</span></div>';
-  if (item.cat) h += '<div class="catline">🐱 Bẫy của bạn Mèo: ' + item.cat + '</div>';
-  if (item.parts && item.parts.length) {
-    h += '<table class="table-step"><thead><tr>';
-    for (var i = 0; i < item.parts.length; i++) h += '<th>Đổi ' + fmt(item.parts[i].val) + ' ' + labelOf(item.parts[i].unit) + '</th>';
-    if (item.parts.length > 1) h += '<th>Cộng</th>';
-    h += '<th>Đáp số</th></tr></thead><tbody><tr>';
-    var sum = 0;
-    for (var j = 0; j < item.parts.length; j++) {
-      var one = quiTo(item.target, [item.parts[j]]); sum += one;
-      h += '<td>' + fmt(one) + '</td>';
-    }
-    if (item.parts.length > 1) h += '<td>' + fmt(sum) + '</td>';
-    h += '<td style="color:var(--green);font-weight:900">' + fmt(correctVal) + (unitTxt ? ' ' + unitTxt : '') + '</td>';
-    h += '</tr></tbody></table>';
-  }
-  h += '<div style="font-weight:900;font-size:14px;color:#B45309;margin-top:8px">💡 Khẩu quyết: đếm bậc → xuống ×, lên ÷ → vuông thì ×100.</div></div>';
-  */ return '';
+  if (!item.cat) return '';
+  return '<div class="catline">' + catSvg(24) + '<span><b>Bẫy của bạn Mèo:</b> ' + loiMeo(item.cat) + '</span></div>';
 }
 
 /* ================= MÁY CHẠY LUYỆN TẬP ================= */
@@ -2616,32 +2577,7 @@ function cotCua(L) {
   for (i = L.tu; huong > 0 ? i <= L.den : i >= L.den; i += huong) ds.push(i);
   return ds;
 }
-function taoFlowHtml(L) {
-  if (L.tu < 0) return '';
-  var fam = UFAM[L.fam]; if (!fam) return '';
-  var U = fam.units, slots = fam.slots;
-  var ds = cotCua(L), buoc = ds.length - 1;
-  if (buoc <= 0) return '';
-  var huong = L.den >= L.tu ? 1 : -1;
-  var html = '<div class="flow-mini-steps">';
-  for (var i = 0; i < ds.length; i++) {
-    var isDau = i === 0, isDen = i === ds.length - 1;
-    var nodeCls = isDau ? 'flow-step-node dau' : (isDen ? 'flow-step-node den' : 'flow-step-node');
-    html += '<span class="' + nodeCls + '">' + U[ds[i]].label + '</span>';
-    if (i < ds.length - 1) {
-      if (huong > 0) html += '<span class="flow-step-arrow xuoi">➔ +' + slots + ' số 0</span>';
-      else html += '<span class="flow-step-arrow nguoc">⬅ bớt ' + slots + ' số 0</span>';
-    }
-  }
-  var tong0 = buoc * slots;
-  if (huong > 0) {
-    html += '<span class="flow-summary-tag xuoi">➡ +' + tong0 + ' số 0 (×' + fmt(Math.pow(10, tong0)) + ')</span></div>';
-  } else {
-    html += '<span class="flow-summary-tag nguoc">⬅ bớt ' + tong0 + ' số 0 (÷' + fmt(Math.pow(10, tong0)) + ')</span></div>';
-  }
-  return html;
-}
-function bangMinhHoa(L) {
+function bangMinhHoa(L, hienTen) {
   var U = UFAM[L.fam].units, ds = cotCua(L), buoc = L.tu < 0 ? 0 : ds.length - 1, h = '', i;
   for (i = 0; i < ds.length; i++)
     h += '<span class="nh-cot' + (i === 0 && buoc ? ' dau' : '') + (ds[i] === L.den ? ' den' : '') + '">' +
@@ -2649,10 +2585,10 @@ function bangMinhHoa(L) {
   var dem = buoc ? 'Nhảy ' + buoc + ' bước ➔ cột ' + U[L.den].label
                  : 'Nhảy 0 bước · cột ' + U[L.den].label + ' nằm ngay trên thang';
   return '<div class="nh-leg" data-fam="' + L.fam + '" data-nhay="' + buoc + '"' + (L.tu < 0 ? ' data-ca-thang="1"' : '') + '>' +
-    '<em>' + L.ten + '</em>' +
+    (hienTen && L.ten ? '<em>' + L.ten + '</em>' : '') +
     '<div class="nh-bang"><div class="nh-ho"><svg class="nh-lo" aria-hidden="true"></svg></div>' +
     '<div class="nh-cots">' + h + '</div></div>' +
-    '<div><span class="dem-buoc">' + dem + '</span></div>' + taoFlowHtml(L) + '</div>';
+    '<div><span class="dem-buoc">' + dem + '</span></div></div>';
 }
 /* Cung vẽ bằng tọa độ điểm ảnh nên phải vẽ SAU khi bảng đã nằm trên trang —
    giống hệt cách Mục 1 vẽ, dùng chung `veCung` / `baoRong` / `veEch`. */
@@ -2673,20 +2609,16 @@ function veMinhHoa(can) {
        không thì dải 300px mặc định nằm le te dưới bảng 7 cột. */
     baoRong(lo, hang);
     if (!n || cots.length < n + 1) return;
-    var famKey = l.getAttribute('data-fam'), slots = (famKey && UFAM[famKey]) ? UFAM[famKey].slots : 1;
-    for (j = 0; j < n; j++) {
-      var x1 = doTo(cots[j], lo).x, x2 = doTo(cots[j + 1], lo).x;
-      var xuoi = x2 >= x1;
-      var nhan = xuoi ? ('Bước ' + (j + 1) + ': +' + slots + ' số 0') : ('Bước ' + (j + 1) + ': bớt ' + slots + ' số 0');
-      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false, nhan);
-    }
+    for (j = 0; j < n; j++)
+      /* Hình chỉ có cung + SỐ THỨ TỰ bậc — luật "thêm/bớt mấy chữ số 0" để ở dòng dưới bảng,
+         không lặp lại ba nơi (cung · chip · dòng chữ) như bản cũ. */
+      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false);
     veEch(lo, hang, cots[n]);
   });
 }
 function ngoaiThang(qq) {
   var g = qq.ngoaiThang;
   return '<div class="nh-leg" data-fam="" data-nhay="0" data-ngoai="' + g.nhip + '">' +
-    '<em>' + qq.q + '</em>' +
     '<div class="nh-bang"><div class="nh-ho"><svg class="nh-lo" aria-hidden="true"></svg></div>' +
     '<div class="nh-cots"><span class="nh-cot dau"><b>' + g.tu + '</b><small>nhịp 60</small></span>' +
     '<span class="nh-cot den"><b>' + g.den + '</b><small>nhịp 60</small></span></div></div>' +
@@ -2699,7 +2631,7 @@ function soDoNhay(qq, loai) {
       '<h5>🐸 BẢNG MINH HOẠ — như em vẽ ở Mục 1</h5>' + ngoaiThang(qq) + '</div>' : '';
   var slots = UFAM[legs[0].fam].slots;
   var h = '<div class="nh-mini' + (loai === 'sai' ? ' sai' : '') + '">' +
-    '<h5>🐸 ' + (loai === 'sai' ? 'BƯỚC NHẢY TRÊN THANG (ĐỐI CHIẾU SỬA SAI)' : 'BƯỚC NHẢY TRÊN THANG') + '</h5>';
+    '<h5>🐸 BƯỚC NHẢY TRÊN THANG</h5>';
   legs.forEach(function (L) {
     var U = UFAM[L.fam].units, huong = L.den >= L.tu ? 1 : -1, n = Math.abs(L.den - L.tu);
     var chu = L.tu < 0
@@ -2708,7 +2640,7 @@ function soDoNhay(qq, loai) {
         ? 'Số này <b>đã đứng ở cột đích</b> ' + U[L.den].label + ' — khỏi nhảy.'
         : 'Đi <b>' + (huong > 0 ? 'thuận ' : 'ngược ') + n + ' cột</b> ⇒ ' + (huong > 0 ? 'thêm ' : 'bớt ') +
           '<b>' + (n * slots) + ' chữ số 0</b> (' + (huong > 0 ? '×' : '÷') + fmt(Math.pow(10, n * slots)) + ').';
-    h += bangMinhHoa(L) + '<p>' + chu + '</p>';
+    h += bangMinhHoa(L, legs.length > 1) + '<p>' + chu + '</p>';
   });
   if (legs.length > 1) h += qq.tach
     ? '<p>Hai phần đứng ở <b>hai cột khác nhau</b> — đáp số là <b>hai số</b>, không cộng gộp làm một.</p>'
@@ -2719,25 +2651,8 @@ function feedbackHtml(qq, at) {
   if (at.ok) return '<div class="okmsg"><span style="font-size:20px">✓</span><span>Chính xác! ' + qq.exp + '</span></div>' + soDoNhay(qq, 'ok');
   var dung = qq.tach ? dapAnIn(qq) : (fmt(String(qq.ans)) + (qq.target ? ' ' + labelOf(qq.target) : (qq.outLabel ? ' ' + qq.outLabel : '')));
   return '<div class="okmsg" style="background:#FDF2F2;border-color:var(--red);color:var(--red)"><span style="font-size:20px">✗</span>' +
-    '<span>Sau khi làm lại, đáp số đúng là <b>' + dung + '</b>. ' + qq.exp + '</span></div>' +
-    (qq.tach ? diagTach(qq, at) : diagHtml(qq, correctOf(qq), at.val)) + soDoNhay(qq, 'sai');
-}
-/* Bảng chẩn đoán cho SỐ GHÉP NGƯỢC: chỉ ra chỗ TÁCH, không cho thập phân.
-   (diagHtml dùng quiTo nên sẽ nhân ra số lẻ — lớp 4 chưa học, cấm hiện ra.) */
-function diagTach(qq, at) {
-  if (!qq.cat) return ''; return '<div class="catline">' + catSvg(24) + '<span><b>Bẫy của bạn Mèo:</b> ' + qq.cat + '</span></div>'; /*
-  var n = Math.abs(NHALOC[qq.parts[0].unit].i - NHALOC[qq.target].i) * UFAM[NHALOC[qq.target].fam].slots;
-  return '<div class="diag"><div class="t">' + catSvg(30) +
-    '<span>Sai rồi — em ghi ' + at.val + ', đáp số đúng ' + fmt(qq.ans) + ' ' + lon + ' ' + fmt(qq.ans2) + ' ' + be + '</span></div>' +
-    '<table class="table-step"><thead><tr><th>Tách số của đề</th><th>Nhảy ' + n + ' cột lên</th>' +
-    '<th>Đứng lại</th><th>Đáp số</th></tr></thead><tbody><tr>' +
-    '<td>' + fmt(String(qq.parts[0].val)) + ' ' + be + ' = <b>' + fmt(t.lon * t.ty) + ' ' + be + '</b> + <b>' + fmt(t.be) + ' ' + be + '</b></td>' +
-    '<td>' + fmt(t.lon * t.ty) + ' ' + be + ' → <b>' + fmt(t.lon) + ' ' + lon + '</b></td>' +
-    '<td>' + fmt(t.be) + ' ' + be + '</td>' +
-    '<td style="color:var(--green);font-weight:900">' + fmt(t.lon) + ' ' + lon + ' ' + fmt(t.be) + ' ' + be + '</td>' +
-    '</tr></tbody></table>' +
-    (qq.cat ? '<div class="catline">🐱 Bẫy của bạn Mèo: ' + qq.cat + '</div>' : '') +
-    */ return '';
+    '<span>Đáp số đúng là <b>' + dung + '</b>.' + (qq.exp ? ' ' + qq.exp : '') + '</span></div>' +
+    diagHtml(qq, correctOf(qq), at.val) + soDoNhay(qq, 'sai');
 }
 function normVal(v) { return String(v).trim().toLowerCase().replace(/,/g, '.').replace(/\s/g, ''); }
 function checkAnswer(k) {
@@ -3152,6 +3067,18 @@ function selfTest() {
     err.push('Nhãn bậc hai chiều không đối lời nhau — phải dựng đủ "thêm … chữ số 0 (×…)" và "bớt … chữ số 0 (÷…)"');
   if (/\+1 số 0|-1 số 0/.test(maFlow))
     err.push('Nhãn bậc còn viết tắt "+1 số 0" — bé đọc thành dấu cộng, không ra lời "thêm một chữ số 0"');
+  /* MỌI CHỮ IN RA TRANG PHẢI VIẾT ĐỦ "chữ số 0" — cùng luật với nhãn lược đồ ở trên, nay áp
+     cho 7 cấp (đầu trang · gợi ý · lời giải · bẫy Mèo): "1 số 0" đọc thành "một con số không",
+     "+1 số 0" đọc thành một phép cộng. */
+  luatFlow++;
+  Object.keys(LEVELS).forEach(function (l) {
+    var dsChu = [LEVELS[l].title, LEVELS[l].hint];
+    LEVELS[l].qs.forEach(function (x) { dsChu.push(x.q, x.exp || '', x.cat || ''); });
+    dsChu.forEach(function (chu) {
+      if (String(chu).replace(/chữ số 0/g, '').indexOf('số 0') >= 0)
+        err.push('Cấp ' + l + ' còn viết tắt "số 0" trong "' + chu + '" — trang học sinh phải ghi đủ "chữ số 0"');
+    });
+  });
   if (maFlow.indexOf('marker-end') < 0) err.push('Lược đồ flow mất mũi tên — không đọc ra chiều đi');
   /* LƯỢC ĐỒ PHẢI LÀ ĐỦ CÁI THANG, KHÔNG PHẢI MỘT MẢNH GỢI Ý: mọi cột của hệ đo hiện ra,
      số của đề đứng ở cột của nó, chuỗi cung đi từng bậc và DỪNG ở ô tô xanh (cột đích),
@@ -3242,9 +3169,13 @@ function selfTest() {
       var tach = h.split('class="nh-leg"').slice(1);
       if (!tach.length) { err.push('Câu ' + k + ' không có bảng minh hoạ — câu nào chấm xong cũng phải thấy cái thang'); return; }
       soCauBang++; soBang += tach.length;
+      /* Lời giải không được CHÉP LẠI cái thang bằng chữ (chuỗi ≥2 mũi tên) — thang đã có hình. */
+      if ((String(qq.exp || '').match(/→/g) || []).length >= 2)
+        err.push('Câu ' + k + ': lời giải chép nguyên chuỗi thang bằng chữ — bảng minh hoạ đã vẽ đúng cái thang đó');
       tach.forEach(function (b) {
         var body = b.split('<p>')[0];
-        if (/chữ số 0/.test(body)) err.push('Câu ' + k + ': bảng minh hoạ ghi luôn chữ số 0 — hình chỉ được có cung + số bước');
+        if (/số 0/.test(body)) err.push('Câu ' + k + ': bảng minh hoạ ghi luôn chữ "số 0" — hình chỉ được có cung + số bước, luật nói MỘT lần ở dòng dưới bảng');
+        if (qq.q && body.indexOf(qq.q) >= 0) err.push('Câu ' + k + ': bảng minh hoạ chép lại nguyên lời đề — bé đọc hai lần cùng một câu');
         var n = Number((/data-nhay="(\d+)"/.exec(body) || [])[1]);
         var cot = (body.match(/class="nh-cot[" ]/g) || []).length;
         var fam = (/data-fam="([^"]*)"/.exec(body) || [])[1];

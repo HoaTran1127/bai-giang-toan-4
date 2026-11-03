@@ -232,6 +232,12 @@ window.addEventListener("load", function () {
       chk(arcs("len", ".dung").length === n, "Nhảy " + n + " bước mà chỉ thấy " + arcs("len", ".dung").length + " cung");
       chk(cell("len", n).textContent === "0", "L3 ✗ Qua cột " + lbl("len", n) + " mà không viết thêm chữ số 0");
       chk(cell("len", n).classList.contains("moi"), "L3 ✗ Chữ số 0 vừa viết không được làm nổi bật (bé không thấy mình vừa thêm gì)");
+      /* NÚT NHẢY là chữ bé đọc to mỗi cú nhảy — "+1 số 0" bé đọc thành một phép cộng,
+         nên phải viết đủ lời "thêm 1 chữ số 0". */
+      var nutL = chipNhay("len").textContent;
+      chk(nutL.indexOf("Xong") >= 0 || (nutL.indexOf("chữ số 0") >= 0 &&
+          nutL.replace(/chữ số 0/g, "").indexOf("số 0") < 0),
+        "L3 ✗ Nút nhảy viết tắt (" + nutL + ") — trang học sinh phải ghi đủ 'chữ số 0'");
       chk(cell("len", 0).textContent === "5", "L3 ✗ Viết thêm 0 làm mất số 5 của đề");
       chk(new RegExp("Nhảy " + n + "\\\\/3").test(dem("len")), "Bộ đếm bước sai sau cú " + n + " (" + dem("len") + ")");
     });
@@ -592,10 +598,23 @@ window.addEventListener("load", function () {
             if (caThang) chk(cot === UFAM[hang.getAttribute("data-fam")].units.length,
               "L11 ✗ " + ten + ": bảng 'cả thang' mà chỉ dựng " + cot + " cột");
             chk(chip.indexOf("chữ số 0") < 0, "L11 ✗ " + ten + ": bảng đếm bước còn ghi chữ số 0 — hình chỉ được có cung + số bước");
+            /* GỌN: một luật chỉ nói MỘT lần. Trong bảng là HÌNH (cột + cung + số bậc);
+               dòng DƯỚI bảng mới là chữ "thêm/bớt mấy chữ số 0"; lời đề đã có ở đầu thẻ câu. */
+            chk(hang.textContent.indexOf("số 0") < 0,
+              "L11 ✗ " + ten + ": trong bảng còn ghi '… số 0' — bảng phải là hình, không phải hàng chữ thứ ba");
+            chk(hang.textContent.indexOf(qq.q) < 0,
+              "L11 ✗ " + ten + ": bảng minh hoạ chép lại nguyên lời đề — bé đọc hai lần cùng một câu");
             if (ngoai) { chk(/Ngoài thang/.test(chip), "L11 ✗ " + ten + ": câu ngoài thang mà bảng không cấm đếm bước (" + chip + ")"); return; }
             chk(nhay ? chip.indexOf("Nhảy " + nhay + " bước") === 0 : /Nhảy 0 bước/.test(chip),
               "L11 ✗ " + ten + ": chip đếm bước không khớp số cột (" + chip + ")");
           });
+          /* Lời Mèo không gọi lại tên Mèo, dòng đáp số không chép lại cái thang bằng chữ.
+             Driver nằm trong template literal ⇒ phải \\s, nếu để \s thì node nuốt mất
+             thành "s" và luật IM LẶNG (chính M56 đã bắt được vụ này). */
+          chk(!/Mèo:\\s*Mèo/.test(tmp.textContent),
+            "L11 ✗ " + ten + ": nhãn Bẫy của bạn Mèo lặp lại tên Mèo ngay sau dấu hai chấm — một lần đủ");
+          var dapDong = tmp.querySelector(".okmsg"), mui = dapDong ? (dapDong.textContent.match(/→/g) || []).length : 0;
+          chk(mui < 2, "L11 ✗ " + ten + ": dòng đáp số chép nguyên chuỗi thang bằng chữ (" + mui + " mũi tên) — hình đã vẽ thang rồi");
           if (loai !== "ok" || !trenThang) return;
           coSoDo++;
           var slots = UFAM[dich.fam].slots, nh = 0, tong = 0;
@@ -929,7 +948,8 @@ window.addEventListener("load", function () {
           chk(W >= cots.getBoundingClientRect().width - 2,
             "L14 ✗ " + ten + ": dải cung chỉ " + Math.round(W) + "px trong khi bảng " + Math.round(cots.getBoundingClientRect().width) + "px — cung sẽ lệch cột");
           var chu = leg.textContent;
-          chk(chu.indexOf("chữ số 0") < 0, "L14 ✗ " + ten + ": bảng in cả chữ số 0 — hình chỉ được có vòng cung + số bước");
+          chk(chu.indexOf("số 0") < 0,
+            "L14 ✗ " + ten + ": bảng in chữ chứ không phải hình — vòng cung chỉ được ghi SỐ BẬC, luật thêm/bớt để một lần ở dòng dưới bảng");
           var chip = leg.querySelector(".dem-buoc").textContent;
           chk(ngoai ? chip.indexOf("Ngoài thang") === 0 : chip.indexOf("Nhảy " + n + " bước") === 0,
             "L14 ✗ " + ten + ": chip đếm bước không khớp bảng (" + chip + ")");
@@ -950,6 +970,14 @@ window.addEventListener("load", function () {
               Math.round(trai - vet.left) + " → " + Math.round(phai - vet.left) + " / " + Math.round(vet.width) + ")");
             chk(gc[j].getAttribute("class") === (ngoai ? "sai" : "dung"),
               "L14 ✗ " + ten + ": vòng cung không màu — bé không phân biệt được cú nhảy thật với chỗ bị cấm");
+            /* NHÃN CUNG = SỐ THỨ TỰ BẬC, không phải chữ. CHÚ Ý: driver nằm trong
+               template literal ⇒ "\\d" mới thành "\d", nên ở đây dùng [0-9] cho chắc.
+               Cung của bảng NGÀI THANG được phép ghi "×60" — đó chính là lời cấm. */
+            var nhanCung = gc[j].querySelector("text.cung-nhan");
+            var chuNhan = nhanCung ? nhanCung.textContent.trim() : "";
+            chk(!!nhanCung && (ngoai ? chuNhan.indexOf("×") === 0
+                                      : /^[0-9]+$/.test(chuNhan) && Number(chuNhan) === j + 1),
+              "L14 ✗ " + ten + ": nhãn vòng cung " + (j + 1) + " không phải đúng một con số bậc (" + chuNhan + ")");
             /* cung PHẢI mũi đúng giữa cột: đo bằng tọa độ điểm ảnh thật trên trang */
             var ds = cots.querySelectorAll(".nh-cot");
             if (ds.length < 2) continue;

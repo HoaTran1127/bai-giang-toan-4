@@ -66,20 +66,43 @@ const DOT = [
     neo: "' + (at ? feedbackHtml(qq, at) : '') + '",
     thay: "' + feedbackHtml(qq, at || { ok: true, val: '' }) + '" },
   { ten: "M20 vòng cung mũi về cột cũ thay vì cột kề", luat: "L14",
-    neo: "      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false, nhan);",
-    thay: "      veCung(lo, hang, cots[j], cots[j], j + 1, false, nhan);" },
+    neo: "      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false);",
+    thay: "      veCung(lo, hang, cots[j], cots[j], j + 1, false);" },
   { ten: "M21 dải cung của bảng không được cấp bề rộng", luat: "L14",
     neo: "    baoRong(lo, hang);\n    if (!n || cots.length < n + 1) return;",
     thay: "    if (!n || cots.length < n + 1) return;" },
   { ten: "M22 chip đếm bước bị ghi chữ số 0 vào hình", luat: "L11",
-    neo: "    '<div><span class=\"dem-buoc\">' + dem + '</span></div>' + taoFlowHtml(L) + '</div>';",
-    thay: "    '<div><span class=\"dem-buoc\">' + dem + (buoc ? ' — thêm ' + buoc + ' chữ số 0' : '') + '</span></div>' + taoFlowHtml(L) + '</div>';" },
+    neo: "    '<div><span class=\"dem-buoc\">' + dem + '</span></div></div>';",
+    thay: "    '<div><span class=\"dem-buoc\">' + dem + (buoc ? ' — thêm ' + buoc + ' chữ số 0' : '') + '</span></div></div>';" },
   { ten: "M23 bảng ghi số bước cứng là 1 cho mọi chân nhảy", luat: "L11",
     neo: "  return '<div class=\"nh-leg\" data-fam=\"' + L.fam + '\" data-nhay=\"' + buoc + '\"'",
     thay: "  return '<div class=\"nh-leg\" data-fam=\"' + L.fam + '\" data-nhay=\"' + Math.max(1, buoc) + '\"'" },
   { ten: "M24 nới cột bảng minh hoạ đến mức hàng cột tràn khỏi hộp trên điện thoại", luat: "L14",
     neo: "  .nh-cot { flex: 0 1 auto; min-width: 46px;",
     thay: "  .nh-cot { flex: 0 1 auto; min-width: 62px;" },
+  /* ---- L11 (vòng 2): MỘT biểu diễn cho MỘT luật — hình chỉ có cung + số bậc,
+         lời giải không được chép lại cái thang bằng chữ, nhãn không được lặp tên. ---- */
+  { ten: "M52 bảng in lại nguyên lời đề dù chỉ có một chân nhảy", luat: "L11",
+    neo: "    h += bangMinhHoa(L, legs.length > 1) + '<p>' + chu + '</p>';",
+    thay: "    h += bangMinhHoa(L, true) + '<p>' + chu + '</p>';" },
+  { ten: "M53 vòng cung ghi chữ 'thêm 1 chữ số 0' thay vì số thứ tự bậc", luat: "L14",
+    neo: "      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false);",
+    thay: "      veCung(lo, hang, cots[j], cots[j + 1], j + 1, false, 'thêm 1 chữ số 0');" },
+  { ten: "M54 bảng ngoài thang chép lại lời đề vào đầu bảng", luat: "L11",
+    neo: "  return '<div class=\"nh-leg\" data-fam=\"\" data-nhay=\"0\" data-ngoai=\"' + g.nhip + '\">' +",
+    thay: "  return '<div class=\"nh-leg\" data-fam=\"\" data-nhay=\"0\" data-ngoai=\"' + g.nhip + '\"><em>' + qq.q + '</em>' +" },
+  { ten: "M55 lời giải chép nguyên chuỗi thang bằng chữ (km→hm→dam…)", luat: "L11",
+    neo: "q: '2 tấn = … kg', ans: 2000, exp: '2 × 1 000 = <b>2 000</b>.'",
+    thay: "q: '2 tấn = … kg', ans: 2000, exp: 'tấn→tạ→yến→kg 3 bậc thuận → thêm 3 số 0. 2 × 1 000 = <b>2 000</b>.'" },
+  { ten: "M56 nhãn 'Bẫy của bạn Mèo' lặp lại tên Mèo ngay trong lời", luat: "L11",
+    neo: "' + loiMeo(item.cat) + '",
+    thay: "' + item.cat + '" },
+  { ten: "M57 lời giải cấp dưới viết tắt '1 số 0' — bé đọc thành một con số không", luat: "L16",
+    neo: "hint: 'Ôn — Thuận chiều: mỗi bậc THÊM 1 chữ số 0 (×10).'",
+    thay: "hint: 'Ôn — Thuận chiều: mỗi bậc THÊM 1 số 0 (×10).'" },
+  { ten: "M58 nút nhảy ghi '+1 số 0' — bé đọc dấu cộng thành phép tính", luat: "L3",
+    neo: "? '🐸 Bấm nhảy sang ' + ten(nextC) + ' (thêm ' + slots + ' chữ số 0) →'",
+    thay: "? '🐸 Bấm nhảy sang ' + ten(nextC) + ' (+' + slots + ' số 0) →'" },
   /* ---- L12: lược đồ ĐỦ THANG, nhảy dừng ở ô tô xanh ---- */
   { ten: "M25 đích luôn tô xanh ô cuối thang dù đề dừng giữa thang", luat: "L12",
     neo: "    var laDich = i === den, diQua = (i >= diTu && i <= diDen), laNguon = i === tu;",
@@ -120,8 +143,8 @@ const DOT = [
     neo: "{ q: '450 cm = … m … cm', ans: 4, ans2: 50, tach: true,",
     thay: "{ q: '450 cm = … m … cm', ans: 4, ans2: 5, tach: true," },
   { ten: "M29 lời giải câu hai ô quên nói phần ĐỨNG LẠI", luat: "L11",
-    neo: "400 cm bớt 2 số 0 = 4 m, 50 cm đứng lại →",
-    thay: "400 cm bớt 2 số 0 = 4 m, 50 cm giữ nguyên →" },
+    neo: "400 cm bớt 2 chữ số 0 = 4 m, 50 cm đứng lại →",
+    thay: "400 cm bớt 2 chữ số 0 = 4 m, 50 cm giữ nguyên →" },
   /* ---- L15: cô giáo đồng bộ bài Tổng–Hiệu ---- */
   { ten: "M30 cô đứng im, không nhảy mừng khi kín một cấp", luat: "L15",
     neo: "  coDongTac('dai-vui');", thay: "  coDongTac('nhin');" },
@@ -169,8 +192,18 @@ const probe = path.join(__dirname, "probe-nhay.js");
    thì mọi neo nhiều dòng báo "0 lần" dù code còn nguyên. Đo từ chính file giao. */
 const CRLF = (NGUON.match(/\r\n/g) || []).length >= (NGUON.match(/\n/g) || []).length / 2;
 const ve = t => CRLF ? t.replace(/\r?\n/g, "\r\n") : t.replace(/\r\n/g, "\n");
+/* ONLY=M53,M56 → chạy lại đúng mấy hàng vừa sửa (mỗi hàng một lần mở Chrome, cả bảng ~30 phút).
+   ONLY=GOC → do probe tren NGUON nguyen ban, chung minh bang chung khong phai do cua hoai. */
+const BO_LOC = (process.env.ONLY || "").split(",").map(s => s.trim()).filter(Boolean);
+const DANH = BO_LOC.length ? DOT.filter(x => BO_LOC.some(t => x.ten.indexOf(t) === 0)) : DOT;
+if (BO_LOC.length && !DANH.length) { console.log("✕ ONLY không khớp hàng nào: " + BO_LOC.join(",")); process.exit(1); }
 let chet = 0;
-DOT.forEach(function (x, i) {
+if (BO_LOC.indexOf("GOC") >= 0) {
+  const r0 = spawnSync(process.execPath, [probe], { encoding: "utf8", maxBuffer: 1 << 26 });
+  console.log(r0.status === 0 ? "✓ GỐC — file giao đạt cả cửa" : "✕ GỐC — file giao đang CHÁY:\n" + ((r0.stdout || "") + (r0.stderr || "")).split("\n").filter(l => l.trim()[0] === "•").slice(0, 6).join("\n"));
+  if (r0.status !== 0) chet++;
+}
+DANH.forEach(function (x, i) {
   const neo = ve(x.neo), thay = ve(x.thay);
   const n = NGUON.split(neo).length - 1;
   if (n !== 1) {
@@ -196,6 +229,6 @@ DOT.forEach(function (x, i) {
     (dung ? " · đúng luật " + x.luat : " · NHƯNG không phải " + x.luat + ": " + (loi[0] || "").slice(0, 70)));
   if (!dung) chet++;
 });
-console.log(chet ? "KẾT LUẬN: " + chet + "/" + DOT.length + " hàng đột biến KHÔNG đạt"
-                 : "KẾT LUẬN: " + DOT.length + "/" + DOT.length + " hàng đạt — mọi luật Mục 1 đều có người giữ");
+console.log(chet ? "KẾT LUẬN: " + chet + "/" + DANH.length + " hàng đột biến KHÔNG đạt"
+                 : "KẾT LUẬN: " + DANH.length + "/" + DANH.length + " hàng đạt — mọi luật Mục 1 đều có người giữ");
 process.exit(chet ? 1 : 0);
