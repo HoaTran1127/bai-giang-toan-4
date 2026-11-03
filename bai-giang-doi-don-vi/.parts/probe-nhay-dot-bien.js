@@ -184,7 +184,10 @@ const DOT = [
     neo: "    st.kep = kep || null; st.giu = giu || null;",
     thay: "    st.kep = kep || null; st.giu = null;" },
   { ten: "Âm tinh · chỉ đổi chữ câu cô khen, không đụng luật", luat: "", tinh: true,
-    neo: "coNoi('m1-xong', 'Giỏi quá! '", thay: "coNoi('m1-xong', 'Chính xác! '" },
+    /* neo phải là CẢ CÂU CỐ ĐỊNH (từ 4/11 câu này không còn ghép số — số nhường cho #keo-tin).
+       Đổi chữ nhưng vẫn đúng luật "bong bóng = câu đã thu clip" ⇒ probe phải còn xanh. */
+    neo: "coNoi('m1-xong', 'Giỏi quá! Em đổi đúng đơn vị rồi.', 'ok');",
+    thay: "coNoi('m1-xong', 'Chính xác! Em đổi đúng đơn vị rồi.', 'ok');" },
 ];
 
 const probe = path.join(__dirname, "probe-nhay.js");

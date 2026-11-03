@@ -187,14 +187,30 @@ window.addEventListener("load", function () {
     chk(/Chưa đúng/.test(bong()), "L5 ✗ Thả sai cột mà cô không nhắc (" + bong() + ")");
     chk(document.getElementById("co-bubble").className.indexOf("bad") >= 0, "L5 ✗ Bong bóng nhắc sai phải là lối xấu (bad)");
   });
-  T(function () { keoTha(chipSo("len"), cell("len", 0)); });
+  T(function () {
+    /* Hàng đợi cô nói là THẬT: câu nhắc "Chưa đúng — ..." (bad) giữ bong bóng tới ~6 giây
+       theo đồng hồ ủ của trang, còn câu khen xếp hàng sau nó. Slice này đọc bóng ngay nên
+       phải cho câu nhắc NÓI XONG trước (đúng hai việc coRutHang làm khi hết câu), nếu không
+       bóng còn chữ của câu nhắc và luật "bóng = nguyên văn câu thu clip" đỏ oan. */
+    coDangNoi = false; coHangDai = [];
+    keoTha(chipSo("len"), cell("len", 0));
+  });
   T(function () {
     chk(tinh("len").datSo === true && cell("len", 0).textContent === "5", "Thả đúng cột km mà số không nằm xuống bảng");
     chk(!chipSo("len"), "Thẻ số vẫn còn sau khi bé đã đặt — phải chuyển thành số đã dùng");
     chk(!!card("len").querySelector(".da-dung"), "Số đã đặt không đánh dấu ✓ đã dùng");
     chk(echos("len").length === 1, "Đặt số xong phải có ếch đứng ở cột nguồn (đếm từ đó)");
     chk(arcs("len").length === 0, "Mới đặt số mà đã có cung nhảy");
-    chk(/đứng ở cột km/.test(bong()), "Cô không xác nhận chỗ đứng của số (" + bong() + ")");
+    /* LỜI CÔ = CÂU CỐ ĐỊNH THU CLIP ⇒ không đời nào chứa số hay tên đơn vị; chi tiết
+       "5 đứng ở cột km" phải nằm ở dải #keo-tin (aria-live) để máy đọc màn hình vẫn nắm được.
+       Trang nào ghép số trở lại vào bong bóng là clip nói một đằng, trang hiện một nẻo. */
+    var tinDat = String(document.getElementById("keo-tin").textContent);
+    chk(/đứng ở cột km/.test(tinDat), "Cô không xác nhận chỗ đứng của số ở dải đọc màn hình (" + tinDat + ")");
+    chk(!/[0-9]/.test(bong()) && bong().indexOf("km") < 0 && bong().indexOf("hm") < 0,
+      "L15 ✗ Bong bóng cô còn số/tên đơn vị (" + bong() + ") — câu có clip phải là câu cố định, số nhường cho #keo-tin");
+    /* Đường này là ĐƯỜNG KÉO thẻ (keoTha ⇒ thaVao) nên câu thu là biến thể "Kéo cú nhảy". */
+    chk(bong() === "Đúng rồi — số này đứng đúng chỗ rồi. Kéo cú nhảy sang cột kề nhé!",
+      "L15 ✗ Lời cô lúc đặt số lệch khỏi câu đã thu clip (" + bong() + ") — doi-chieu-tieng.js sẽ chết");
   });
   /* L2: nhảy tắt + nhảy ngược đều bị chặn, và phải để lại cung đỏ.
      Hai vụ thử này bắt buộc đi bằng ĐƯỜNG KÉO: một clic trên nút 🐸 là bé đã đi đúng một
@@ -260,7 +276,7 @@ window.addEventListener("load", function () {
     /* nhảy tiếp khi đã xong: phải từ chối lịch sự, không phá bảng */
     chipNhay("len").click(); cell("len", 3).click();
     chk(tinh("len").buoc === 3, "Đổi xong rồi mà còn đếm thêm bước");
-    chk(/đổi xong rồi/.test(bong()) || tinh("len").sai === 2, "Cô không báo là đã đổi xong (" + bong() + ")");
+    chk(/đổi xong rồi/i.test(bong()) || tinh("len").sai === 2, "Cô không báo là đã đổi xong (" + bong() + ")");
   });
   T(function () { UTAB.len.set("5", 0, 3); });
   T(function () {

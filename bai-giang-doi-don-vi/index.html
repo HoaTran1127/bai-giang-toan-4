@@ -318,6 +318,15 @@
   .report ul { margin-left: 20px; font-size: 15px; font-weight: 700; }
   .stars { font-size: 28px; color: var(--orange); letter-spacing: 2px; line-height: 1.2; overflow-wrap: anywhere; }
   #send-status { font-size: 14px; margin-top: 10px; color: #6B6152; font-weight: 900; }
+  /* ĐIỂM ĐÃ LƯU CUỐI BÀI: khối này nằm NGOÀI #practice-wrap nên mở trang lên là thấy ngay,
+     không phải vượt cổng tên rồi mới mong thấy điểm của mình (biên lai #report-wrap chỉ vẽ
+     khi nộp đủ bốn cấp, nên ai làm dở nửa bài là không còn chỗ nào coi điểm cả). */
+  .luu { margin-top: 18px; padding: 14px 16px; background: #FBF7EF; border: 2px dashed var(--line); border-radius: 14px; }
+  .luu h3 { font-size: 18px; font-weight: 900; color: var(--blue); margin-bottom: 6px; }
+  .luu > div > p:first-child { font-size: 14px; font-weight: 800; color: #6B6152; margin-bottom: 6px; }
+  .luu-dong { font-size: 15px; font-weight: 800; margin: 3px 0; }
+  .luu-da { color: var(--green); }
+  .luu-cho { color: #B45309; }
   .lvl-head { font-size: 15px; font-weight: 800; color: #6B6152; margin-bottom: 12px; }
   .lvl-head b { color: var(--blue); }
   .footer { text-align: center; font-size: 14px; font-weight: 800; color: #8C8270; margin-top: 8px; }
@@ -824,6 +833,13 @@
       <div id="submit-bar" style="margin-top:14px"></div>
       <div id="report-wrap" style="margin-top:14px"></div>
     </div>
+
+    <!-- Điểm đã lưu: CUỐI bài và NGOÀI #practice-wrap. Nguồn là kho giữ bài trong máy em
+         nên mở trang lên (chưa bấm tên) vẫn thấy mình được bao nhiêu ở mỗi cấp. -->
+    <div class="luu" id="diem-luu">
+      <h3>ĐIỂM ĐÃ LƯU Ở CUỐI BÀI</h3>
+      <div id="diem-luu-body"></div>
+    </div>
   </section>
 
   <footer class="footer" id="footer-stamp">Đang tự kiểm tra đáp số...</footer>
@@ -984,10 +1000,40 @@ function fmt(n) {
    Máy chặn phát file / thiếu file thì lùi về speechSynthesis, nhưng chọn
    giọng có chữ Natural/Online trước để đỡ bị giọng robot cũ.
    ===================================================================== */
-var CO_FILE = {};
-/* BAI NAY CHUA THU TIENG RIENG ⇒ bang khoa de TRONG, coPhat tu roi ve
-   speechSynthesis vi-VN doc dung cau tren bong bóng. Thu clip xong thi them
-   khoa vao bang nay va KHONG doi chu tren man hinh nua. */
+var CO_FILE = {
+  'co-doi-em': 'co-doi-em.mp3',
+  'dung-roi': 'dung-roi.mp3',
+  'khen-2': 'khen-2.mp3',
+  'khen-3': 'khen-3.mp3',
+  'khen-4': 'khen-4.mp3',
+  'khen-5': 'khen-5.mp3',
+  'khen-6': 'khen-6.mp3',
+  'm1-dat-so': 'm1-dat-so.mp3',
+  'm1-dat-so-keo': 'm1-dat-so-keo.mp3',
+  'm1-dat-so-roi': 'm1-dat-so-roi.mp3',
+  'm1-sai-o': 'm1-sai-o.mp3',
+  'm1-mot-cot': 'm1-mot-cot.mp3',
+  'm1-nguoc-huong': 'm1-nguoc-huong.mp3',
+  'm1-nhay-xa': 'm1-nhay-xa.mp3',
+  'm1-chua-dat': 'm1-chua-dat.mp3',
+  'm1-khong-chan': 'm1-khong-chan.mp3',
+  'm1-xong-roi': 'm1-xong-roi.mp3',
+  'm1-chan': 'm1-chan.mp3',
+  'm1-xoa': 'm1-xoa.mp3',
+  'm1-xong': 'm1-xong.mp3',
+  'm1-lech': 'm1-lech.mp3',
+  'm1-khong-co-buoc': 'm1-khong-co-buoc.mp3',
+  'm1-undo': 'm1-undo.mp3',
+  'm1-mau': 'm1-mau.mp3',
+  'm1-lam-lai': 'm1-lam-lai.mp3',
+  'flow-xuong': 'flow-xuong.mp3',
+  'flow-nguoc': 'flow-nguoc.mp3'
+};
+/* 27 clip trong tro-giang/ — cùng một giọng với bài Tổng–Hiệu (7 dòng copy nguyên vì chữ
+   hai trang khớp nhau, 20 dòng thu mới). MUỐN ĐỔI CHỮ TRÊN BONG BÓNG PHẢI THU LẠI CLIP:
+   .parts/doi-chieu-tieng.js đo từng file bằng ASR và chết nếu chữ trang ≠ lời clip.
+   Máy chặn phát file (đường dẫn tro-giang/ không tải được, Chrome cũ) thì coPhat lùi về
+   speechSynthesis vi-VN — trang vẫn nói được, chỉ kém tự nhiên. */
 var CO_TAT = false;
 try { CO_TAT = localStorage.getItem('coGiaoTat') === '1'; } catch (e) { CO_TAT = false; }
 var coAm = null, coHenAn = null, coHenNoi = null, coCauCuoi = null;
@@ -1636,7 +1682,7 @@ function veBangNhay(famKey) {
     card.querySelector('[data-undo]').onclick = undo;
     card.querySelector('[data-lam-lai]').onclick = function () {
       tatMau(); setThiDu(st.so, st.src, st.dst, st.kep, st.giu);
-      coNoi('m1-lam-lai', 'Mình làm lại từ đầu nhé, em.', 'ok');
+      coNoi('m1-lam-lai', 'Cô xoá sạch bảng, em làm lại từ đầu nhé.', 'ok');
     };
     card.querySelector('[data-play]').onclick = lamMau;
     var nhayBtn = card.querySelector('.nhay');
@@ -1646,11 +1692,12 @@ function veBangNhay(famKey) {
         boChonKeo(card);
         if (!st.datSo) {
           tatMau(); st.datSo = true; st.vi = st.src; khung(); vietSo(); tipVang(true);
-          coNoi('m1-dat-so', 'Đúng rồi — số ' + st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+          coNoi('m1-dat-so', 'Đúng rồi — số này đứng đúng chỗ rồi. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+          tin(st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm 🐸 để nhảy sang cột kề.');
           return;
         }
         if (st.xong) {
-          baoTieng('m1-xong-roi', st.so + ' ' + ten(st.src) + ' đổi xong rồi — bấm 🧽 Làm lại để đi tiếp nhé.');
+          baoTieng('m1-xong-roi', 'Đổi xong rồi — bấm Làm lại để đi tiếp nhé.');
           return;
         }
         var den = st.vi + huong();
@@ -1668,7 +1715,8 @@ function veBangNhay(famKey) {
         boChonKeo(card);
         if (!st.datSo) {
           tatMau(); st.datSo = true; st.vi = st.src; khung(); vietSo(); tipVang(true);
-          coNoi('m1-dat-so', 'Đúng rồi — số ' + st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+          coNoi('m1-dat-so', 'Đúng rồi — số này đứng đúng chỗ rồi. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+          tin(st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm 🐸 để nhảy sang cột kề.');
         }
       };
     }
@@ -1682,9 +1730,10 @@ function veBangNhay(famKey) {
           if (!st.datSo) {
             if (colIdx === st.src) {
               tatMau(); st.datSo = true; st.vi = st.src; khung(); vietSo(); tipVang(true);
-              coNoi('m1-dat-so', 'Đúng rồi — ' + st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+              coNoi('m1-dat-so', 'Đúng rồi — số này đứng đúng chỗ rồi. Bấm tiếp để nhảy sang cột kề nhé!', 'ok');
+              tin(st.so + ' đứng ở cột ' + ten(st.src) + '. Bấm 🐸 để nhảy sang cột kề.');
             } else {
-              rung(oCell); baoTieng('m1-sai-o', 'Chưa đúng — số này đứng ở cột ' + ten(st.src) + ' cơ.');
+              rung(oCell); baoTieng('m1-sai-o', 'Chưa đúng — số này không đứng ở cột đó đâu em.');
             }
             return;
           }
@@ -1692,11 +1741,11 @@ function veBangNhay(famKey) {
           if (colIdx === st.vi + huong()) {
             tatMau(); motBuoc(colIdx, false);
           } else if (colIdx === st.vi) {
-            rung(oCell); baoTieng('m1-mot-cot', 'Em đang đứng ở cột ' + ten(st.vi) + ' rồi — nhảy sang cột kề thôi.');
+            rung(oCell); baoTieng('m1-mot-cot', 'Em đang đứng ở cột này rồi — nhảy sang cột kề thôi.');
           } else {
             var di = colIdx - st.vi;
             if (di * huong() <= 0) {
-              rung(oCell); baoTieng('m1-nguoc-huong', 'Ta đang đi về cột ' + ten(st.dst) + ' — nhảy ngược rồi em.'); cungSai(colIdx);
+              rung(oCell); baoTieng('m1-nguoc-huong', 'Mình đang đi một chiều thôi — nhảy ngược rồi em.'); cungSai(colIdx);
             } else if (Math.abs(di) > 1) {
               rung(oCell); baoTieng('m1-nhay-xa', 'Mỗi lần chỉ nhảy MỘT cột thôi em.'); cungSai(colIdx);
             }
@@ -1762,28 +1811,29 @@ function veBangNhay(famKey) {
   function thaVao(keo, o) {
     var cot = +o.getAttribute('data-cot');
     if (keo.loai === 'so') {
-      if (st.datSo) { coNoi('m1-dat-so-roi', 'Số đã nằm ở cột ' + ten(st.src) + ' rồi — em nhảy tiếp thôi.', 'ok'); return; }
+      if (st.datSo) { coNoi('m1-dat-so-roi', 'Số đã nằm ở cột đó rồi — em nhảy tiếp thôi.', 'ok'); return; }
       if (cot !== st.src) {
         st.sai.push('thả số sang cột ' + ten(cot));
         rung(o);
-        baoTieng('m1-sai-o', 'Chưa đúng — số này đứng ở cột ' + ten(st.src) + ' cơ.');
+        baoTieng('m1-sai-o', 'Chưa đúng — số này không đứng ở cột đó đâu em.');
         return;
       }
       tatMau(); st.so = keo.gia; st.datSo = true; st.vi = st.src;
       khung();
       vietSo();
       tipVang(true);
-      coNoi('m1-dat-so', 'Đúng rồi — ' + st.so + ' đứng ở cột ' + ten(st.src) + '. Kéo cú nhảy sang cột kề, đi về phía ' + ten(st.dst) + ' nhé.', 'ok');
+      coNoi('m1-dat-so-keo', 'Đúng rồi — số này đứng đúng chỗ rồi. Kéo cú nhảy sang cột kề nhé!', 'ok');
+      tin(st.so + ' đứng ở cột ' + ten(st.src) + '. Kéo thẻ 🐸 về phía ' + ten(st.dst) + '.');
       return;
     }
     if (keo.loai !== 'nhay') return;
-    if (!st.datSo) { rung(o); baoTieng('m1-chua-dat', 'Viết số vào cột ' + ten(st.src) + ' trước đã em.'); return; }
-    if (st.xong) { baoTieng('m1-xong-roi', st.so + ' ' + ten(st.src) + ' đổi xong rồi — bấm 🧽 Làm lại để đi tiếp nhé.'); return; }
-    if (cot === st.vi) { rung(o); baoTieng('m1-mot-cot', 'Em đang đứng ở cột ' + ten(st.vi) + ' rồi — nhảy sang cột kề thôi.'); return; }
+    if (!st.datSo) { rung(o); baoTieng('m1-chua-dat', 'Viết số vào cột của đề trước đã em.'); return; }
+    if (st.xong) { baoTieng('m1-xong-roi', 'Đổi xong rồi — bấm Làm lại để đi tiếp nhé.'); return; }
+    if (cot === st.vi) { rung(o); baoTieng('m1-mot-cot', 'Em đang đứng ở cột này rồi — nhảy sang cột kề thôi.'); return; }
     var di = cot - st.vi;
     if (di * huong() <= 0) {
       st.sai.push('nhảy ngược sang cột ' + ten(cot));
-      rung(o); baoTieng('m1-nguoc-huong', 'Ta đang đi về cột ' + ten(st.dst) + ' — nhảy ngược rồi em.'); cungSai(cot); return;
+      rung(o); baoTieng('m1-nguoc-huong', 'Mình đang đi một chiều thôi — nhảy ngược rồi em.'); cungSai(cot); return;
     }
     if (Math.abs(di) > 1) {
       st.sai.push('nhảy tắt ' + Math.abs(di) + ' cột');
@@ -1794,7 +1844,7 @@ function veBangNhay(famKey) {
       if (!chu || !/^0+$/.test(chu)) {
         st.sai.push('xoá cột ' + ten(st.vi) + ' còn số');
         rung(o); st.node.o[st.vi].classList.add('deny');
-        baoTieng('m1-khong-chan', 'Cột ' + ten(st.vi) + ' còn số nên xoá không hết — bài này lớp 4 chưa học em ạ.');
+        baoTieng('m1-khong-chan', 'Cột này còn số nên xoá không hết — bài này lớp 4 chưa học em ạ.');
         return;
       }
     }
@@ -1814,11 +1864,11 @@ function veBangNhay(famKey) {
     veLai(); capNhat();
     if (huong() > 0) {
       if (!daXacNhan.them) { daXacNhan.them = 1; tipVang(false);
-        coNoi('m1-chan', 'Qua cột ' + ten(den) + ' ⇒ viết thêm ' + soBuocMoi() + '.', 'ok'); }
+        coNoi('m1-chan', 'Qua cột kề là mình viết thêm chữ số 0.', 'ok'); }
       else tipVang(false);
     } else {
       if (!daXacNhan.xoa) { daXacNhan.xoa = 1; tipVang(false);
-        coNoi('m1-xoa', 'Xoá ' + soBuocMoi() + ' ở cột ' + ten(tu) + '.', 'ok'); }
+        coNoi('m1-xoa', 'Xuống cột bé hơn là mình xoá bớt chữ số 0.', 'ok'); }
       else tipVang(false);
     }
     if (st.vi === st.dst) xong();
@@ -1919,7 +1969,7 @@ function veBangNhay(famKey) {
     }
     chiDan();
     tipVang(true);
-    coNoi('m1-xong', 'Giỏi quá! ' + st.so + ' ' + ten(st.src) + ' bằng ' + fmt(Number(doc.noi)) + ' ' + ten(st.dst) + '.', 'ok');
+    coNoi('m1-xong', 'Giỏi quá! Em đổi đúng đơn vị rồi.', 'ok');
     tin(st.so + ' ' + ten(st.src) + ' bằng ' + fmt(Number(doc.noi)) + ' ' + ten(st.dst) + '.');
   }
 
@@ -2194,9 +2244,10 @@ function dongNutChieu() {
         for (var j = 0; j < nut.length; j++) nut[j].classList.toggle('active', nut[j] === b);
         FLOW.dir = b.getAttribute('data-dir');
         veFlow();
-        coNoi('flow-' + FLOW.dir, FLOW.dir === 'xuong'
-          ? 'Chiều xuôi em nhé — mỗi lần nhảy sang cột bên phải là thêm chữ số 0, nhớ dừng ở ô tô xanh.'
-          : 'Chiều ngược thì bớt đi chữ số 0, số sẽ co lại, vẫn dừng ở ô tô xanh của cột đích.', 'ok');
+        if (FLOW.dir === 'xuong')
+          coNoi('flow-xuong', 'Chiều xuôi em nhé — nhảy sang cột bên phải là thêm chữ số 0, nhớ dừng ở ô tô xanh.', 'ok');
+        else
+          coNoi('flow-nguoc', 'Chiều ngược thì bớt đi chữ số 0, số sẽ co lại, vẫn dừng ở ô tô xanh của cột đích.', 'ok');
       };
     })(nut[i]);
   }
@@ -2391,6 +2442,7 @@ function luuBai() {
       nop: submitted, baoCao: baoCaoDaNop, nopCap: capDaNop, baoCaoCap: baoCaoCap
     }));
   } catch (e) { }
+  renderDiemLuu();
 }
 function docBai() {
   try {
@@ -2413,8 +2465,48 @@ function docBai() {
 function xoaBai() {
   try { localStorage.removeItem(KHO); } catch (e) { }
   nhap = {};
+  renderDiemLuu();
 }
 document.getElementById('graded-total').textContent = TOTAL;
+
+/* ================= ĐIỂM ĐÃ LƯU CUỐI BÀI =================
+   Biên lai #report-wrap chỉ vẽ lúc nộp đủ bốn cấp và chỉ nằm TRONG #practice-wrap, nên
+   em mở trang lên hay làm dở nửa bài đều không thấy điểm của mình ở đâu. Khối #diem-luu
+   đứng ngoài cổng tên, đọc thẳng kho giữ bài và vẽ lại sau mỗi lần lưu/xoá. */
+function diemLuuHomNay() {
+  var o = runState ? { label: runState.label, attempts: runState.attempts, baoCaoCap: baoCaoCap } : docBai();
+  if (!o) return null;
+  var tt = o.attempts || {}, caps = {};
+  GRADED.forEach(function (l) { if (o.baoCaoCap && o.baoCaoCap[l]) caps[l] = o.baoCaoCap[l]; });
+  if (!Object.keys(tt).length && !Object.keys(caps).length) return null;
+  return { label: o.label, attempts: tt, caps: caps };
+}
+function renderDiemLuu() {
+  var box = document.getElementById('diem-luu-body'); if (!box) return;
+  var d = diemLuuHomNay();
+  if (!d) {
+    box.innerHTML = '<p>Chưa có kết quả nào lưu trong máy em. Làm kín cấp nào thì điểm cấp đó hiện ở đây và gửi về bảng của thầy ngay.</p>';
+    return;
+  }
+  var tongSao = 0, soNop = Object.keys(d.caps).length;
+  var dsDong = GRADED.map(function (l) {
+    var b = d.caps[l];
+    if (b) {
+      tongSao += b.stars;
+      return '<p class="luu-dong luu-da">Cấp ' + l + ' · đã nộp · <span class="math">' + b.correct + '/' + b.total +
+        '</span> câu đúng · ' + b.stars + '★ · ' +
+        (b.sent ? 'đã về bảng điểm của thầy' : 'vẫn nằm trong máy em, chưa gửi được') + '</p>';
+    }
+    var k = keysCapi(l), lam = k.filter(function (x) { return d.attempts[x]; });
+    if (!lam.length) return '<p class="luu-dong luu-cho">Cấp ' + l + ' · chưa làm · ' + k.length + ' câu</p>';
+    var dung = lam.filter(function (x) { return d.attempts[x].ok; }).length;
+    return '<p class="luu-dong luu-cho">Cấp ' + l + ' · đang làm · <span class="math">' + dung + '/' + lam.length +
+      '</span> câu đúng · còn ' + (k.length - lam.length) + ' câu chưa bấm Kiểm tra</p>';
+  });
+  box.innerHTML = '<p><b>' + d.label + '</b> · đã nộp ' + soNop + '/' + GRADED.length + ' cấp · tổng ' +
+    tongSao + '/' + (GRADED.length * 3) + ' sao. Trang giữ điểm trong máy em, mở lại vẫn thấy nguyên.</p>' +
+    dsDong.join('');
+}
 
 (function buildRoster() {
   var box = document.getElementById('roster-chips');
@@ -2823,9 +2915,11 @@ function hienBaoCao(rec) {
     '<p id="send-status"></p>' +
     '<p style="margin-top:12px"><button class="btn" id="doi-ban">Ghi tên bạn khác</button></p></div>';
   document.getElementById('doi-ban').onclick = function () {
-    xoaBai();
     runState = null; submitted = false; baoCaoDaNop = null; curLevel = 1;
     capDaNop = []; baoCaoCap = [];
+    /* xoaBai() đặt SAU khi dẹp trạng thái: khối ĐIỂM ĐÃ LƯU vẽ lại ngay trong xoaBai mà
+       runState còn nguyên thì nó in lại điểm của bạn vừa bị xoá tên. */
+    xoaBai();
     document.getElementById('report-wrap').innerHTML = '';
     document.getElementById('level-tabs').classList.remove('hidden');
     document.getElementById('quiz-container').classList.remove('hidden');
@@ -3259,6 +3353,20 @@ function selfTest() {
     if (String(renderSubmitBar).indexOf('conCauCuaCap(l)') < 0) err.push('Thanh trạng thái không đếm theo cấp — em không biết mình còn thiếu câu của cấp nào');
     if (String(luuBai).indexOf('nopCap: capDaNop') < 0) err.push('luuBai không lưu capDaNop — tải lại trang là em gửi trùng cấp');
     if (String(moLaiBai).indexOf('o.nopCap') < 0) err.push('moLaiBai không khôi phục capDaNop — chống gửi trùng hỏng khi mở lại bài dở');
+    luatNop++;
+    /* Khối ĐIỂM ĐÃ LƯU cuối bài phải có thật, đứng NGOÀI #practice-wrap (em mở trang lên mà
+       chưa vượt cổng tên là phải thấy điểm của mình), và vẽ lại mỗi lần kho đổi. */
+    var kL = document.getElementById('diem-luu'), bodyL = document.getElementById('diem-luu-body');
+    if (!kL || !bodyL) err.push('Cuối bài không có khối ĐIỂM ĐÃ LƯU — em làm xong không thấy điểm của mình ở đâu');
+    else {
+      var choLuyen = document.getElementById('practice-wrap');
+      if (choLuyen && choLuyen.contains(kL))
+        err.push('#diem-luu nằm trong #practice-wrap nên bị ẩn tới lúc bấm tên — mở trang lên là mất khối điểm');
+      if (String(luuBai).indexOf('renderDiemLuu()') < 0)
+        err.push('luuBai không vẽ lại khối điểm — bấm Kiểm tra xong mà khối cuối bài vẫn là số của lúc trước');
+      if (String(xoaBai).indexOf('renderDiemLuu()') < 0)
+        err.push('xoaBai không vẽ lại khối điểm — ghi tên bạn khác rồi mà điểm bạn cũ còn nằm ở cuối bài');
+    }
   })();
 
   /* CÔ GIÁO ĐỒNG BỘ BÀI TỔNG–HIỆU: ảnh to bằng nhau, một phát pháo cho mỗi cấp kín,
@@ -3276,6 +3384,27 @@ function selfTest() {
     err.push('.phao-canvas thiếu pointer-events:none — lớp phủ pháo bông sẽ chặn bé kéo thả');
   if (!/@media print\s*\{\s*\.co-dock\s*\{\s*display:\s*none/.test(cssCo))
     err.push('Thiếu @media print .co-dock display:none — in phiếu là in cả cô giáo che hết bài');
+  /* MỌI KHOÁ CÔ NÓI PHẢI CÓ CLIP — và không được có khoá chết.
+     Trang đọc lại chính mã nguồn của nó: mỗi lần gọi coNoi/baoTieng với một khoá
+     chữ thường trong ngoặc đơn là một câu phải thu. Thiếu clip ⇒ cô im thin thít đúng
+     câu nhắc đó, bé không biết mình sai chỗ nào. */
+  luatCo++;
+  (function () {
+    var maNguon = Array.prototype.map.call(document.querySelectorAll('script'), function (s) {
+      return s.textContent || '';
+    }).join('\n');
+    var re = /(?:coNoi|coNoiSau|baoTieng)\(\s*'([a-z0-9-]+)'/g, m, dsKhoa = {};
+    while ((m = re.exec(maNguon))) dsKhoa[m[1]] = 1;
+    dsKhoa['co-doi-em'] = 1;   // câu chào nút 🔊 — phát khi bé bấm cô, không có site tĩnh
+    var trongKhoa = Object.keys(dsKhoa).filter(function (k) { return !CO_FILE[k]; });
+    if (trongKhoa.length)
+      err.push('Cô nói mà thiếu clip: ' + trongKhoa.join(', ') + ' — CO_FILE chưa có file đó, bé sẽ nghe cô im');
+    var khoaChet = Object.keys(CO_FILE).filter(function (k) { return !dsKhoa[k] && !KHEN.some(function (x) { return x[0] === k; }); });
+    if (khoaChet.length)
+      err.push('CO_FILE có khoá chết: ' + khoaChet.join(', ') + ' — thu giọng rồi mà không câu nào gọi');
+    var tenSai = Object.keys(CO_FILE).filter(function (k) { return CO_FILE[k] !== k + '.mp3'; });
+    if (tenSai.length) err.push('Khoá tiếng ' + tenSai.join(', ') + ' trỏ file không trùng tên khoá — dễ lệch clip');
+  })();
   var dsKhen = (typeof KHEN !== 'undefined' && KHEN) || [];
   if (dsKhen.length < 3) err.push('Lời khen chỉ có ' + dsKhen.length + ' câu — quy định ≥3 để đổi phiên đỡ chán');
   luatCo++;
@@ -3283,9 +3412,9 @@ function selfTest() {
     var daKhoa = {}, daChu = {};
     dsKhen.forEach(function (k) {
       if (!k || !k[0] || !k[1]) { err.push('Mục KHEN có dòng không đủ [khoá tiếng, chữ]: ' + JSON.stringify(k)); return; }
-      /* Bài này CHƯA thu giọng ⇒ CO_FILE để trống, cô đọc đúng chữ trong bong bóng bằng
-         speechSynthesis. Một khi CO_FILE đã có clip thì MỌI khoá phải có file: thiếu một
-         khoá là cô im thin thít đúng câu khen đó. */
+      /* Bài này ĐÃ thu clip cho mọi câu cô nói (4/11), nên một khoá KHEN thiếu file trong
+         CO_FILE là cô im thin thít đúng câu khen đó — bé bấm xong ô cuối cấp mà không nghe
+         thấy gì, tệ hơn cô nói giọng máy. */
       if (Object.keys(CO_FILE).length && !CO_FILE[k[0]])
         err.push('Lời khen "' + k[1] + '" mang khoá tiếng "' + k[0] + '" nhưng CO_FILE đã có clip mà thiếu file này — cô sẽ im');
       if (daKhoa[k[0]]) err.push('Hai lời khen dùng trùng khoá tiếng "' + k[0] + '"');
@@ -3378,6 +3507,7 @@ function moLaiBai() {
 }
 selfTest();
 moLaiBai();
+renderDiemLuu();
 </script>
 </body>
 </html>

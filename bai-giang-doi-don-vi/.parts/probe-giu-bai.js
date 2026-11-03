@@ -14,7 +14,7 @@
    rác. Prototype phải bọc sau lúc nạp: same-origin navigation dựng lại global mới,
    gắn shim trước đó là bị xoá sạch.
 
-   Exit 0 khi mọi hàng đạt VÀ cả 8 mutation đều bị bắt (kèm 2 hàng âm tinh chứng minh cửa
+   Exit 0 khi mọi hàng đạt VÀ cả 10 mutation đều bị bắt (kèm 2 hàng âm tinh chứng minh cửa
    không hỏng ăn lung tung). Tìm Chrome từng chỗ như bài 4 đã làm.
    ============================================================================= */
 const { spawnSync } = require('child_process');
@@ -116,6 +116,16 @@ function chay(){
   function pf(p,ten){var t=iw.ENTRY[ten],ra=null;(p.fields||[]).forEach(function(x){
     if(x.indexOf(t+'~')===0)ra=x.slice(t.length+1);});return ra;}
   function soNop(){return $$('button').filter(function(b){return b.textContent.trim()==='Nộp bài';}).length;}
+  /* Khối ĐIỂM ĐÃ LƯU cuối bài: đọc nguyên văn chữ trong khối + đo nó có bị ẩn không.
+       biAn đi ngược cây bằng class (không cần layout), nên "nhét khối vào #practice-wrap"
+       là đỏ liền — đúng lỗi em báo: mở trang lên không thấy phần chấm điểm lưu ở cuối bài. */
+  function sach(s){var r='',cc;for(var i=0;i<s.length;i++){cc=s.charCodeAt(i);
+    if(cc===32||cc===9||cc===10||cc===13){if(r.slice(-1)!==' ')r+=' ';}else r+=String.fromCharCode(cc);}
+    return r.replace(/^ | $/g,'');}
+  function biAn(e){while(e){if((' '+String(e.className||'')+' ').indexOf(' hidden ')>=0)return true;e=e.parentElement;}return false;}
+  function luu(){var el=idoc.getElementById('diem-luu');if(!el)return '(KHONG-CO-KHOI)';
+    var cho=idoc.getElementById('practice-wrap');
+    return (biAn(el)?'AN ':'HIEN ')+(cho&&cho.contains(el)?'TRONG-PRACTICE ':'')+sach(el.textContent).slice(0,400);}
 
   if (P==='draft') {
     goTen('ban mai');
@@ -130,6 +140,7 @@ function chay(){
     go('lvl-1-1','x');                       /* để dở, KHÔNG bấm Enter */
     sangCap(2); go('lvl-2-0','7');           /* đổi cấp lúc đang gõ dở */
     step('kho', rut());
+    step('diem-luu', luu());
     step('posts', iw.__posts.length);
   }
   else if (P==='resume') {
@@ -210,6 +221,7 @@ function chay(){
     step('posts', iw.__posts.length);
     step('an', {tabs:an(idoc.getElementById('level-tabs')), quiz:an(idoc.getElementById('quiz-container'))});
     step('nut-nop', soNop());
+    step('diem-luu', luu());
     step('tuKiem', (idoc.getElementById('footer-stamp').textContent||'').slice(0,60));
     f.style.width='320px';
     setTimeout(function(){var de=idoc.documentElement;
@@ -225,6 +237,7 @@ function chay(){
         baoCao:(idoc.getElementById('report-wrap').innerHTML||'').length,
         runState:String(iw.runState), submitted:String(iw.submitted),
         oTen:(idoc.getElementById('name-input').value||'').length, nhapGo:Object.keys(iw.nhap).length}); }
+    step('diem-luu', luu());
     step('posts', iw.__posts.length);
   }
   else if (P==='doi-sinh-vien') {
@@ -240,6 +253,7 @@ function chay(){
   }
   else if (P==='sai-ten') {
     step('ban-dau', {kho:kho()===null?'trong':'CON', cong:an(idoc.getElementById('name-gate'))?'an':'HIEN'});
+    step('diem-luu', luu());
     goTen('Lan Hoang');
     step('lan-hoang', {err:(idoc.getElementById('gate-error').textContent||'').slice(0,60),
       cong:an(idoc.getElementById('name-gate'))?'an':'HIEN',
@@ -262,6 +276,7 @@ const DONG = [
   ['draft', 'nhap-truoc-enter', 'lvl-1-0', 'gõ một ô thì nháp vào ngay, không đợi bấm Kiểm tra'],
   ['draft', 'enter-ghi', /"disabled":true,"nhapSau":"","attempts":"lvl-1-0"/, 'Enter ghi nhận câu + xoá nháp của câu đó (đúng một lần chấm)'],
   ['draft', 'kho', /"banCau":2,"key":"mai","cap":2,"nop":false,"attempts":1,"attemptsKeys":"lvl-1-0","nhap":"lvl-1-1,lvl-2-0"/, 'kho cất {banCau, key, cap, attempts, nhap} — đổi cấp lúc đang gõ KHÔNG mất nháp'],
+  ['draft', 'diem-luu', /^HIEN ĐIỂM ĐÃ LƯU Ở CUỐI BÀI Ban Mai · đã nộp 0\/4 cấp · tổng 0\/12 sao.*Cấp 4 · chưa làm · 8 câuCấp 5/, 'vừa vào bài, khối điểm cuối bài đã tự vẽ: tên bạn + 0/4 cấp + đủ bốn cấp chấm, cấp chưa làm cũng liệt kê'],
   ['draft', 'posts', '0', 'chưa nộp thì không có POST nào'],
   ['resume', 'cong', 'an', 'mở lại là vào thẳng bài, em không phải ghi tên lại'],
   ['resume', 'ten', 'Ban Mai', 'đúng bạn đang làm dở'],
@@ -296,14 +311,17 @@ const DONG = [
   ['after', 'posts', '0', 'BẰNG CHỨNG QUAN TRỌNG NHẤT: mở lại trang sau khi nộp không gửi lại'],
   ['after', 'an', /"tabs":true,"quiz":true/, 'tab cấp + khung câu hỏi bị ẩn khi đang xem báo cáo'],
   ['after', 'nut-nop', '0', 'toàn trang 0 nút "Nộp bài" — hết đường bấm lần hai'],
+  ['after', 'diem-luu', /^HIEN .*đã nộp 4\/4 cấp · tổng 12\/12 sao.*Cấp 4 · đã nộp · 8\/8 câu đúng · 3★/, 'mở lại trang sau khi nộp: khối điểm cuối bài dựng lại đủ từ kho (không phải chỉ mỗi biên lai)'],
   ['after', 'tuKiem', /60\/60 đáp số khớp/, 'selfTest() vẫn xanh trên bản có giữ bài dở'],
   ['after', 'ngang-320', /"tran":"ok"/, 'khổ 320px không tràn ngang'],
   ['doi-ban', 'doi-ban', /"kho":null,"cong":"HIEN","baoCao":0,"runState":"null","submitted":"false","oTen":0,"nhapGo":0/, 'Ghi tên bạn khác ⇒ kho SẠCH + về cổng + báo cáo cũ xoá sạch + ô tên trống (không cất rác của bạn trước)'],
   ['doi-ban', 'posts', '0', 'bấm "Ghi tên bạn khác" không gửi gì thêm'],
+  ['doi-ban', 'diem-luu', /^HIEN ĐIỂM ĐÃ LƯU Ở CUỐI BÀI Chưa có kết quả nào lưu/, 'đổi bạn ⇒ khối điểm cuối bài sạch theo kho, không còn lại sao của bạn trước'],
   ['doi-sinh-vien', 'mai', /"key":"mai","nhap":"lvl-1-0"/, 'Ban Mai gõ dở ⇒ nháp nằm trong kho của bạn Mai'],
   ['doi-sinh-vien', 'gia-linh', /"kho":\{"banCau":2,"key":"gia-linh","cap":1,"nop":false,"attempts":0,"attemptsKeys":"","nhap":"","baoCao":null,"gui":"","bien":""},"oTrong":0/, 'sang bạn khác ⇒ kho ghi đè bằng key mới, attempts 0, cap 1 và KHÔNG còn ô nào mang số của bạn trước'],
   ['doi-sinh-vien', 'posts', '0', 'đổi bạn không gửi gì'],
   ['sai-ten', 'ban-dau', /"kho":"trong","cong":"HIEN"/, 'vào phase với cổng tên sạch'],
+  ['sai-ten', 'diem-luu', /^HIEN ĐIỂM ĐÃ LƯU Ở CUỐI BÀI Chưa có kết quả nào lưu/, 'BẰNG CHỨNG CHO LỖI EM BÁO: cổng tên còn đang đóng mà cuối bài ĐÃ thấy khối điểm — khối này nằm ngoài #practice-wrap nên không bị ẩn theo cổng'],
   ['sai-ten', 'lan-hoang', /"err":"Tên chưa đúng.*"cong":"HIEN","practice":"an","kho":"trong"/, 'tên ngoài ROSTER ⇒ bị chặn, không vào bài, và KHÔNG cất nháp của người chưa được vào'],
   ['sai-ten', 'posts', '0', 'tên sai thì không có gì được gửi'],
 ];
@@ -362,15 +380,19 @@ const DOT_BIEN = [
   ['M4 · mở lại quên là bài đã nộp', ['draft', 'nop', 'after'], 'submitted = !!o.nop; baoCaoDaNop = o.baoCao || null;',
     'baoCaoDaNop = o.baoCao || null;', 'after', 'status', false],
   ['M5 · "Ghi tên bạn khác" không xoá kho cũ', ['draft', 'nop', 'doi-ban'],
-    "onclick = function () {\n    xoaBai();", 'onclick = function () {', 'doi-ban', 'doi-ban', false],
+    "*/\n    xoaBai();", "*/", 'doi-ban', 'doi-ban', false],
   ['M6 · cấp kín câu nhưng không tự gửi', ['draft', 'nop'], ' if (laCapCham(li) && daXongCap(li)) nopCap(li);', '', 'nop', 'posts', false],
   ['M7 · dòng Sheet quên cột Cấp', ['draft', 'nop'], 'cap: String(l),', "cap: '',", 'nop', 'cap4', false],
   ['M8 · kho không lưu dấu đã gửi', ['draft', 'nop'], ', nopCap: capDaNop, baoCaoCap: baoCaoCap', '', 'nop', 'sau-nop', false],
+  ['M9 · ghi nhận câu rồi mà khối điểm cuối bài không vẽ lại', ['draft'],
+    "  } catch (e) { }\n  renderDiemLuu();\n}", "  } catch (e) { }\n}", 'draft', 'diem-luu', false],
+  ['M10 · khối điểm bị nhét vào trong khung luyện tập (ẩn tới lúc bấm tên)', ['sai-ten'],
+    "    </div>\n\n    <!-- Điểm đã lưu:", "\n    <!-- Điểm đã lưu:", 'sai-ten', 'diem-luu', false],
   ['ÂM TINH · chỉ đổi chữ trong lời khen, không đụng máy giữ bài', ['draft'], "<span>Chính xác! '", "<span>Đúng rồi! '", 'draft', 'kho', true],
   ['ÂM TINH · chỉ đổi màu chữ của dải trạng thái cấp', ['draft', 'nop'], 'var strip = \'<p style="color:#7A6E5C;text-align:center">\'', 'var strip = \'<p style="color:#7A6E5D;text-align:center">\'', 'nop', 'tong-ket', true],
 ];
 let cay = 0, mutHong = [];
-console.log('— ĐỘT BIẾN (8 lỗi cấy vào máy giữ bài + máy nộp theo cấp phải bị bắt, 2 hàng âm tinh phải im lặng) —');
+console.log('— ĐỘT BIẾN (10 lỗi cấy vào máy giữ bài + máy nộp theo cấp + khối điểm cuối bài phải bị bắt, 2 hàng âm tinh phải im lặng) —');
 DOT_BIEN.forEach(function (d) {
   const [ten, prefix, neo, thay, p, hang, amTinh] = d;
   const so = gocLF.split(neo).length - 1;

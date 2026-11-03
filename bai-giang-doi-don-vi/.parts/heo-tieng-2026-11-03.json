@@ -1,0 +1,472 @@
+{
+ "ngay": "2026-11-03",
+ "phuong_phap": "edge-tts vi-VN-HoaiMyNeural, rate +6% (cao độ gốc của giọng này đo 232–252 Hz, đã khớp bài Tổng–Hiệu nên KHÔNG dịch asetrate — bản K=0,9118 tụt xuống 218 Hz, bị bỏ), silenceremove -45dB, loudnorm I=-16:TP=-1.5:LRA=11, fade 20ms/100ms, mono 24kHz 64kbps. ASR: faster-whisper small/CPU (mảng numpy, tránh PyAV); F0: librosa.pyin 80–400Hz.",
+ "f0_trung_vi_clip_goc_bai_3": 238.3,
+ "f0_trung_vi_20_clip_moi": 241.1,
+ "so_khoa_tren_trang": 27,
+ "so_khoa_trong_CO_FILE": 27,
+ "khop_san": 27,
+ "lech": 0,
+ "doi": [
+  {
+   "khoa": "co-doi-em",
+   "clip_noi_theo_asr": "Cô đang nghe em làm bài. Kéo sai chỗ nào, cô nhắc chỗ đó nhất.",
+   "trang_in": "Cô đang nghe em làm bài. Kéo sai chỗ nào, cô nhắc chỗ đó nhé!",
+   "am_tiet_trang": 15,
+   "f0_hz": 254,
+   "giay": 4.49,
+   "nhip_chu_moi_giay": 3.34,
+   "clip_thua": [
+    "nhat"
+   ],
+   "trang_thieu": [
+    "nhe"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "dung-roi",
+   "clip_noi_theo_asr": "Đúng rồi, ròi quá!",
+   "trang_in": "Đúng rồi, giỏi quá!",
+   "am_tiet_trang": 4,
+   "f0_hz": 259.9,
+   "giay": 1.5,
+   "nhip_chu_moi_giay": 2.67,
+   "clip_thua": [],
+   "trang_thieu": [
+    "gioi"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "flow-nguoc",
+   "clip_noi_theo_asr": "Chưa Ngược thì bất đi chữ xấu không, xấu sẽ coi lại, vẫn dừng ở ô tô xanh của cục đích.",
+   "trang_in": "Chiều ngược thì bớt đi chữ số 0, số sẽ co lại, vẫn dừng ở ô tô xanh của cột đích.",
+   "am_tiet_trang": 19,
+   "f0_hz": 237,
+   "giay": 5.49,
+   "nhip_chu_moi_giay": 3.46,
+   "clip_thua": [
+    "chua",
+    "bat",
+    "xau",
+    "coi",
+    "cuc"
+   ],
+   "trang_thieu": [
+    "chieu",
+    "bot",
+    "so",
+    "co",
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "flow-xuong",
+   "clip_noi_theo_asr": "Kiều xui em nhé, nhảy sang cuộc bên phải là thêm trữ số 0, nhớ dừng ở ô tô sanh.",
+   "trang_in": "Chiều xuôi em nhé — nhảy sang cột bên phải là thêm chữ số 0, nhớ dừng ở ô tô xanh.",
+   "am_tiet_trang": 18,
+   "f0_hz": 241.1,
+   "giay": 5.46,
+   "nhip_chu_moi_giay": 3.3,
+   "clip_thua": [
+    "kieu",
+    "xui",
+    "cuoc",
+    "tru",
+    "sanh"
+   ],
+   "trang_thieu": [
+    "chieu",
+    "xuoi",
+    "cot",
+    "chu",
+    "xanh"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "khen-2",
+   "clip_noi_theo_asr": "chuẩn rồi em.",
+   "trang_in": "Chuẩn rồi em!",
+   "am_tiet_trang": 3,
+   "f0_hz": 254,
+   "giay": 0.79,
+   "nhip_chu_moi_giay": 3.8,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "khen-3",
+   "clip_noi_theo_asr": "Dở lắm! Đúng rồi!",
+   "trang_in": "Giỏi lắm, đúng rồi!",
+   "am_tiet_trang": 4,
+   "f0_hz": 231.6,
+   "giay": 1.23,
+   "nhip_chu_moi_giay": 3.25,
+   "clip_thua": [
+    "do"
+   ],
+   "trang_thieu": [
+    "gioi"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "khen-4",
+   "clip_noi_theo_asr": "Đúng rồi đấy. Em làm tốt lắm.",
+   "trang_in": "Đúng rồi đấy, em làm tốt lắm!",
+   "am_tiet_trang": 7,
+   "f0_hz": 238.3,
+   "giay": 2.05,
+   "nhip_chu_moi_giay": 3.41,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "khen-5",
+   "clip_noi_theo_asr": "Hay quá, đúng rồi!",
+   "trang_in": "Hay quá, đúng rồi!",
+   "am_tiet_trang": 4,
+   "f0_hz": 236.3,
+   "giay": 1.39,
+   "nhip_chu_moi_giay": 2.88,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "khen-6",
+   "clip_noi_theo_asr": "Đúng rồi, em giỏi thật.",
+   "trang_in": "Đúng rồi, em giỏi thật!",
+   "am_tiet_trang": 5,
+   "f0_hz": 226.3,
+   "giay": 1.63,
+   "nhip_chu_moi_giay": 3.07,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-chan",
+   "clip_noi_theo_asr": "3 cục kè là mình viết thêm chữ số không?",
+   "trang_in": "Qua cột kề là mình viết thêm chữ số 0.",
+   "am_tiet_trang": 10,
+   "f0_hz": 231.6,
+   "giay": 2.88,
+   "nhip_chu_moi_giay": 3.47,
+   "clip_thua": [
+    "cuc"
+   ],
+   "trang_thieu": [
+    "qua",
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-chua-dat",
+   "clip_noi_theo_asr": "Chuyết số vào cổ của đầy trước đã em.",
+   "trang_in": "Viết số vào cột của đề trước đã em.",
+   "am_tiet_trang": 9,
+   "f0_hz": 239.7,
+   "giay": 2.7,
+   "nhip_chu_moi_giay": 3.33,
+   "clip_thua": [
+    "chuyet",
+    "co",
+    "day"
+   ],
+   "trang_thieu": [
+    "viet",
+    "cot",
+    "de"
+   ],
+   "tu_khong_nghe_thay": [
+    "viet"
+   ],
+   "ket_luan": "KHOP CAU TRUC (ASR nghe lech 1 tu)"
+  },
+  {
+   "khoa": "m1-dat-so-keo",
+   "clip_noi_theo_asr": "Đúng rồi, số này đứng đúng chỗ rồi. Kéo củ nhạy sang cục kè nhé.",
+   "trang_in": "Đúng rồi — số này đứng đúng chỗ rồi. Kéo cú nhảy sang cột kề nhé!",
+   "am_tiet_trang": 15,
+   "f0_hz": 256.2,
+   "giay": 5.37,
+   "nhip_chu_moi_giay": 2.79,
+   "clip_thua": [
+    "cuc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-dat-so-roi",
+   "clip_noi_theo_asr": "số đã nằm ở cuộc đó rồi, em nhảy tiếp thôi.",
+   "trang_in": "Số đã nằm ở cột đó rồi — em nhảy tiếp thôi.",
+   "am_tiet_trang": 10,
+   "f0_hz": 242.5,
+   "giay": 3.43,
+   "nhip_chu_moi_giay": 2.92,
+   "clip_thua": [
+    "cuoc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-dat-so",
+   "clip_noi_theo_asr": "Đúng rồi, số này đứng đúng chỗ rồi. Bấm tiếp để nhảy sang cục kè nhé.",
+   "trang_in": "Đúng rồi — số này đứng đúng chỗ rồi. Bấm tiếp để nhảy sang cột kề nhé!",
+   "am_tiet_trang": 16,
+   "f0_hz": 251.1,
+   "giay": 5.56,
+   "nhip_chu_moi_giay": 2.88,
+   "clip_thua": [
+    "cuc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-khong-chan",
+   "clip_noi_theo_asr": "Cục này còn số nên xóa không hết, bài này lớp 4 chưa học em à.",
+   "trang_in": "Cột này còn số nên xoá không hết — bài này lớp 4 chưa học em ạ.",
+   "am_tiet_trang": 14,
+   "f0_hz": 234.3,
+   "giay": 4.42,
+   "nhip_chu_moi_giay": 3.17,
+   "clip_thua": [
+    "cuc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-khong-co-buoc",
+   "clip_noi_theo_asr": "chưa có bước nào để xóa em.",
+   "trang_in": "Chưa có bước nào để xoá, em.",
+   "am_tiet_trang": 7,
+   "f0_hz": 246.8,
+   "giay": 2.63,
+   "nhip_chu_moi_giay": 2.66,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-lam-lai",
+   "clip_noi_theo_asr": "Cô xóa sạch bản, em làm lại từ đầu nhé.",
+   "trang_in": "Cô xoá sạch bảng, em làm lại từ đầu nhé.",
+   "am_tiet_trang": 10,
+   "f0_hz": 237,
+   "giay": 3.26,
+   "nhip_chu_moi_giay": 3.07,
+   "clip_thua": [
+    "ban"
+   ],
+   "trang_thieu": [
+    "bang"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-lech",
+   "clip_noi_theo_asr": "Bạn em vừa dựng chưa khớp với máy đổi, em làm lại giúp cô nhé.",
+   "trang_in": "Bảng em vừa dựng chưa khớp với máy đổi, em làm lại giúp cô nhé.",
+   "am_tiet_trang": 15,
+   "f0_hz": 249.6,
+   "giay": 4.2,
+   "nhip_chu_moi_giay": 3.57,
+   "clip_thua": [
+    "ban"
+   ],
+   "trang_thieu": [
+    "bang"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-mau",
+   "clip_noi_theo_asr": "Cô đi mẫu nhé, mỗi lần nhảy một cuộc thôi.",
+   "trang_in": "Cô đi mẫu nhé — mỗi lần nhảy một cột thôi.",
+   "am_tiet_trang": 10,
+   "f0_hz": 239,
+   "giay": 3.11,
+   "nhip_chu_moi_giay": 3.22,
+   "clip_thua": [
+    "cuoc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-mot-cot",
+   "clip_noi_theo_asr": "Em đang đứng ở cuộc này rồi, nhảy sang cuộc kìa thôi.",
+   "trang_in": "Em đang đứng ở cột này rồi — nhảy sang cột kề thôi.",
+   "am_tiet_trang": 11,
+   "f0_hz": 230.9,
+   "giay": 3.6,
+   "nhip_chu_moi_giay": 3.06,
+   "clip_thua": [
+    "cuoc",
+    "kia"
+   ],
+   "trang_thieu": [
+    "cot",
+    "ke"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-nguoc-huong",
+   "clip_noi_theo_asr": "Mình đang đi một chiều thôi, nhảy ngược rồi em.",
+   "trang_in": "Mình đang đi một chiều thôi — nhảy ngược rồi em.",
+   "am_tiet_trang": 10,
+   "f0_hz": 226.3,
+   "giay": 3.27,
+   "nhip_chu_moi_giay": 3.06,
+   "clip_thua": [],
+   "trang_thieu": [],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-nhay-xa",
+   "clip_noi_theo_asr": "Mỗi lần chỉ nhảy một cuộc thôi em.",
+   "trang_in": "Mỗi lần chỉ nhảy MỘT cột thôi em.",
+   "am_tiet_trang": 8,
+   "f0_hz": 223.7,
+   "giay": 2.57,
+   "nhip_chu_moi_giay": 3.11,
+   "clip_thua": [
+    "cuoc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-sai-o",
+   "clip_noi_theo_asr": "Chưa đúng, số này không đứng ở cục đó đâu em.",
+   "trang_in": "Chưa đúng — số này không đứng ở cột đó đâu em.",
+   "am_tiet_trang": 10,
+   "f0_hz": 248.2,
+   "giay": 3.4,
+   "nhip_chu_moi_giay": 2.94,
+   "clip_thua": [
+    "cuc"
+   ],
+   "trang_thieu": [
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-undo",
+   "clip_noi_theo_asr": "Cô xóa lại bước vừa rồi, em nhảy lại nha.",
+   "trang_in": "Cô xoá lại bước vừa rồi, em nhảy lại nhé.",
+   "am_tiet_trang": 10,
+   "f0_hz": 241.1,
+   "giay": 3.26,
+   "nhip_chu_moi_giay": 3.07,
+   "clip_thua": [
+    "nha"
+   ],
+   "trang_thieu": [
+    "nhe"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-xoa",
+   "clip_noi_theo_asr": "Cũng cục bé hơn là mình xóa bớt chữ số không?",
+   "trang_in": "Xuống cột bé hơn là mình xoá bớt chữ số 0.",
+   "am_tiet_trang": 11,
+   "f0_hz": 258.4,
+   "giay": 3.18,
+   "nhip_chu_moi_giay": 3.46,
+   "clip_thua": [
+    "cung",
+    "cuc"
+   ],
+   "trang_thieu": [
+    "xuong",
+    "cot"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-xong-roi",
+   "clip_noi_theo_asr": "Đổi xong rồi, bấm làm lại để đi tiếp nha.",
+   "trang_in": "Đổi xong rồi — bấm Làm lại để đi tiếp nhé.",
+   "am_tiet_trang": 10,
+   "f0_hz": 241.8,
+   "giay": 3.3,
+   "nhip_chu_moi_giay": 3.03,
+   "clip_thua": [
+    "nha"
+   ],
+   "trang_thieu": [
+    "nhe"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  },
+  {
+   "khoa": "m1-xong",
+   "clip_noi_theo_asr": "Dõi quá! Em đuổi đúng đơn vị rồi!",
+   "trang_in": "Giỏi quá! Em đổi đúng đơn vị rồi.",
+   "am_tiet_trang": 8,
+   "f0_hz": 242.5,
+   "giay": 3.53,
+   "nhip_chu_moi_giay": 2.27,
+   "clip_thua": [
+    "duoi"
+   ],
+   "trang_thieu": [
+    "gioi"
+   ],
+   "tu_khong_nghe_thay": [],
+   "ket_luan": "KHOP SAN"
+  }
+ ]
+}

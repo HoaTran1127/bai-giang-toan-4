@@ -66,6 +66,22 @@ function fb(cap, j, sai) {
   checkAnswer(k);
   keo(document.getElementById('fb-' + k).parentNode);
 }
+/* khối ĐIỂM ĐÃ LƯU cuối bài: dựng thật hai trạng thái (cấp đã nộp + cấp đang làm dở) rồi
+   cuộn tới khối — ảnh này là bằng chứng mắt thấy cho lỗi "không thấy phần chấm điểm lưu". */
+function diemLuu() {
+  CO_TAT = true;
+  document.getElementById('name-gate').classList.add('hidden');
+  document.getElementById('practice-wrap').classList.remove('hidden');
+  var at = {};
+  LEVELS[4].qs.forEach(function (q, i) { at[qKey(4, i)] = { val: String(q.ans), ok: true }; });
+  LEVELS[5].qs.slice(0, 3).forEach(function (q, i) { at[qKey(5, i)] = { val: '999999', ok: false }; });
+  runState = { key: 'qc', label: 'Ban Mai', anh: '', attempts: at }; nhap = {}; submitted = false; curLevel = 5;
+  capDaNop[4] = true;
+  baoCaoCap[4] = { cap: 4, label: 'Ban Mai', correct: 8, total: 8, stars: 3, phanTram: '100%',
+    ngay: '03/11/2026 09:12', sent: true };
+  renderTabs(); renderLevel(5); renderDiemLuu();
+  keo(document.getElementById('diem-luu'));
+}
 `;
 
 const danh_sach = [
@@ -85,6 +101,7 @@ const danh_sach = [
   { ten: "14-bang-hai-nhanh-760", muc: "muc-2", goi: "fb(7,0,false)", w: 760 },
   { ten: "15-bang-hai-nhanh-390", muc: "muc-2", goi: "fb(7,0,false)", w: 390 },
   { ten: "16-bang-ngoai-thang", muc: "muc-2", goi: "fb(7,2,true)", w: 760 },
+  { ten: "17-diem-luu-cuoi-bai", muc: "muc-2", goi: "diemLuu()", w: 760 },
 ];
 
 const chon = process.argv.length > 2 ? +process.argv[2] : 0, ep = +process.argv[3] || 0;
