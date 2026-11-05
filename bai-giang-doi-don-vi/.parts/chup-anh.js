@@ -63,6 +63,10 @@ function fb(cap, j, sai) {
   var inp = document.getElementById('in-' + k);
   if (!inp) return;
   inp.value = sai ? '999999' : String(qq.ans);
+  /* câu HAI Ô: máy chấm đòi CẢ HAI ô mới chịu chấm ⇒ phải đổ ô "đứng lại" nữa,
+     nếu không checkAnswer return sớm và ảnh chụp một khung trống. */
+  var inp2 = document.getElementById('in-' + k + '-b');
+  if (inp2) inp2.value = String(qq.ans2 == null ? '' : qq.ans2);
   checkAnswer(k);
   keo(document.getElementById('fb-' + k).parentNode);
 }
@@ -82,6 +86,40 @@ function diemLuu() {
   renderTabs(); renderLevel(5); renderDiemLuu();
   keo(document.getElementById('diem-luu'));
 }
+/* BẢNG ĐIỂM NGAY DƯỚI BÀI (#diem-cap): một cấp đã gửi, cấp em đang đứng có câu sai.
+   Ảnh này là bằng chứng mắt thấy cho luật "điểm tính ngay dưới bài + sổ lỗi sai của cấp đó". */
+function diemCap(cap) {
+  CO_TAT = true;
+  document.getElementById('name-gate').classList.add('hidden');
+  document.getElementById('practice-wrap').classList.remove('hidden');
+  var at = {};
+  LEVELS[4].qs.forEach(function (q, i) { at[qKey(4, i)] = { val: String(q.ans), ok: true }; });
+  LEVELS[5].qs.slice(0, 4).forEach(function (q, i) {
+    at[qKey(5, i)] = { val: i === 1 ? '999999' : String(q.ans), ok: i !== 1 };
+  });
+  runState = { key: 'qc', label: 'Ban Mai', anh: '', attempts: at }; nhap = {}; submitted = false; curLevel = cap;
+  renderTabs(); renderLevel(cap);
+  keo(document.getElementById('diem-cap'));
+}
+/* KÍN CẤP LÀ TỰ NHẢY: đổ sẵn các câu cấp 4, rồi BẤM THẬT câu cuối ⇒ máy chấm chạy nguyên
+   mạch (nopCap + sangCapKeTiep). Chặn form.submit để KHÔNG có dòng nào thật lên Sheet của thầy. */
+function tuNhay() {
+  CO_TAT = true;
+  HTMLFormElement.prototype.submit = function () { };
+  document.getElementById('name-gate').classList.add('hidden');
+  document.getElementById('practice-wrap').classList.remove('hidden');
+  var cuoi = LEVELS[4].qs.length - 1, at = {};
+  LEVELS[4].qs.forEach(function (q, i) {
+    if (i !== cuoi) at[qKey(4, i)] = { val: String(q.ans), ok: true };
+  });
+  runState = { key: 'qc', label: 'Ban Mai', anh: '', attempts: at }; nhap = {}; submitted = false; curLevel = 4;
+  renderTabs(); renderLevel(4);
+  var qq = LEVELS[4].qs[cuoi], k = qKey(4, cuoi);
+  document.getElementById('in-' + k).value = String(qq.ans);
+  if (qq.tach) document.getElementById('in-' + k + '-b').value = String(qq.ans2);
+  checkAnswer(k);
+  keo(document.getElementById('submit-bar'));
+}
 `;
 
 const danh_sach = [
@@ -97,11 +135,14 @@ const danh_sach = [
   { ten: "10-flow-xuong", muc: "muc-1", goi: "DIR('xuong')", w: 760 },
   { ten: "11-flow-nguoc", muc: "muc-1", goi: "DIR('nguoc')", w: 760 },
   { ten: "12-kep-cong-dong", muc: "muc-1", goi: "chayKep(5)", w: 760 },
-  { ten: "13-bang-0-buoc-cap1", muc: "muc-2", goi: "fb(1,2,false)", w: 760 },
-  { ten: "14-bang-hai-nhanh-760", muc: "muc-2", goi: "fb(7,0,false)", w: 760 },
-  { ten: "15-bang-hai-nhanh-390", muc: "muc-2", goi: "fb(7,0,false)", w: 390 },
-  { ten: "16-bang-ngoai-thang", muc: "muc-2", goi: "fb(7,2,true)", w: 760 },
+  { ten: "13-hang-o-0-buoc-cap1", muc: "muc-2", goi: "fb(1,2,false)", w: 760 },
+  { ten: "14-hang-o-hai-chan-760", muc: "muc-2", goi: "fb(7,0,false)", w: 760 },
+  { ten: "15-hang-o-hai-chan-390", muc: "muc-2", goi: "fb(7,0,false)", w: 390 },
+  { ten: "16-hang-o-ngoai-thang", muc: "muc-2", goi: "fb(7,2,true)", w: 760 },
   { ten: "17-diem-luu-cuoi-bai", muc: "muc-2", goi: "diemLuu()", w: 760 },
+  { ten: "18-diem-cap-duoi-bai", muc: "muc-2", goi: "diemCap(5)", w: 760 },
+  { ten: "19-diem-cap-390", muc: "muc-2", goi: "diemCap(5)", w: 390 },
+  { ten: "20-tu-nhay-sang-cap-5", muc: "muc-2", goi: "tuNhay()", w: 760 },
 ];
 
 const chon = process.argv.length > 2 ? +process.argv[2] : 0, ep = +process.argv[3] || 0;

@@ -14,7 +14,7 @@
    rác. Prototype phải bọc sau lúc nạp: same-origin navigation dựng lại global mới,
    gắn shim trước đó là bị xoá sạch.
 
-   Exit 0 khi mọi hàng đạt VÀ cả 10 mutation đều bị bắt (kèm 2 hàng âm tinh chứng minh cửa
+   Exit 0 khi mọi hàng đạt VÀ cả 12 mutation đều bị bắt (kèm 2 hàng âm tinh chứng minh cửa
    không hỏng ăn lung tung). Tìm Chrome từng chỗ như bài 4 đã làm.
    ============================================================================= */
 const { spawnSync } = require('child_process');
@@ -135,7 +135,11 @@ function chay(){
     a0.dispatchEvent(new iw.Event('input',{bubbles:true}));
     step('nhap-truoc-enter', Object.keys(iw.nhap).join(','));
     enter('lvl-1-0');
+    /* Hàng này đo LUẬT MỚI: ghi nhận câu xong ô KHÔNG bị khoá, nút đổi thành "Thử lại".
+       Chế độ "chỉ làm một lần" đã bỏ ⇒ nếu ai cấy lại khoá thì "disabled" bật true và
+       nếu ai đổi lại nhãn nút thì "nutSau" không còn "Thử lại". */
     step('enter-ghi', {disabled:!!idoc.querySelector('#in-lvl-1-0[disabled]'),
+      nutSau:(idoc.querySelector('#quiz-container .btn[data-k="lvl-1-0"]')||{textContent:'(khong-co-nut)'}).textContent.trim(),
       nhapSau:Object.keys(iw.nhap).join(','), attempts:Object.keys(iw.runState.attempts).join(',')});
     go('lvl-1-1','x');                       /* để dở, KHÔNG bấm Enter */
     sangCap(2); go('lvl-2-0','7');           /* đổi cấp lúc đang gõ dở */
@@ -183,9 +187,14 @@ function chay(){
         if (!go(k+'-b', ans2(k))) { thieu++; return; }
       }
       enter(k);
-      /* cấp 4 vừa kín câu: thanh trạng thái phải báo đã gửi NGAY, lúc em còn đứng ở cấp đó */
-      if (iw.__posts.length===1 && bannerDaGui==='(khong-run)')
-        bannerDaGui = String(idoc.getElementById('submit-bar').textContent).indexOf('Cấp 4 đã gửi')>=0?'co':'KHONG';
+      /* Cấp vừa kín là TRANG TỰ NHẢY SANG CẤP KẾ, nên thanh trạng thái của cấp đó bay mất
+         ngay lúc em còn nhìn. Chứng cứ "đã gửi" thời nay nằm ở DÒNG CỦA CẤP ĐÓ trong khối
+         điểm ngay dưới bài (#diem-cap) — đúng chỗ em nhìn thấy điểm mỗi cấp. */
+      if (iw.__posts.length===1 && bannerDaGui==='(khong-run)') {
+        var d4=$$('#diem-cap .kq-dong').filter(function(p){return /^Cấp 4/.test(p.textContent.trim());})[0];
+        bannerDaGui = (d4 && d4.querySelector('.kq-gui') &&
+          d4.querySelector('.kq-gui').textContent.indexOf('đã gửi')>=0) ? 'co' : 'KHONG';
+      }
     });
     step('du-36', {tongKeys:keys.length, daGhi:Object.keys(iw.runState.attempts).length, thieu:thieu});
     step('nut-nop', soNop());
@@ -274,7 +283,7 @@ fs.writeFileSync(driverFile, DRIVER);
 const DONG = [
   ['draft', 'cay', 'vo-bai', 'gõ tên + Enter là vào được bài (cổng tên ẩn, phần luyện hiện ra)'],
   ['draft', 'nhap-truoc-enter', 'lvl-1-0', 'gõ một ô thì nháp vào ngay, không đợi bấm Kiểm tra'],
-  ['draft', 'enter-ghi', /"disabled":true,"nhapSau":"","attempts":"lvl-1-0"/, 'Enter ghi nhận câu + xoá nháp của câu đó (đúng một lần chấm)'],
+  ['draft', 'enter-ghi', /"disabled":false,"nutSau":"Thử lại","nhapSau":"","attempts":"lvl-1-0"/, 'Enter ghi nhận câu + xoá nháp của câu đó, và ô KHÔNG bị khoá — nút thành "Thử lại" để em sửa được (chế độ "chỉ làm một lần" đã bỏ)'],
   ['draft', 'kho', /"banCau":2,"key":"mai","cap":2,"nop":false,"attempts":1,"attemptsKeys":"lvl-1-0","nhap":"lvl-1-1,lvl-2-0"/, 'kho cất {banCau, key, cap, attempts, nhap} — đổi cấp lúc đang gõ KHÔNG mất nháp'],
   ['draft', 'diem-luu', /^HIEN ĐIỂM ĐÃ LƯU Ở CUỐI BÀI Ban Mai · đã nộp 0\/4 cấp · tổng 0\/12 sao.*Cấp 4 · chưa làm · 8 câuCấp 5/, 'vừa vào bài, khối điểm cuối bài đã tự vẽ: tên bạn + 0/4 cấp + đủ bốn cấp chấm, cấp chưa làm cũng liệt kê'],
   ['draft', 'posts', '0', 'chưa nộp thì không có POST nào'],
@@ -282,7 +291,7 @@ const DONG = [
   ['resume', 'ten', 'Ban Mai', 'đúng bạn đang làm dở'],
   ['resume', 'trang', /"curLevel":2,"nhap":"lvl-1-1,lvl-2-0","attempts":"lvl-1-0"/, 'dựng lại đúng cấp đang đứng + nháp + số đã ghi nhận'],
   ['resume', 'o-gio-do', /"cap2":"Cấp 2","giaTri":"7"/, 'đúng cấp em đang đứng khi bị văng ra + chữ số gõ dở hiện lại trong ô'],
-  ['resume', 'o-cap-1', /"giaTri1":"x","daGhi":"ung","feedback":"co"/, 'về cấp 1: nháp "x" còn nguyên, câu đã ghi nhận vẫn bị khoá + lời giải thích dựng lại từ attempts'],
+  ['resume', 'o-cap-1', /"giaTri1":"x","daGhi":"mo","feedback":"co"/, 'về cấp 1: nháp "x" còn nguyên, câu đã ghi nhận vẫn GÕ LẠI ĐƯỢC (không khoá) + lời giải thích dựng lại từ attempts'],
   ['resume', 'line', /giữ hộ em 1 câu đã ghi nhận và 2 câu em đang gõ dở/, 'dòng ↩ đếm theo attempts (cấp ôn không chấm cũng được tính) + nói đủ cả nháp'],
   ['resume', 'posts', '0', 'mở lại trang KHÔNG tự gửi'],
   ['danh-nhap', 'danh', /"nhapCon":0,"attempts":3,"daDanh":2/, 'Enter hai ô gõ dở ⇒ nháp sạch, attempts 3'],
@@ -298,7 +307,7 @@ const DONG = [
   ['nop', 'cap5', /"cap":"5","dung":"10","tong":"10","sao":"3"/, 'dòng Cấp 5 đi riêng, tổng = 10 câu của cấp'],
   ['nop', 'cap6', /"cap":"6","dung":"8","tong":"8","sao":"3"/, 'dòng Cấp 6 đi riêng, tổng = 8 câu'],
   ['nop', 'cap7', /"cap":"7","dung":"10","tong":"10","sao":"3"/, 'dòng Cấp 7 đi riêng, tổng = 10 câu'],
-  ['nop', 'banner-da-gui', 'co', 'thanh trang thai noi Cấp đã gửi về bảng điểm ngay khi cấp vừa kín'],
+  ['nop', 'banner-da-gui', 'co', 'dòng "Cấp 4" trong khối điểm ngay dưới bài báo "đã gửi" NGAY tại câu làm cấp vừa kín (trang tự nhảy sang Cấp 5 nên không còn thanh trạng thái của cấp đó)'],
   ['nop', 'post', /"target":"th-gui","cs":"UTF-8","n":10,"rong":""/, 'form ẩn POST, target iframe, _charset_ + 9 entry.* — không cột nào rỗng (cấp đúng hết nên cột "Câu sai" ghi rõ "Không sai câu nào")'],
   ['nop', 'post-cot', /^_charset_,entry\.1275828399,entry\.2047066992,entry\.553019836,entry\.2082998465,entry\.1687659485,entry\.1281776812,entry\.553305782,entry\.1915954631,entry\.1460151827$/, 'đúng 10 cột mà Sheet của bài 2 thật sự có (thêm cột Cấp) — sai một tên là Form nhận mà bảng điểm không hiện'],
   ['nop', 'ngay', /^\d\d\/\d\d\/\d\d\d\d \d\d:\d\d$/, 'ngày tự ghép dd/MM/yyyy HH:mm (không phải toLocaleString đảo thứ tự theo máy)'],
@@ -385,14 +394,20 @@ const DOT_BIEN = [
   ['M7 · dòng Sheet quên cột Cấp', ['draft', 'nop'], 'cap: String(l),', "cap: '',", 'nop', 'cap4', false],
   ['M8 · kho không lưu dấu đã gửi', ['draft', 'nop'], ', nopCap: capDaNop, baoCaoCap: baoCaoCap', '', 'nop', 'sau-nop', false],
   ['M9 · ghi nhận câu rồi mà khối điểm cuối bài không vẽ lại', ['draft'],
-    "  } catch (e) { }\n  renderDiemLuu();\n}", "  } catch (e) { }\n}", 'draft', 'diem-luu', false],
+    "  } catch (e) { }\n  luuHoSo();\n  renderDiemLuu();\n}", "  } catch (e) { }\n}", 'draft', 'diem-luu', false],
+  ['M11 · cấy lại chế độ "chỉ làm một lần" (khoá ô sau khi chấm)', ['draft'],
+    "var o1 = '<input type=\"' + inputType + '\" id=\"in-' + k + '\" placeholder=\"Điền\" aria-label=\"Kết quả\"' +",
+    "var o1 = '<input type=\"' + inputType + '\" id=\"in-' + k + '\" placeholder=\"Điền\" aria-label=\"Kết quả\"' + (at ? ' disabled' : '') +",
+    'draft', 'enter-ghi', false],
+  ['M12 · ghi nhận rồi mà nút vẫn viết "Kiểm tra" (em không biết mình sửa được)', ['draft'],
+    "(at ? 'Thử lại' : 'Kiểm tra')", "(at ? 'Kiểm tra' : 'Kiểm tra')", 'draft', 'enter-ghi', false],
   ['M10 · khối điểm bị nhét vào trong khung luyện tập (ẩn tới lúc bấm tên)', ['sai-ten'],
     "    </div>\n\n    <!-- Điểm đã lưu:", "\n    <!-- Điểm đã lưu:", 'sai-ten', 'diem-luu', false],
   ['ÂM TINH · chỉ đổi chữ trong lời khen, không đụng máy giữ bài', ['draft'], "<span>Chính xác! '", "<span>Đúng rồi! '", 'draft', 'kho', true],
-  ['ÂM TINH · chỉ đổi màu chữ của dải trạng thái cấp', ['draft', 'nop'], 'var strip = \'<p style="color:#7A6E5C;text-align:center">\'', 'var strip = \'<p style="color:#7A6E5D;text-align:center">\'', 'nop', 'tong-ket', true],
+  ['ÂM TINH · chỉ đổi màu chữ của câu nhắc dưới bài, không đụng bố cục', ['draft', 'nop'], 'font-weight:800;color:#B45309', 'font-weight:800;color:#B45308', 'nop', 'tong-ket', true],
 ];
 let cay = 0, mutHong = [];
-console.log('— ĐỘT BIẾN (10 lỗi cấy vào máy giữ bài + máy nộp theo cấp + khối điểm cuối bài phải bị bắt, 2 hàng âm tinh phải im lặng) —');
+console.log('— ĐỘT BIẾN (12 lỗi cấy vào máy giữ bài + máy nộp theo cấp + luật "không khoá ô" phải bị bắt, 2 hàng âm tinh phải im lặng) —');
 DOT_BIEN.forEach(function (d) {
   const [ten, prefix, neo, thay, p, hang, amTinh] = d;
   const so = gocLF.split(neo).length - 1;
