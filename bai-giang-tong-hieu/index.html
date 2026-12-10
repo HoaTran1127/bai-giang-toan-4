@@ -470,6 +470,15 @@
   .qhu .nhan { font-size: 13px; font-weight: 900; color: #7A6E5C; }
   /* CÔNG TẮC NÂNG CAO: gạt là đề đổi số + mọi gợi ý ẩn đi, khung kéo thả vẫn nguyên. */
   .nc-bar { margin: 10px 0 8px; padding: 10px 12px; border: 2px dashed #C4B5FD; border-radius: 14px; background: #F5F3FF; }
+  body[data-lesson-mode="simple"] [data-nc-only] { display: none !important; }
+  .th-goiy { margin: 8px 0; color: #4c1d95; }
+  .th-goiy summary { cursor: pointer; font-weight: 800; }
+  .th-bay { margin: 8px auto; max-width: 560px; padding: 10px; text-align: left; color: #581c1c; background: #fff7f5; border: 1px solid #fca5a5; border-radius: 10px; overflow-wrap: anywhere; }
+  .th-bay p { margin: 4px 0; }
+  .th-hinh { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .th-hinh figure { flex: 1 1 145px; margin: 0; text-align: center; }
+  .th-hinh svg { display: block; width: min(100%, 220px); margin: 0 auto; }
+  .th-hinh figcaption { font-weight: 800; }
   .nc-switch { position: relative; font: inherit; font-weight: 900; color: #4C1D95; background: #fff; border: 2px solid #7C3AED; border-radius: 999px; padding: 7px 16px 7px 56px; cursor: pointer; }
   .nc-switch::before { content: ""; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 18px; border-radius: 999px; background: #E9D5FF; box-shadow: inset 0 0 0 2px #A78BFA; }
   .nc-switch::after { content: ""; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border-radius: 50%; background: #7C3AED; }
@@ -783,9 +792,9 @@
 <nav class="sticky-nav" aria-label="Điều hướng bài học">
   <a href="#muc-1" class="nav-chip">1. Dấu hiệu</a>
   <a href="#muc-2" class="nav-chip">2. Câu → sơ đồ</a>
-  <a href="#muc-3" class="nav-chip">3. Săn TỔNG · HIỆU</a>
+  <a href="#muc-3" class="nav-chip" data-nc-only>3. Săn TỔNG · HIỆU</a>
   <a href="#muc-4" class="nav-chip">4. Sơ đồ → công thức</a>
-  <a href="#muc-5" class="nav-chip">5. Sáu dạng</a>
+  <a href="#muc-5" class="nav-chip">5. Dạng đề</a>
   <a href="#muc-6" class="nav-chip">6. Thử lại</a>
   <a href="#muc-7" class="nav-chip">7. Luyện tập</a>
 </nav>
@@ -798,6 +807,10 @@
     <p class="subtitle">Đọc dấu hiệu → vẽ sơ đồ → cắt phần hơn → tìm hai số.</p>
   </header>
 
+      <div class="nc-bar">
+        <button type="button" class="nc-switch" id="nc-switch" role="switch" aria-label="Chế độ Nâng cao" aria-checked="false"><span>NÂNG CAO: đang tắt</span></button>
+        <div class="nc-loi" id="nc-loi"></div>
+      </div>
   <div id="self-test-alert" class="selftest hidden"></div>
 
   <!-- ================= SƠ ĐỒ TƯ DUY ================= -->
@@ -806,7 +819,7 @@
       <div class="num orange">🧠</div>
       <div>
         <h2 class="h2" style="color:#B45309">BẢN ĐỒ BÀI HỌC — BẤM VÀO MỘT NHÁNH</h2>
-        <p class="hint">Năm nhánh, đi theo thứ tự là đủ bộ đồ dùng cho mọi bài Tổng – Hiệu.</p>
+        <p class="hint">Bấm một nhánh để tới phần em muốn học.</p>
       </div>
     </div>
     <div class="mm">
@@ -815,9 +828,9 @@
       <div class="mm-grid">
         <button class="mm-node" data-jump="muc-1"><span class="ico">🔎</span><span><span class="lab">Dấu hiệu trong đề</span><br><span class="sub">chữ nào báo TỔNG, chữ nào báo HIỆU</span></span></button>
         <button class="mm-node" data-jump="muc-2"><span class="ico">📏</span><span><span class="lab">Câu → sơ đồ</span><br><span class="sub">đọc xong là vẽ được hai thanh</span></span></button>
-        <button class="mm-node" data-jump="muc-3"><span class="ico">🎯</span><span><span class="lab">Săn TỔNG và HIỆU</span><br><span class="sub">kể cả khi đề giấu đi</span></span></button>
+        <button class="mm-node" data-jump="muc-3" data-nc-only><span class="ico">🎯</span><span><span class="lab">Săn TỔNG và HIỆU</span><br><span class="sub">kể cả khi đề giấu đi</span></span></button>
         <button class="mm-node" data-jump="muc-4"><span class="ico">✂️</span><span><span class="lab">Từ sơ đồ ra công thức</span><br><span class="sub">vì sao phải lấy (TỔNG − HIỆU) ÷ 2</span></span></button>
-        <button class="mm-node" data-jump="muc-5"><span class="ico">🗂️</span><span><span class="lab">Sáu dạng hay gặp</span><br><span class="sub">tuổi · cho nhau · gấp · liên tiếp</span></span></button>
+        <button class="mm-node" data-jump="muc-5"><span class="ico">🗂️</span><span><span class="lab">Dạng đề hay gặp</span><br><span class="sub">đọc ví dụ và vẽ sơ đồ</span></span></button>
       </div>
     </div>
   </section>
@@ -828,7 +841,7 @@
       <div class="num">1</div>
       <div>
         <h2 class="h2">CHỮ NÀO BÁO TỔNG, CHỮ NÀO BÁO HIỆU?</h2>
-        <p class="hint"><b>Bước 1:</b> kéo <b>2 tên</b> vào đầu hai thanh — thanh dài là bạn nhiều hơn.<br><b>Bước 2:</b> kéo số <b>HIỆU</b> (khoanh vàng) vào <b>đoạn cam</b>, kéo số <b>TỔNG</b> vào <b>ngoặc tím</b> ôm cả hai thanh. Kéo sai thì ô rung lên, em thử lại nhé.<br><b>Đề “cho nhau”</b> chỉ có <b>một số 6</b>: thả số 6 vào <b>phần An cho đi</b> (đoạn cam), rồi cầm chính số 6 ấy kéo sang <b>phần nét đứt của Bình</b> cho hai thanh bằng nhau.<br><i>Mục này chỉ tập đọc đề — chưa cần tìm ra hai số.</i></p>
+        <p class="hint"><b>Bước 1:</b> kéo <b>2 tên</b> vào đầu hai thanh — thanh dài là bạn nhiều hơn.<br><b>Bước 2:</b> kéo số <b>HIỆU</b> (khoanh vàng) vào <b>đoạn cam</b>, kéo số <b>TỔNG</b> vào <b>ngoặc tím</b> ôm cả hai thanh. Kéo sai thì ô rung lên, em thử lại nhé.<span data-nc-only><br><b>Đề “cho nhau”</b> chỉ có <b>một số 6</b>: thả số 6 vào <b>phần An cho đi</b> (đoạn cam), rồi cầm chính số 6 ấy kéo sang <b>phần nét đứt của Bình</b> cho hai thanh bằng nhau.</span><br><i>Mục này chỉ tập đọc đề — chưa cần tìm ra hai số.</i></p>
       </div>
     </div>
     <p class="tu-score" id="tu-score">Đã đúng 0 / 13</p>
@@ -851,7 +864,7 @@
   </section>
 
   <!-- ================= MỤC 3: SĂN TỔNG · HIỆU ================= -->
-  <section id="muc-3" class="card">
+  <section id="muc-3" class="card" data-nc-only>
     <div class="card-head">
       <div class="num purple">3</div>
       <div>
@@ -889,12 +902,12 @@
     <div class="card-head">
       <div class="num purple">5</div>
       <div>
-        <h2 class="h2 purple">SÁU DẠNG ĐỀ HAY GẶP</h2>
+        <h2 class="h2 purple">CÁC DẠNG ĐỀ HAY GẶP</h2>
         <p class="hint">Đưa chuột vào một thẻ (hoặc bấm vào) là thấy ngay một ví dụ mẫu có sơ đồ.</p>
       </div>
     </div>
     <div class="card-grid" id="dan-grid"></div>
-    <div class="chu-kho">
+    <div class="chu-kho" data-nc-only>
       <div class="ck-hd">CHỮ KHÓ TRONG ĐỀ — MỞ RA THẾ NÀO</div>
       <div class="ck-row"><b>Trung bình cộng</b><span>là số đứng giữa hai số. Gộp hai số lại = trung bình cộng × 2 · ví dụ 45 × 2 = 90, nên TỔNG là 90.</span></div>
       <div class="ck-row"><b>Nửa chu vi</b><span>= chiều dài + chiều rộng, chính là TỔNG của hai cạnh · ví dụ chu vi 84 m ⇒ TỔNG = 84 ÷ 2 = 42 m.</span></div>
@@ -931,8 +944,8 @@
     <div class="card-head">
       <div class="num green">7</div>
       <div>
-        <h2 class="h2 green">LUYỆN TẬP 7 CẤP — <span class="math" id="graded-total">24</span> CÂU THI CHẤM SAO, CÒN LẠI LÀ CÂU ÔN</h2>
-        <p class="hint"><b>Cách làm:</b> mỗi bài đều có sơ đồ — kéo <b>tên</b> và <b>số trong đề</b> vào ô vuông trống ngay trên hình (dấu <b>+ − × ÷</b> đã in sẵn).<br>Phép <b>TỔNG</b> nằm trong ngoặc tím, phép <b>HIỆU</b> nằm ở đoạn cam. Ghép xong phép TỔNG thì sơ đồ hiện số TỔNG và mở tiếp phép HIỆU.<br>Muốn biết một số của đề đi đâu, em <b>giữ chuột</b> vào số đó — những ô nhận số ấy sẽ <b>nháy nháy</b>, không cần kéo thẻ lên mới thấy chỗ thả.<br><b>Cấp 1·2·3</b> để ôn: bấm Kiểm tra bao nhiêu lần cũng được. <b>Cấp 4·5·6·7</b> là câu thi: mỗi câu chỉ được chấm <b>1 lần</b>, em nháp xong hẳn hãy viết vào ô nhé. Làm kín một cấp thì kết quả cấp đó <b>tự gửi</b> về bảng điểm của thầy — em được nghỉ, hôm khác làm tiếp cấp khác vẫn được.</p>
+        <h2 class="h2 green">LUYỆN TẬP — <span class="math" id="graded-total">24</span> CÂU THI CHẤM SAO, CÒN LẠI LÀ CÂU ÔN</h2>
+        <p class="hint">Kéo tên và số trong đề xuống sơ đồ, rồi nhập đáp án. Cấp ôn được thử lại. Cấp chấm ghi nhận một lần mỗi câu và gửi điểm khi làm xong cấp. <span data-nc-only>Mở <b>Gợi ý</b> nếu em bị kẹt.</span></p>
       </div>
     </div>
 
@@ -955,10 +968,7 @@
         <span id="progress-line" style="color:#7A6E5C"></span>
       </p>
       <div id="resume-note"></div>
-      <div class="nc-bar">
-        <button type="button" class="nc-switch" id="nc-switch" role="switch" aria-checked="false"><span>NÂNG CAO: đang tắt</span></button>
-        <div class="nc-loi" id="nc-loi"></div>
-      </div>
+
       <div class="lv-tabs" id="level-tabs" role="tablist"></div>
       <div id="quiz-container"></div>
       <div id="submit-bar" style="margin-top:14px"></div>
@@ -1654,8 +1664,8 @@ var CAP = {
         dk: { tong: 130, lienTiep: 'chan' }, ten: ['số bé', 'số lớn'], hoi: 'be', ans: 64, dv: '', dh: 'liên tiếp ⇒ lệch 2' },
       { mau: 'Cả hai bạn An và Bình có {t} viên bi. An cho Bình {cho} viên thì hai bạn có số bi bằng nhau. Hỏi lúc đầu An có bao nhiêu viên bi?',
         dk: { tong: 60, cho: 6 }, ten: ['Bình', 'An'], hoi: 'lon', ans: 36, dv: 'viên bi', dh: 'cho nhau ⇒ lệch × 2' },
-      { mau: 'Chu vi một hình chữ nhật là {chuVi} m. Chiều dài hơn chiều rộng {h} m. Hỏi chiều rộng của hình chữ nhật là bao nhiêu mét?',
-        dk: { chuVi: 96, hieu: 8 }, ten: ['chiều rộng', 'chiều dài'], hoi: 'be', ans: 20, dv: 'm', dh: 'chu vi ÷ 2 mới ra số của hai thanh' },
+      { mau: 'Chu vi một hình bình hành là {chuVi} m. Cạnh dài hơn cạnh ngắn {h} m. Hỏi cạnh ngắn dài bao nhiêu mét?',
+        dk: { chuVi: 96, hieu: 8 }, ten: ['cạnh ngắn', 'cạnh dài'], hoi: 'be', ans: 20, dv: 'm', dh: 'chu vi ÷ 2 mới ra số của hai thanh' },
       { mau: 'Nửa chu vi một hình chữ nhật là {nuaChuVi} m. Chiều dài hơn chiều rộng {h} m. Hỏi chiều dài của hình chữ nhật là bao nhiêu mét?',
         dk: { nuaChuVi: 56, hieu: 14 }, ten: ['chiều rộng', 'chiều dài'], hoi: 'lon', ans: 35, dv: 'm', dh: 'nửa chu vi là số của hai thanh' },
       { mau: 'Hai số lẻ liên tiếp cùng cộng lại được {t}. Hỏi số lớn là bao nhiêu?',
@@ -1722,6 +1732,32 @@ var LOI_SAI_NC = '✕ Chỗ này chưa đúng. Em đọc lại đề, xem ô đ�
 function tienToK() { return NC ? 'nc-' : ''; }
 function capCua(i) { return NC ? CAPN[i] : CAP[i]; }
 function cauCua(i, j) { return capCua(i).ds[j]; }
+/* Giữ chỉ số gốc để nháp và điểm đã gửi vẫn trỏ đúng câu. */
+var kiemKhoGoc = false;
+function deCoBan(q) {
+  var d = q.dk;
+  return (d.a != null && d.b != null)
+    || (d.tong != null && d.hieu != null && Object.keys(d).length === 2
+        && (q.hoi === 'be' || q.hoi === 'lon') && !/nếu lấy ra/i.test(q.mau));
+}
+function chiSoHien(i, nc) {
+  var cap = (nc ? CAPN : CAP)[i];
+  if (!cap) return [];
+  return cap.ds.reduce(function (ds, q, j) {
+    if (nc || kiemKhoGoc || deCoBan(q)) ds.push(j);
+    return ds;
+  }, []);
+}
+function capHien(nc) {
+  return [1, 2, 3, 4, 5, 6, 7].filter(function (i) { return chiSoHien(i, nc).length > 0; });
+}
+function capChamHien(nc) { return capHien(nc).filter(laCapCham); }
+function moiCauHien(i, ham) {
+  chiSoHien(i, NC).forEach(function (j) { ham(cauCua(i, j), j); });
+}
+function chinhCapHien() {
+  if (capHien(NC).indexOf(activeCap) < 0) activeCap = 1;
+}
 function cauK(i, j) { return tienToK() + 'cap-' + i + '-' + j; }
 function cheDoK() { return NC ? 'nc' : 'th'; }
 function mucK(i) { return cheDoK() + '-' + i; }
@@ -1894,11 +1930,15 @@ function veNC() {
     if (!b.onclick) b.onclick = batNC;   // nút phải bật được bằng MỘT lần click thật
     b.setAttribute('aria-checked', NC ? 'true' : 'false');
     var chu = b.querySelector('span');
-    if (chu) chu.textContent = NC ? 'NÂNG CAO: đang bật' : 'NÂNG CAO: đang tắt';
+    if (chu) chu.textContent = NC ? 'NÂNG CAO' : 'ĐƠN GIẢN';
   }
   if (loi) loi.textContent = NC
-    ? 'Đề nâng cao: số đã đổi thành bài mới, gợi ý ẩn hết — em tự tìm dữ liệu. Mỗi cấp làm kín vẫn tự gửi một dòng riêng, có chữ "(nâng cao)".'
-    : 'Bật công tắc: đề đổi số thành bài mới, mọi gợi ý (Dấu hiệu · ô nháy · cô đọc) ẩn hết — vẫn kéo thả như cũ, vẫn chấm và gửi từng cấp.';
+    ? 'Có bài giấu tổng, giấu hiệu và bài nhiều bước. Mở Gợi ý khi cần; chọn lại để về Đơn giản.'
+    : 'Chỉ học bài cơ bản. Bật Nâng cao để xem bài có dữ kiện ẩn và gợi ý.';
+  document.body.setAttribute('data-lesson-mode', NC ? 'advanced' : 'simple');
+  var sl = document.getElementById('graded-total');
+  if (sl) sl.textContent = String(keyCham().length);
+  capNhatTu();
   if (dock) dock.style.display = NC ? 'none' : '';
 }
 function veLaiTheoCheDo() {
@@ -1919,8 +1959,10 @@ function datNC(b) {
   b = !!b;
   if (NC === b) { veNC(); return false; }
   if (runState) gomNhap();
+  document.querySelectorAll('.th-goiy[open]').forEach(function (el) { el.open = false; });
   NC = b;
   if (NC && !CAPN[1]) napNC(SEED_NC);
+  chinhCapHien();
   veNC();
   if (runState) veLaiTheoCheDo();
   luuBai();
@@ -2885,6 +2927,20 @@ function veTuSoDo(i) {
     tongO: 'TỔNG <span class="drop" id="tu-' + i + '-tong" data-loai="tong" data-dap="' + it.tong + '">?</span>'
   });
 }
+function tuNangCao(it) {
+  return !!(it.bt || it.chia || /chu vi/i.test(it.parts.map(function (p) { return p.s || ''; }).join(' ')));
+}
+function capNhatTu() {
+  var el = document.getElementById('tu-score'), d = { dung: 0, tong: 0 };
+  TU.forEach(function (it, i) {
+    if (!NC && tuNangCao(it)) return;
+    d.tong++;
+    var item = document.getElementById('tu-item-' + i);
+    if (item && item.classList.contains('ok')) d.dung++;
+  });
+  if (el) el.innerText = 'Đã đúng ' + d.dung + ' / ' + d.tong;
+  return d;
+}
 function veMuc1() {
   var g = document.getElementById('tu-grid'), html = '';
   TU.forEach(function (it, i) {
@@ -2906,7 +2962,7 @@ function veMuc1() {
     // ghép nhãn vào cuối dòng sẽ bị cắt mất thẻ ở 320px.
     var btTruoc = (typeof it.bt === 'object' && it.bt.hd) ? '<div class="tu-bt-hd">' + it.bt.hd + '</div>' : '';
     var btSau   = (typeof it.bt === 'object' && it.bt.ghi) ? '<div class="tu-bt-ghi">' + it.bt.ghi + '</div>' : '';
-    html += '<div class="tu-item" id="tu-item-' + i + '">' +
+    html += '<div class="tu-item" id="tu-item-' + i + '"' + (tuNangCao(it) ? ' data-nc-only' : '') + '>' +
       btTruoc +
       '<div class="tu-bt-row">' + btHtml + '</div>' + btSau +
       '<div class="w">' + doanCau(it.parts, 'keo-tu-' + i) + '</div>' +
@@ -2917,7 +2973,7 @@ function veMuc1() {
   TU.forEach(function (it, i) {
     ganKeoTha('tu-item-' + i, function (el) { tuTha(i, el); });
   });
-  document.getElementById('tu-score').innerText = 'Đã đúng 0 / ' + TU.length;
+  capNhatTu();
 }
 function tuTha(i, el) {
   var keo = KEO; if (!keo) return;
@@ -2978,8 +3034,8 @@ function kiemXongTu(i, it, item, cap) {
   cap.innerHTML = '✓ ' + it.ly;
   cap.className = 'cap ok';
   tuDung++;
-  document.getElementById('tu-score').innerText = 'Đã đúng ' + tuDung + ' / ' + TU.length;
-  if (tuDung >= TU.length) chucMungPhan('muc-1');
+  var d = capNhatTu();
+  if (d.dung >= d.tong) chucMungPhan('muc-1');
   return true;
 }
 // Bước 1 xong: số 6 ở phần An cho đi trở thành thẻ cầm được, ô Bình nhận mở khoá.
@@ -3277,7 +3333,7 @@ function moBienDoi(i, o, j, cap) {
     }
     inp.classList.remove('rung'); void inp.offsetWidth; inp.classList.add('rung');
     inp.select();
-    goi.innerHTML = '✕ Em tính lại ' + bd.tr + ' ' + bd.phep + ' ' + bd.phu + ' xem nào.';
+    goi.innerHTML = '✕ Em tính lại ' + bd.tr + ' ' + bd.phep + ' ' + bd.phu + ' xem nào.' + giaiBay({ dk: de.dk }, false);
     goi.className = 'bd-goi sai';
   }
   inp.addEventListener('input', function () {
@@ -3498,10 +3554,10 @@ function veMay() {
 function veMuc5() {
   var g = document.getElementById('dan-grid'), html = '';
   DANG.forEach(function (it, i) {
-    html += '<div class="dan" id="dan-' + i + '" onclick="moDang(' + i + ')" onmouseenter="moDang(' + i + ')">' +
+    html += '<div class="dan" id="dan-' + i + '"' + (i ? ' data-nc-only' : '') + ' onclick="moDang(' + i + ')" onmouseenter="moDang(' + i + ')">' +
       '<div class="dan-h"><span class="ico">' + it.ico + '</span><span class="t">' + it.t + '</span></div>' +
-      '<div class="dan-hieu">Dấu hiệu: ' + it.dau + '</div>' +
-      '<div class="dan-sau">Bí mật: ' + it.mat + '</div>' +
+      '<div class="dan-hieu" data-nc-only>Dấu hiệu: ' + it.dau + '</div>' +
+      '<div class="dan-sau" data-nc-only>Bí mật: ' + it.mat + '</div>' +
       '<div class="dan-body hidden" id="dan-body-' + i + '"></div>' +
     '</div>';
   });
@@ -3522,7 +3578,8 @@ function moDang(i) {
       vePhan(2, 3) +
       '<div class="cap" style="text-align:left;margin-top:8px">Phần này chỉ để <b>nhận ra</b> chữ "lần": cuối lớp 4 mới học kỹ, nên ở đây <b>không có bài tập</b>.</div>';
   } else {
-    box.innerHTML = veDangBai(i);
+    box.innerHTML = veDangBai(i) + (it.dk.chuVi != null
+      ? '<details class="th-goiy" data-nc-only><summary>Vì sao lấy chu vi chia 2?</summary>' + giaiBay(it, true) + '</details>' : '');
     ganKeoTha('dang-item-' + i, function (el) { dangTha(i, el); });
   }
 }
@@ -3580,7 +3637,7 @@ function dangKiemDap(i) {
   var s = doiSo(DANG[i].dk), a = document.getElementById('dang-be-' + i), b = document.getElementById('dang-lon-' + i), k = document.getElementById('dang-ans-' + i);
   if (!a.value || !b.value) { k.className = 'cap bad'; k.textContent = '✕ Điền đủ cả hai ô rồi mới sang bước tiếp theo.'; return; }
   var ok = Number(a.value) === s.be && Number(b.value) === s.lon;
-  a.className = ok ? 'ok' : 'bad'; b.className = ok ? 'ok' : 'bad'; k.className = 'cap ' + (ok ? 'ok' : 'bad'); k.textContent = ok ? '✓ Đúng.' : '✕ Xem lại công thức.';
+  a.className = ok ? 'ok' : 'bad'; b.className = ok ? 'ok' : 'bad'; k.className = 'cap ' + (ok ? 'ok' : 'bad'); k.innerHTML = ok ? '✓ Đúng.' : '✕ Xem lại bước tìm tổng hoặc hiệu.' + giaiBay(DANG[i], true);
 }
 /* (Thẻ "gấp rưỡi" chỉ giới thiệu — không còn ô nhập/kiểm tra ở đây.) */
 
@@ -3698,26 +3755,26 @@ var BAN_CAU = 2;
 function laCapCham(i) { return GRADED.indexOf(i) !== -1; }
 function keyCham() {
   var k = [];
-  GRADED.forEach(function (i) { capCua(i).ds.forEach(function (q, j) { k.push(cauK(i, j)); }); });
+  capChamHien(NC).forEach(function (i) { moiCauHien(i, function (q, j) { k.push(cauK(i, j)); }); });
   return k;
 }
-var TONG_CHAM = keyCham().length;
+var TONG_CHAM = GRADED.reduce(function (n, i) { return n + CAP[i].ds.length; }, 0);
 function daGhiNhan() {
   return keyCham().filter(function (k) { return !!runState.attempts[k]; }).length;
 }
 function keysCapi(i) {
   var k = [];
-  capCua(i).ds.forEach(function (q, j) { k.push(cauK(i, j)); });
+  moiCauHien(i, function (q, j) { k.push(cauK(i, j)); });
   return k;
 }
 function daXongCap(i) {
-  return !!runState && keysCapi(i).every(function (k) { return !!runState.attempts[k]; });
+  return !!runState && keysCapi(i).length > 0 && keysCapi(i).every(function (k) { return !!runState.attempts[k]; });
 }
 function conCauCuaCap(i) {
   return keysCapi(i).filter(function (k) { return !runState.attempts[k]; }).length;
 }
 function daDuBonCap() {
-  return GRADED.every(function (i) { return !!capDaNop[mucK(i)]; });
+  return capChamHien(NC).every(function (i) { return !!capDaNop[mucK(i)]; });
 }
 function saoText(n, max) {
   var s = '';
@@ -3784,9 +3841,11 @@ function diemLuuHomNay() {
     o = { label: s.ten, attempts: s.attempts, nc: !!s.nc, caps: s.baoCaoCap || {} };
   }
   var soNop = 0;
-  GRADED.forEach(function (i) { if (bienLuuCap(o, i)) soNop++; });
+  var caps = capChamHien(o.nc);
+  caps.forEach(function (i) { if (bienLuuCap(o, i)) soNop++; });
   if (!Object.keys(o.attempts).length && !soNop) return null;
   o.daNop = soNop;
+  o.capsHien = caps;
   return o;
 }
 /* Biên lai một cấp: phím theo CHẾ ĐỘ ('th-4' · 'nc-4'), còn bản nháp cũ trong máy em từ hồi
@@ -3802,7 +3861,7 @@ function renderDiemLuu() {
     return;
   }
   var tienTo = d.nc ? 'nc-' : '', tongSao = 0;
-  var dsDong = GRADED.map(function (i) {
+  var dsDong = d.capsHien.map(function (i) {
     var b = bienLuuCap(d, i);
     if (b) {
       tongSao += b.stars;
@@ -3810,9 +3869,10 @@ function renderDiemLuu() {
         b.correct + '/' + b.total + '</span> câu đúng · ' + b.stars + '★ · ' +
         (b.sent ? 'đã về bảng điểm của thầy' : 'vẫn nằm trong máy em, chưa gửi được') + '</p>';
     }
-    var dau = tienTo + 'cap-' + i + '-', soCau = (d.nc ? CAPN : CAP)[i].ds.length, lam = 0, dung = 0;
-    Object.keys(d.attempts).forEach(function (k) {
-      if (k.indexOf(dau) === 0 && /^[0-9]+$/.test(k.slice(dau.length))) {
+    var ids = chiSoHien(i, d.nc), soCau = ids.length, lam = 0, dung = 0;
+    ids.forEach(function (j) {
+      var k = tienTo + 'cap-' + i + '-' + j;
+      if (d.attempts[k]) {
         lam++; if (d.attempts[k].ok) dung++;
       }
     });
@@ -3820,8 +3880,8 @@ function renderDiemLuu() {
     return '<p class="luu-dong luu-cho">Cấp ' + i + ' · đang làm · <span class="math">' + dung + '/' + lam +
       '</span> câu đúng · còn ' + (soCau - lam) + ' câu chưa bấm Kiểm tra</p>';
   });
-  box.innerHTML = '<p><b>' + d.label + '</b> · đã nộp ' + d.daNop + '/' + GRADED.length + ' cấp' +
-    (d.nc ? ' (đề nâng cao)' : '') + ' · tổng ' + tongSao + '/' + (GRADED.length * 3) +
+  box.innerHTML = '<p><b>' + d.label + '</b> · đã nộp ' + d.daNop + '/' + d.capsHien.length + ' cấp' +
+    (d.nc ? ' (đề nâng cao)' : '') + ' · tổng ' + tongSao + '/' + (d.capsHien.length * 3) +
     ' sao. Trang giữ điểm trong máy em, mở lại vẫn thấy nguyên.</p>' + dsDong.join('');
 }
 function moLaiBai() {
@@ -3857,6 +3917,7 @@ function moLaiBai() {
   for (var mkD in (s.baoCaoCap || {})) if (String(mkD).indexOf('-') > 0) baoCaoCap[mkD] = s.baoCaoCap[mkD];
   NC = !!s.nc;
   if (NC) napNC(SEED_NC);
+  chinhCapHien();
   veNC();
   document.getElementById('name-gate').classList.add('hidden');
   document.getElementById('runner-name').innerText = kid.label;
@@ -4283,6 +4344,10 @@ function quizTha(i, j, el) {
   var cap = document.getElementById(idKq(i, j));
   var loai = el.getAttribute('data-loai');
   if (!card || !cap || el.classList.contains('ok')) { boChonKeo(card); return; }
+  function baoSai(msg, ma) {
+    rungVaBao(el, cap, msg, ma);
+    if (keo.loai !== 'ten' && loai !== 'ten') cap.insertAdjacentHTML('beforeend', giaiBay(cauCua(i, j), true));
+  }
   if (loai !== keo.loai) {
     var saiLoai, maLoi;
     if (loai === 'ten') {
@@ -4305,15 +4370,15 @@ function quizTha(i, j, el) {
       saiLoai = '✕ Số này là TỔNG của cả hai gộp lại. Kéo sang ngoặc tím nhé.';
       maLoi = 'nham-tong';
     }
-    rungVaBao(el, cap, saiLoai, maLoi);
+    baoSai(saiLoai, maLoi);
     return;
   }
   var dap = String(el.getAttribute('data-dap')).split('|');
   if (dap.indexOf(String(keo.gia)) < 0) {
     if (loai === 'hieu')
-      rungVaBao(el, cap, '✕ Số lớn đứng trước, số bé đứng sau. Em kéo lại nhé.', 'khung-hieu-thu-tu');
+      baoSai('✕ Số lớn đứng trước, số bé đứng sau. Em kéo lại nhé.', 'khung-hieu-thu-tu');
     else
-      rungVaBao(el, cap, '✕ Số này không đứng ở ô đó. Em đọc lại đề nhé.', 'doc-lai-de');
+      baoSai('✕ Số này không đứng ở ô đó. Em đọc lại đề nhé.', 'doc-lai-de');
     return;
   }
   // Một phép tính chỉ có dấu + thì hai ô đổi chỗ được, nhưng KHÔNG được nhét cùng một số vào hai ô.
@@ -4337,8 +4402,8 @@ function veCau(i, j) {
   var rec = (cham && runState) ? runState.attempts[key] : null;
   var html = '<div class="qcard' + (rec ? (rec.ok ? ' ok' : ' bad') : '') + '" id="card-' + key + '">' +
     '<div class="qhead"><span class="qtag">Bài ' + i + '.' + (j + 1) + '</span>' +
-    (NC ? '' : '<span class="qdh">Dấu hiệu: ' + q.dh + '</span>') + '</div>' +
-    '<div class="qvan">' + v.de + '</div>' +
+    (kiemKhoGoc && !NC ? '<span class="qdh">Dấu hiệu: ' + q.dh + '</span>' : '') + '</div>' +
+    '<div class="qvan">' + v.de + '</div>' + goiYQuiz(q) +
     '<div class="qhu" id="hu-' + i + '-' + j + '"><span class="nhan">' + v.nhan + '</span></div>';
   html += veSoDoKeo(i, j) + '<div class="cap" id="' + idKq(i, j) + '"></div>';
   if (rec) {
@@ -4356,27 +4421,68 @@ function veCau(i, j) {
   return html + '</div>';
 }
 
+function veChuVi(nghieng) {
+  var ten = nghieng ? 'Hình bình hành' : 'Hình chữ nhật';
+  var x = nghieng ? 67 : 39, xx = x + 116;
+  return '<figure><svg viewBox="0 0 216 119" role="img" aria-label="' + ten +
+    ': đường đỏ đi quanh bốn cạnh; hai cạnh đối diện bằng nhau">' +
+    '<polygon points="' + x + ',26 ' + xx + ',26 155,92 39,92" fill="#fff" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>' +
+    '<polyline points="' + x + ',26 ' + xx + ',26 155,92" fill="none" stroke="#991b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g fill="#581c1c" text-anchor="middle" font-size="12" font-weight="700">' +
+    '<text x="' + (x + 58) + '" y="16">dài</text><text x="97" y="110">dài</text>' +
+    '<text x="21" y="62">ngắn</text><text x="' + (nghieng ? 194 : 179) + '" y="64">ngắn</text></g>' +
+    '</svg><figcaption>' + ten + '</figcaption></figure>';
+}
+function giaiBay(q, coKetQua) {
+  var d = q.dk, txt = [], hinh = '';
+  if (d.chuVi != null || d.nuaChuVi != null) {
+    hinh = '<div class="th-hinh">' + veChuVi(false) + veChuVi(true) + '</div>';
+    txt.push('Đường đỏ đi hết <b>4 cạnh</b>. Hai cạnh đối diện bằng nhau nên một vòng có <b>2 nhóm giống nhau</b>: (dài + ngắn) + (dài + ngắn).');
+    if (d.chuVi != null) txt.push('<b>Chu vi ÷ 2 = tổng hai cạnh kề' +
+      (coKetQua ? ': ' + d.chuVi + ' ÷ 2 = ' + d.chuVi / 2 + ' m' : '') + '.</b>');
+    else txt.push('Đề đã cho <b>nửa chu vi</b>. Đó chính là tổng hai cạnh kề. Đừng chia 2 lần nữa.');
+  }
+  if (d.tb != null) txt.push('San đều thì mỗi số bằng trung bình cộng. Có hai số nên lấy <b>trung bình cộng × 2</b> mới ra tổng.');
+  if (d.cho != null) txt.push('Một bạn bớt đi, bạn kia được thêm đúng bằng số ấy. Hai bên cùng tiến lại gần, nên <b>hiệu lúc đầu bằng số cho × 2</b>.');
+  if (/nếu lấy ra/i.test(q.mau || '')) txt.push('Chỉ một bên bớt đi; bên kia không được thêm. Phần lấy ra là <b>hiệu</b>, không nhân đôi.');
+  if (d.lienTiep != null) txt.push(d.lienTiep === 'tn'
+    ? 'Hai số tự nhiên đứng cạnh nhau, như 5 và 6, hơn kém nhau <b>1</b>.'
+    : 'Đếm cách hai: 2, 4, 6 hoặc 1, 3, 5. Hai số chẵn hoặc hai số lẻ liền nhau hơn kém nhau <b>2</b>.');
+  if (d.namSau != null) txt.push('Đề cho tổng tuổi sau này. Muốn về hôm nay, bớt số năm đi <b>hai lần</b>, mỗi người một lần.');
+  if (d.namTruoc != null) txt.push('Đề cho tổng tuổi trước đây. Muốn ra tổng hôm nay, cộng số năm <b>hai lần</b>, mỗi người một lần.');
+  if (d.beBayGio != null) txt.push('Đề hỏi còn mấy năm. Tìm tuổi của người bé lúc đó, rồi <b>trừ tuổi hiện nay</b>.');
+  if (d.hieuSauThem != null) txt.push('Thêm vào số lớn làm đoạn hơn dài thêm. Hãy <b>bớt đoạn mới thêm</b> để tìm hiệu lúc đầu.');
+  if (q.hoi === 'sauChuyen') txt.push('Đề hỏi số còn lại sau khi chuyển. Tìm số ban đầu của bên cho, rồi <b>trừ số chuyển đi</b>.');
+  if (q.hoi === 'dientich') txt.push('Tìm được hai cạnh mới là bước đầu. Đề hỏi diện tích, nên lấy <b>chiều dài × chiều rộng</b>.');
+  return txt.length ? '<div class="th-bay">' + hinh + txt.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' : '';
+}
+function goiYQuiz(q) {
+  if (!NC) return '';
+  var nd = giaiBay(q, false) || '<div class="th-bay"><p>Tìm số của cả hai và phần hơn. Nếu đề cho sẵn hai số, em cộng để tìm tổng, trừ số bé khỏi số lớn để tìm hiệu.</p></div>';
+  return '<details class="th-goiy"><summary>Gợi ý</summary>' + nd + '</details>';
+}
 function phanHoi(q, val, ok, cap, j) {
   var buoc = loiGiai(q).map(function (l) { return '<div class="cachgiai">' + l + '</div>'; }).join('');
   if (ok) return '<div class="okmsg"><b>✓ ĐÚNG.</b>' + buoc + '</div>';
-  return '<div class="badmsg"><span class="dapan">✕ Em ghi ' + val + ' — đáp án đúng: ' + q.ans +
+  var bay = giaiBay(q, true);
+  return '<div class="badmsg" role="status"><span class="dapan">✕ Em ghi ' + val + ' — đáp án đúng: ' + q.ans +
     (q.dv ? ' ' + q.dv : '') + '.</span>' +
-    '<div class="nguyenNhan">→ ' + loiChua(q, val, cap, j) + '</div>' +
-    '<div style="font-size:13px;font-weight:800;margin-top:4px">Câu này chỉ được ghi nhận MỘT lần, thầy chữa hộ em như sau:</div>' +
-    buoc + '</div>';
+    (bay || '<div class="nguyenNhan">→ ' + loiChua(q, val, cap, j) + '</div>') +
+    '<details><summary>Xem từng bước</summary>' + buoc + '</details></div>';
 }
 
 function veDanhSach() {
   // Đổi cấp = đổi bộ câu cô sẽ nói: mỗi cấp bé được nghe lại một lần các câu xác nhận loại ô.
   daXacNhan = {};
+  chinhCapHien();
   var cham = laCapCham(activeCap), html = '';
-  capCua(activeCap).ds.forEach(function (q, j) { html += veCau(activeCap, j); });
+  moiCauHien(activeCap, function (q, j) { html += veCau(activeCap, j); });
   document.getElementById('quiz-container').innerHTML =
     '<div class="lv-head">📌 <b>Cấp ' + activeCap + ' · ' + capCua(activeCap).ten + (NC ? ' · NÂNG CAO' : ':') + '</b> ' +
-    (NC ? 'Đề đã đổi số, gợi ý ẩn hết — em đọc kỹ như trong sách rồi tự tìm dữ liệu mà kéo.' : capCua(activeCap).hu) +
+    (NC ? 'Đọc đề và tự kéo dữ kiện. Gợi ý chỉ hiện khi em mở.' : 'Đọc đề, kéo dữ kiện vào sơ đồ rồi tính.') +
     (cham ? '' : ' <span class="qdh">(cấp ôn — không tính điểm)</span>') + '</div>' + html;
 
-  capCua(activeCap).ds.forEach(function (q, j) {
+  moiCauHien(activeCap, function (q, j) {
     var key = cauK(activeCap, j);
     var btn = document.getElementById('btn-' + key);
     var inp = document.getElementById('nhap-' + key);
@@ -4436,10 +4542,10 @@ function chamCau(i, j) {
 
 function veTabs() {
   var g = document.getElementById('level-tabs'), html = '';
-  for (var i = 1; i <= 7; i++) {
+  capHien(NC).forEach(function (i) {
     html += '<button class="lv' + (laCapCham(i) ? ' graded' : '') + (i === activeCap ? ' active' : '') + '" data-cap="' + i + '">' +
       'Cấp ' + i + (laCapCham(i) ? (capDaNop[mucK(i)] ? ' · đã gửi' : ' · chấm') : ' · ôn') + '</button>';
-  }
+  });
   g.innerHTML = html;
   var bs = g.querySelectorAll('.lv');
   for (var k = 0; k < bs.length; k++) {
@@ -4451,14 +4557,14 @@ function veTabs() {
     };
   }
   var pl = document.getElementById('progress-line');
-  if (pl && runState) pl.innerText = 'Đã ghi nhận ' + daGhiNhan() + '/' + TONG_CHAM + ' câu được chấm';
+  if (pl && runState) pl.innerText = 'Đã ghi nhận ' + daGhiNhan() + '/' + keyCham().length + ' câu được chấm';
 }
 
 function dongTrangThaiCaps() {
-  return GRADED.map(function (i) {
+  return capChamHien(NC).map(function (i) {
     var b = baoCaoCap[mucK(i)];
     if (capDaNop[mucK(i)] && b) return 'Cấp ' + i + ': ' + b.correct + '/' + b.total + ' ' + saoText(b.stars, 3);
-    return 'Cấp ' + i + ': còn ' + (runState ? conCauCuaCap(i) : capCua(i).ds.length) + ' câu';
+    return 'Cấp ' + i + ': còn ' + (runState ? conCauCuaCap(i) : chiSoHien(i, NC).length) + ' câu';
   }).join(' · ');
 }
 
@@ -4466,7 +4572,7 @@ function updateSubmitBar() {
   var bar = document.getElementById('submit-bar');
   if (!bar || !runState) return;
   if (nopCua()) {
-    bar.innerHTML = '<div class="lv-head" style="text-align:center">Em đã nộp đủ bốn cấp — muốn làm lại thì nhờ thầy xoá dòng của em trên bảng điểm.</div>';
+    bar.innerHTML = '<div class="lv-head" style="text-align:center">Em đã nộp đủ các cấp chấm — muốn làm lại thì nhờ thầy xoá dòng của em trên bảng điểm.</div>';
     return;
   }
   var i = activeCap, strip = '<div class="qdh" style="margin-top:8px;text-align:center">' + dongTrangThaiCaps() + '</div>';
@@ -4475,7 +4581,7 @@ function updateSubmitBar() {
     return;
   }
   if (capDaNop[mucK(i)] && baoCaoCap[mucK(i)]) {   /* nháp cũ/sứt có thể thiếu biên lai — đừng để trang chết */
-    var b = baoCaoCap[mucK(i)], tiep = GRADED.filter(function (x) { return !capDaNop[mucK(x)]; })[0];
+    var b = baoCaoCap[mucK(i)], tiep = capChamHien(NC).filter(function (x) { return !capDaNop[mucK(x)]; })[0];
     bar.innerHTML = '<div class="kq-line" style="border-color:var(--green);background:#DCFCE7"><b>Cấp ' + i + ' đã gửi về bảng điểm của thầy:</b> ' +
       b.correct + '/' + b.total + ' câu đúng · ' + saoText(b.stars, 3) + ' (' + b.stars + '/3 sao)' +
       (b.sent ? '' : ' <span class="qdh">— bài này chưa gắn link bảng điểm nên kết quả chưa đi được</span>') + '</div>' +
@@ -4498,9 +4604,9 @@ function updateSubmitBar() {
 
 function loiCuaEm(attempts, chiCap) {
   var lines = [];
-  GRADED.forEach(function (i) {
+  capChamHien(NC).forEach(function (i) {
     if (chiCap && i !== chiCap) return;
-    capCua(i).ds.forEach(function (q, j) {
+    moiCauHien(i, function (q, j) {
       var a = attempts[cauK(i, j)];
       if (!a || a.ok) return;
       lines.push(dongLoiSai(q, a.val, i, j));
@@ -4514,9 +4620,9 @@ function chonLoiSai(attempts, chiCap) {
 }
 function dapAnCuaEm(attempts, chiCap) {
   var lines = [];
-  GRADED.forEach(function (i) {
+  capChamHien(NC).forEach(function (i) {
     if (chiCap && i !== chiCap) return;
-    lines.push('Cấp ' + i + nhanCheDo() + ': ' + capCua(i).ds.map(function (q, j) {
+    lines.push('Cấp ' + i + nhanCheDo() + ': ' + chiSoHien(i, NC).map(function (j) {
       var a = attempts[cauK(i, j)];
       return (j + 1) + '=' + (a ? a.val : 'trống') + (a && a.ok ? ' ✓' : ' ✗');
     }).join(' · '));
@@ -4595,14 +4701,16 @@ function nopCap(i) {
 /* Đủ bốn cấp: chỉ dựng biên lai tổng kết trên màn hình. Không POST — mỗi cấp đã gửi một dòng riêng. */
 function nopBai() {
   if (nopCua() || !runState || !daDuBonCap()) return;
-  var keys = keyCham();
-  var dung = keys.filter(function (k) { return runState.attempts[k].ok; }).length;
-  var tongSao = 0;
-  GRADED.forEach(function (i) { tongSao += baoCaoCap[mucK(i)] ? baoCaoCap[mucK(i)].stars : 0; });
-  var daGuiHet = GRADED.every(function (i) { return !!baoCaoCap[mucK(i)] && baoCaoCap[mucK(i)].sent; });
+  var caps = capChamHien(NC), dung = 0, tong = 0, tongSao = 0;
+  var daGuiHet = caps.every(function (i) { return !!baoCaoCap[mucK(i)] && baoCaoCap[mucK(i)].sent; });
+  caps.forEach(function (i) {
+    var d = baoCaoCap[mucK(i)];
+    if (d) { dung += d.correct; tong += d.total; tongSao += d.stars; }
+    else keysCapi(i).forEach(function (k) { tong++; if (runState.attempts[k] && runState.attempts[k].ok) dung++; });
+  });
   nopChDo[cheDoK()] = true;
   baoCaoChDo[cheDoK()] = {
-    label: runState.label, correct: dung, total: keys.length, stars: tongSao, maxSao: GRADED.length * 3,
+    label: runState.label, correct: dung, total: tong, stars: tongSao, maxSao: caps.length * 3,
     ngay: ngayLamBai(new Date()), attempts: runState.attempts, sent: daGuiHet, caps: baoCaoCap
   };
   showReport(findRoster(runState.label), baoCaoCua());
@@ -4615,8 +4723,8 @@ function showReport(kid, rec) {
   var wrap = document.getElementById('report-wrap');
   wrap.classList.remove('hidden');
   var mistakes = '';
-  GRADED.forEach(function (i) {
-    capCua(i).ds.forEach(function (q, j) {
+  capChamHien(NC).forEach(function (i) {
+    moiCauHien(i, function (q, j) {
       var a = rec.attempts[cauK(i, j)];
       if (!a || a.ok) return;
       mistakes += '<div class="qcard bad" style="margin-top:12px">' +
@@ -4625,7 +4733,7 @@ function showReport(kid, rec) {
     });
   });
   var maxSao = rec.maxSao || 3;
-  var dongCaps = rec.caps ? '<div class="qdh" style="text-align:center;margin-top:6px">' + GRADED.map(function (i) {
+  var dongCaps = rec.caps ? '<div class="qdh" style="text-align:center;margin-top:6px">' + capChamHien(NC).map(function (i) {
     var b = rec.caps[mucK(i)];
     if (!b) return '';
     return 'Cấp ' + i + ': ' + b.correct + '/' + b.total + ' · ' + saoText(b.stars, 3) +
@@ -4644,9 +4752,9 @@ function showReport(kid, rec) {
     '</div>' +
     (mistakes
       ? '<div class="qdh" style="margin:12px 0 6px">Lời chữa của thầy cho từng câu em sai:</div>' + mistakes
-      : '<div class="okmsg" style="margin-top:12px">Em không sai câu nào trong ' + rec.total + ' câu được chấm. Xuất sắc!</div>') +
+      : (rec.correct === rec.total ? '<div class="okmsg" style="margin-top:12px">Em không sai câu nào. Xuất sắc!</div>' : '')) +
     '<div style="margin-top:12px;text-align:center"><button class="btn" id="btn-che-do">' +
-      (NC ? '← Về đề thường (kết quả thường vẫn giữ nguyên)' : 'Làm tiếp đề NÂNG CAO: đổi số, ẩn hết gợi ý →') + '</button></div>' +
+      (NC ? '← Về Đơn giản (điểm vẫn được giữ)' : 'Làm tiếp ở chế độ Nâng cao →') + '</button></div>' +
     '<div style="margin-top:14px;text-align:center"><button class="btn pri" id="btn-sangay">Ghi tên bạn khác</button></div>';
   document.getElementById('btn-sangay').onclick = veCong;
   document.getElementById('btn-che-do').onclick = function () { datNC(!NC); };
@@ -4668,7 +4776,7 @@ function veCong() {
 }
 
 function renderGate() {
-  document.getElementById('graded-total').innerText = String(TONG_CHAM);
+  document.getElementById('graded-total').innerText = String(keyCham().length);
   var g = document.getElementById('roster-chips');
   g.innerHTML = ROSTER.map(function (kid) {
     return '<button class="chip" data-ten="' + kid.label + '">' + kid.label + '<img src="' + kid.anh + '" alt=""></button>';
@@ -4681,7 +4789,7 @@ function renderGate() {
     };
   }
   document.getElementById('gate-send').innerHTML = SEND_READY
-    ? 'Cấp 4·5·6·7: làm xong cấp nào là kết quả cấp đó <b>tự gửi</b> về bảng điểm của thầy ngay — em không cần ngồi làm liền cả bốn cấp.'
+    ? 'Cấp chấm: làm xong cấp nào là kết quả cấp đó <b>tự gửi</b> về bảng điểm của thầy ngay — em không cần ngồi làm liền cả bốn cấp.'
     : '⚠ Thầy chưa gắn link bảng điểm vào bài này, nên kết quả sẽ không gửi được. Em vẫn làm và đọc điểm trên màn hình.';
 }
 
@@ -4696,7 +4804,7 @@ function batDau() {
   runState = { key: kid.key, label: kid.label, attempts: {} };
   nhap = {}; nopChDo = {}; baoCaoChDo = {}; activeCap = 1;
   capDaNop = {}; baoCaoCap = {};
-  NC = false; veNC();
+  veNC();
   document.getElementById('quiz-container').innerHTML = '';
   document.getElementById('name-gate').classList.add('hidden');
   document.getElementById('report-wrap').classList.add('hidden');
@@ -6274,6 +6382,7 @@ function tuKiemThuong() {
    ===================================================================== */
 function tuKiem() {
   var goc = NC, so = 0;
+  kiemKhoGoc = true;
   NC = false;
   var kq = tuKiemThuong();
   try {
@@ -6372,6 +6481,7 @@ function tuKiem() {
   }
   kq.n += 1 + so;
   NC = goc;
+  kiemKhoGoc = false;
   return kq;
 }
 
@@ -6439,7 +6549,8 @@ function khoiDong() {
   veNC();
   moLaiBai();
   renderDiemLuu();
-  selfTest();
+  document.body.removeAttribute('data-lesson-mode');
+  try { selfTest(); } finally { kiemKhoGoc = false; veNC(); }
 }
 window.addEventListener('DOMContentLoaded', khoiDong);
 </script>
