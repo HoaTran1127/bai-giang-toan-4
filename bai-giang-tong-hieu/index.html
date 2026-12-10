@@ -471,7 +471,9 @@
   /* CÔNG TẮC NÂNG CAO: gạt là đề đổi số + mọi gợi ý ẩn đi, khung kéo thả vẫn nguyên. */
   .nc-bar { margin: 10px 0 8px; padding: 10px 12px; border: 2px dashed #C4B5FD; border-radius: 14px; background: #F5F3FF; }
   body[data-lesson-mode="simple"] [data-nc-only] { display: none !important; }
-  body[data-lesson-mode="advanced"] [data-simple-only] { display: none !important; }
+  body[data-lesson-mode="advanced"] [data-simple-only],
+  body[data-lesson-mode="advanced"] [data-study],
+  body[data-lesson-mode="advanced"] .sticky-nav a:not([href="#muc-7"]) { display: none !important; }
   .th-goiy { margin: 8px 0; color: #4c1d95; }
   .th-goiy summary { cursor: pointer; font-weight: 800; }
   .th-bay { margin: 8px auto; max-width: 560px; padding: 10px; text-align: left; color: #581c1c; background: #fff7f5; border: 1px solid #fca5a5; border-radius: 10px; overflow-wrap: anywhere; }
@@ -815,7 +817,7 @@
   <div id="self-test-alert" class="selftest hidden"></div>
 
   <!-- ================= SƠ ĐỒ TƯ DUY ================= -->
-  <section id="muc-0" class="card">
+  <section id="muc-0" class="card" data-study>
     <div class="card-head">
       <div class="num orange">🧠</div>
       <div>
@@ -837,7 +839,7 @@
   </section>
 
   <!-- ================= MỤC 1: DẤU HIỆU ================= -->
-  <section id="muc-1" class="card">
+  <section id="muc-1" class="card" data-study>
     <div class="card-head">
       <div class="num">1</div>
       <div>
@@ -852,7 +854,7 @@
   </section>
 
   <!-- ================= MỤC 2: CÂU → SƠ ĐỒ ================= -->
-  <section id="muc-2" class="card">
+  <section id="muc-2" class="card" data-study>
     <div class="card-head">
       <div class="num teal">2</div>
       <div>
@@ -865,7 +867,7 @@
   </section>
 
   <!-- ================= MỤC 3: SĂN TỔNG · HIỆU ================= -->
-  <section id="muc-3" class="card" data-nc-only>
+  <section id="muc-3" class="card" data-study data-nc-only>
     <div class="card-head">
       <div class="num purple">3</div>
       <div>
@@ -878,7 +880,7 @@
   </section>
 
   <!-- ================= MỤC 4: TỪ SƠ ĐỒ RA CÔNG THỨC ================= -->
-  <section id="muc-4" class="card">
+  <section id="muc-4" class="card" data-study>
     <div class="card-head">
       <div class="num red">4</div>
       <div>
@@ -899,7 +901,7 @@
   </section>
 
   <!-- ================= MỤC 5: SÁU DẠNG ================= -->
-  <section id="muc-5" class="card">
+  <section id="muc-5" class="card" data-study>
     <div class="card-head">
       <div class="num purple">5</div>
       <div>
@@ -918,7 +920,7 @@
   </section>
 
   <!-- ================= MỤC 6: THỬ LẠI ================= -->
-  <section id="muc-6" class="card">
+  <section id="muc-6" class="card" data-study>
     <div class="card-head">
       <div class="num green">6</div>
       <div>
@@ -946,7 +948,7 @@
       <div class="num green">7</div>
       <div>
         <h2 class="h2 green">LUYỆN TẬP — <span class="math" id="graded-total">24</span> CÂU THI CHẤM SAO, CÒN LẠI LÀ CÂU ÔN</h2>
-        <p class="hint">Kéo tên và số trong đề xuống sơ đồ, rồi nhập đáp án. Cấp ôn được thử lại. Cấp chấm ghi nhận một lần mỗi câu và gửi điểm khi làm xong cấp. <span data-simple-only>Rê chuột lên một số trong đề, hoặc dùng phím Tab tới số đó. Ô nhận số sẽ <b>nháy nháy</b> để em biết kéo vào đâu.</span> <span data-nc-only>Mở <b>Gợi ý</b> nếu em bị kẹt.</span></p>
+        <p class="hint"><span data-simple-only>Kéo tên và số xuống sơ đồ. Rê chuột lên một số trong đề, hoặc dùng Tab tới số đó: ô nhận số sẽ <b>nháy nháy</b>.</span> <span data-nc-only>Tự vẽ sơ đồ trên giấy nháp nếu cần. Hướng dẫn chỉ xuất hiện khi em trả lời sai.</span> Cấp chấm chỉ tính điểm lần đầu; làm xong cấp thì điểm được gửi.</p>
       </div>
     </div>
 
@@ -1716,10 +1718,8 @@ var CAP = {
 var GRADED = [4, 5, 6, 7];
 
 /* =====================================================================
-   CÔNG TẮC NÂNG CAO — bảy cấp vẫn giữ nguyên kết cấu kéo–thả, nhưng ĐỔI SỐ
-   thành một bài mới và ẨN HẾT mọi gợi ý: chữ "Dấu hiệu", câu giải nghĩa phép
-   tính, ô nháy khi giữ chuột và cô giáo đọc. Đề hiện ra như trong sách giáo
-   khoa: chỉ lời đề + sơ đồ còn ô trống, em phải tự tìm dữ liệu mà kéo.
+   CÔNG TẮC NÂNG CAO — bảy cấp vẫn dùng đề đổi số, nhưng chỉ hiện đề và ô nhập.
+   Sau một câu sai, chỉ gợi bước tiếp theo. Điểm ghi theo lần kiểm tra đầu tiên.
    Ngân hàng nâng cao sinh từ CHÍNH CAP qua doiSo()/traLoi() ⇒ đáp số luôn đúng,
    mỗi cấp vẫn chấm riêng và vẫn tự gửi MỘT dòng mang chữ "(nâng cao)".
    ===================================================================== */
@@ -1934,8 +1934,8 @@ function veNC() {
     if (chu) chu.textContent = NC ? 'NÂNG CAO' : 'ĐƠN GIẢN';
   }
   if (loi) loi.textContent = NC
-    ? 'Có bài giấu tổng, giấu hiệu và bài nhiều bước. Mở Gợi ý khi cần; chọn lại để về Đơn giản.'
-    : 'Chỉ học bài cơ bản. Bật Nâng cao để xem bài có dữ kiện ẩn và gợi ý.';
+    ? 'Tự giải trước. Nếu chưa đúng, em sẽ được chỉ một bước để thử lại.'
+    : 'Học bài cơ bản với sơ đồ kéo thả. Bật Nâng cao để tự giải bài có dữ kiện ẩn.';
   document.body.setAttribute('data-lesson-mode', NC ? 'advanced' : 'simple');
   capNhatDemCauCham();
   capNhatTu();
@@ -1959,7 +1959,6 @@ function datNC(b) {
   b = !!b;
   if (NC === b) { veNC(); return false; }
   if (runState) gomNhap();
-  document.querySelectorAll('.th-goiy[open]').forEach(function (el) { el.open = false; });
   NC = b;
   if (NC && !CAPN[1]) napNC(SEED_NC);
   chinhCapHien();
@@ -3969,6 +3968,7 @@ function gomNhap() {
   var ins = box.querySelectorAll('input[id^="nhap-"]');
   for (var i = 0; i < ins.length; i++) {
     var k = ins[i].id.slice(6);
+    if (NC && runState && runState.attempts[k]) continue;
     var v = String(ins[i].value).replace(/[^\d.\-]/g, '').slice(0, 12);
     if (v === '') delete nhap[k]; else nhap[k] = v;
   }
@@ -4418,24 +4418,25 @@ function quizTha(i, j, el) {
 
 function veCau(i, j) {
   var q = cauCua(i, j), key = cauK(i, j), cham = laCapCham(i);
-  var v = vanKeo(q, i, j);
+  var v = NC ? null : vanKeo(q, i, j);
   var rec = (cham && runState) ? runState.attempts[key] : null;
   var html = '<div class="qcard' + (rec ? (rec.ok ? ' ok' : ' bad') : '') + '" id="card-' + key + '">' +
     '<div class="qhead"><span class="qtag">Bài ' + i + '.' + (j + 1) + '</span>' +
     (kiemKhoGoc && !NC ? '<span class="qdh">Dấu hiệu: ' + q.dh + '</span>' : '') + '</div>' +
-    '<div class="qvan">' + v.de + '</div>' + goiYQuiz(q) +
-    '<div class="qhu" id="hu-' + i + '-' + j + '"><span class="nhan">' + v.nhan + '</span></div>';
-  html += veSoDoKeo(i, j) + '<div class="cap" id="' + idKq(i, j) + '"></div>';
-  if (rec) {
+    '<div class="qvan">' + (NC ? vanDeNC(q) : v.de) + '</div>';
+  if (!NC) html += '<div class="qhu" id="hu-' + i + '-' + j + '"><span class="nhan">' + v.nhan + '</span></div>' +
+    veSoDoKeo(i, j) + '<div class="cap" id="' + idKq(i, j) + '"></div>';
+  var thuLai = NC && rec && !rec.ok;
+  if (rec && !thuLai) {
     html += '<div class="qrow"><input type="number" value="' + rec.val + '" disabled>' +
       '<span style="font-weight:900;color:' + (rec.ok ? 'var(--green)' : 'var(--red)') + '">' +
       (rec.ok ? '✓ Đúng' : '✕ Đã ghi nhận') + '</span></div>' +
       '<div id="fb-' + key + '"></div>';
   } else {
-    html += '<div class="qrow"><input type="number" id="nhap-' + key + '" value="' + (nhap[key] || '') + '"' +
+    html += '<div class="qrow"><input type="number" id="nhap-' + key + '" value="' + (thuLai ? '' : nhap[key] || '') + '"' +
       ' placeholder="Kết quả" aria-label="Đáp án bài ' + i + '.' + (j + 1) + '">' +
-      '<button class="btn pri" id="btn-' + key + '">Kiểm tra</button>' +
-      '<span class="qdh">' + (cham ? 'Câu thi · chỉ chấm 1 lần' : 'Cấp ôn · bấm thoải mái') + '</span></div>' +
+      '<button class="btn pri" id="btn-' + key + '">' + (thuLai ? 'Thử lại' : 'Kiểm tra') + '</button>' +
+      '<span class="qdh">' + (thuLai ? 'Thử lại không đổi điểm lần đầu' : cham ? 'Câu thi · chỉ tính điểm lần đầu' : 'Cấp ôn · bấm thoải mái') + '</span></div>' +
       '<div id="fb-' + key + '"></div>';
   }
   return html + '</div>';
@@ -4476,12 +4477,48 @@ function giaiBay(q, coKetQua) {
   if (q.hoi === 'dientich') txt.push('Tìm được hai cạnh mới là bước đầu. Đề hỏi diện tích, nên lấy <b>chiều dài × chiều rộng</b>.');
   return txt.length ? '<div class="th-bay">' + hinh + txt.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' : '';
 }
-function goiYQuiz(q) {
-  if (!NC) return '';
-  var nd = giaiBay(q, false) || '<div class="th-bay"><p>Tìm số của cả hai và phần hơn. Nếu đề cho sẵn hai số, em cộng để tìm tổng, trừ số bé khỏi số lớn để tìm hiệu.</p></div>';
-  return '<details class="th-goiy"><summary>Gợi ý</summary>' + nd + '</details>';
+function vanDeNC(q) {
+  return lamVan(q).text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/* Nâng cao chỉ gợi một bước sau khi sai, không in số của bài hoặc đáp số. */
+function huongSaiNC(q, val) {
+  var d = q.dk, k = doiSo(d), txt, hinh = '';
+  if (q.hoi === 'dientich' && (val === k.tong || val === k.be || val === k.lon)) {
+    txt = 'Đề hỏi diện tích, không hỏi độ dài. Khi đã có hai cạnh, em dùng chúng thế nào để tính diện tích?';
+  } else if (d.chuVi != null || d.nuaChuVi != null) {
+    hinh = '<div class="th-hinh">' + veChuVi(false) + veChuVi(true) + '</div>';
+    txt = d.nuaChuVi != null
+      ? 'Nửa vòng đỏ đã gồm một cạnh dài và một cạnh ngắn. Dùng ngay số đề cho làm tổng hai cạnh kề.'
+      : 'Theo đường đỏ qua cả bốn cạnh. Một vòng có hai nhóm giống nhau, mỗi nhóm một cạnh dài và một cạnh ngắn. Chia chu vi làm đôi để tìm tổng hai cạnh kề.';
+  } else if (d.cho != null) {
+    txt = 'Khi cho đi, một bạn bớt và bạn kia thêm đúng cùng một lượng. Hãy vẽ xem khoảng cách giữa hai bạn thay đổi ở mấy chỗ.';
+  } else if (d.lienTiep != null) {
+    var ten = d.lienTiep === 'chan' ? 'chẵn' : d.lienTiep === 'le' ? 'lẻ' : 'tự nhiên';
+    txt = 'Viết vài số ' + ten + ' theo thứ tự. So sánh hai số đứng cạnh nhau để tìm phần hơn.';
+  } else if (d.tb != null) {
+    txt = 'Tưởng tượng san đều thành hai phần. Mỗi phần bằng trung bình cộng. Hãy gộp hai phần để tìm tổng.';
+  } else if (d.namSau != null || d.namTruoc != null) {
+    txt = 'Vẽ một mốc hôm nay. Đề cho tổng tuổi ở mốc khác: hãy đưa tuổi của từng người về hôm nay trước khi cộng.';
+  } else if (d.beBayGio != null) {
+    txt = 'Đề hỏi còn mấy năm, không hỏi bao nhiêu tuổi. So sánh tuổi của người bé ở hai thời điểm.';
+  } else if (d.hieuSauThem != null) {
+    txt = 'Vẽ đoạn hơn ban đầu, rồi nối thêm chỗ vừa tăng vào cuối. Hãy tìm phần hơn ban đầu từ hai đoạn đó.';
+  } else if (q.hoi === 'sauChuyen') {
+    txt = 'Đề hỏi số còn lại của bên cho. Hãy phân biệt số của bên đó trước và sau khi chuyển.';
+  } else if (/nếu lấy ra/i.test(q.mau)) {
+    txt = 'Chỉ một bao bớt đi, bao kia giữ nguyên. Hãy tìm xem phần vừa lấy ra nằm ở đâu trên sơ đồ.';
+  } else if (q.hoi === 'tong' || q.hoi === 'hieu') {
+    txt = q.hoi === 'tong' ? 'Đề hỏi cả hai gộp lại, không hỏi phần hơn.' : 'Đề hỏi phần hơn. Hãy đặt hai số cạnh nhau và tìm phần còn thừa.';
+  } else if (val === k.be || val === k.lon) {
+    txt = 'Em có thể đã tìm được số của bên kia. Đọc lại câu cuối xem đề hỏi bên nào.';
+  } else {
+    txt = 'Thử vẽ hai thanh. Đánh dấu phần hơn ở thanh dài rồi nhìn phần còn lại của hai thanh.';
+  }
+  return '<div class="badmsg" role="status"><b>Chưa đúng. Thử bước này:</b><div class="th-bay">' +
+    hinh + '<p>' + txt + '</p></div></div>';
 }
 function phanHoi(q, val, ok, cap, j) {
+  if (NC) return ok ? '<div class="okmsg" role="status"><b>✓ Đúng.</b></div>' : huongSaiNC(q, val);
   var buoc = loiGiai(q).map(function (l) { return '<div class="cachgiai">' + l + '</div>'; }).join('');
   if (ok) return '<div class="okmsg"><b>✓ ĐÚNG.</b>' + buoc + '</div>';
   var bay = giaiBay(q, true);
@@ -4498,50 +4535,68 @@ function veDanhSach() {
   var cham = laCapCham(activeCap), html = '';
   moiCauHien(activeCap, function (q, j) { html += veCau(activeCap, j); });
   document.getElementById('quiz-container').innerHTML =
-    '<div class="lv-head">📌 <b>Cấp ' + activeCap + ' · ' + capCua(activeCap).ten + (NC ? ' · NÂNG CAO' : ':') + '</b> ' +
-    (NC ? 'Đọc đề và tự kéo dữ kiện. Gợi ý chỉ hiện khi em mở.' : 'Đọc đề, kéo dữ kiện vào sơ đồ rồi tính.') +
+    '<div class="lv-head">📌 <b>Cấp ' + activeCap + (NC ? ' · NÂNG CAO' : ' · ' + capCua(activeCap).ten + ':') + '</b> ' +
+    (NC ? 'Đọc đề và tự tìm cách giải.' : 'Đọc đề, kéo dữ kiện vào sơ đồ rồi tính.') +
     (cham ? '' : ' <span class="qdh">(cấp ôn — không tính điểm)</span>') + '</div>' + html;
 
-  moiCauHien(activeCap, function (q, j) {
-    var key = cauK(activeCap, j);
-    var btn = document.getElementById('btn-' + key);
-    var inp = document.getElementById('nhap-' + key);
-    if (btn) btn.onclick = function () { chamCau(activeCap, j); };
-    if (inp) {
-      inp.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); chamCau(activeCap, j); } };
-      inp.oninput = function () { nhap[key] = String(inp.value).replace(/[^\d.\-]/g, '').slice(0, 12); luuBai(); };
-    }
-    var rec = (cham && runState) ? runState.attempts[key] : null;
-    if (rec) {
-      var fb = document.getElementById('fb-' + key);
-      if (fb) fb.innerHTML = phanHoi(q, rec.val, rec.ok, activeCap, j);
-    }
-    ganKeoTha('card-' + key, function (el) { quizTha(activeCap, j, el); });
-  });
-  ganRungNhac();
+  moiCauHien(activeCap, function (q, j) { ganCauQuiz(activeCap, j); });
+  if (!NC) ganRungNhac();
   veTabs();
   updateSubmitBar();
 }
 
+function ganCauQuiz(i, j) {
+  var q = cauCua(i, j), key = cauK(i, j), btn = document.getElementById('btn-' + key);
+  var inp = document.getElementById('nhap-' + key);
+  var rec = (laCapCham(i) && runState) ? runState.attempts[key] : null;
+  if (btn) btn.onclick = function () { chamCau(i, j); };
+  if (inp) {
+    inp.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); chamCau(i, j); } };
+    inp.oninput = function () {
+      if (NC && runState && runState.attempts[key]) return;
+      nhap[key] = String(inp.value).replace(/[^\d.\-]/g, '').slice(0, 12);
+      luuBai();
+    };
+  }
+  if (rec) {
+    var fb = document.getElementById('fb-' + key);
+    if (fb) fb.innerHTML = phanHoi(q, rec.val, rec.ok, i, j);
+  }
+  if (!NC) ganKeoTha('card-' + key, function (el) { quizTha(i, j, el); });
+}
 function chamCau(i, j) {
   var q = cauCua(i, j), key = cauK(i, j);
   var inp = document.getElementById('nhap-' + key);
   if (!inp) return;
-  var val = parseInt(inp.value, 10);
+  var val = NC ? (inp.value.trim() ? Number(inp.value) : NaN) : parseInt(inp.value, 10);
   var fb = document.getElementById('fb-' + key);
-  if (isNaN(val)) {
+  if (!Number.isInteger(val)) {
     if (fb) fb.innerHTML = '<div class="badmsg">Em chưa gõ số vào ô trả lời.</div>';
     return;
   }
   if (laCapCham(i)) {
-    if (!runState || runState.attempts[key]) return;
+    if (!runState) return;
+    var daCham = runState.attempts[key];
     var ok = val === q.ans;
+    if (daCham) {
+      if (NC && !daCham.ok && fb) fb.innerHTML = ok
+        ? '<div class="okmsg" role="status">✓ Lần thử này đúng. Điểm lần đầu giữ nguyên.</div>'
+        : phanHoi(q, val, false, i, j);
+      return;
+    }
     runState.attempts[key] = { val: val, ok: ok };
     delete nhap[key];
     // KHÔNG vẽ lại danh sách: vẽ lại là xóa sạch sơ đồ em vừa kéo xong. Chỉ khóa ô trả lời tại chỗ.
-    inp.disabled = true;
+    inp.disabled = !NC || ok;
     var btn = document.getElementById('btn-' + key);
-    if (btn) btn.disabled = true;
+    if (btn) {
+      btn.disabled = !NC || ok;
+      if (NC && !ok) {
+        btn.textContent = 'Thử lại';
+        var tag = btn.nextElementSibling;
+        if (tag) tag.textContent = 'Thử lại không đổi điểm lần đầu';
+      }
+    }
     var the = document.getElementById('the-' + i + '-' + j), nhan = the && the.querySelector('.nhan');
     if (nhan) nhan.textContent = 'Đã ghi đáp án — em kéo số vào sơ đồ để hiểu vì sao:';
     var card = document.getElementById('card-' + key);
@@ -4747,6 +4802,7 @@ function showReport(kid, rec) {
     moiCauHien(i, function (q, j) {
       var a = rec.attempts[cauK(i, j)];
       if (!a || a.ok) return;
+      if (NC) { mistakes += veCau(i, j); return; }
       mistakes += '<div class="qcard bad" style="margin-top:12px">' +
         '<div class="qhead"><span class="qtag">Bài ' + i + '.' + (j + 1) + '</span><span class="qdh">' + q.dh + '</span></div>' +
         '<div class="qvan">' + lamVan(q).text + '</div>' + phanHoi(q, a.val, false, i, j) + '</div>';
@@ -4771,11 +4827,16 @@ function showReport(kid, rec) {
     '<div style="text-align:center;margin-top:10px"><span class="sb sb-g">Đã nộp — mỗi bạn chỉ làm 1 lần</span></div>' +
     '</div>' +
     (mistakes
-      ? '<div class="qdh" style="margin:12px 0 6px">Lời chữa của thầy cho từng câu em sai:</div>' + mistakes
+      ? '<div class="qdh" style="margin:12px 0 6px">' + (NC ? 'Thử lại các câu chưa đúng (không đổi điểm lần đầu):' : 'Lời chữa của thầy cho từng câu em sai:') + '</div>' + mistakes
       : (rec.correct === rec.total ? '<div class="okmsg" style="margin-top:12px">Em không sai câu nào. Xuất sắc!</div>' : '')) +
     '<div style="margin-top:12px;text-align:center"><button class="btn" id="btn-che-do">' +
       (NC ? '← Về Đơn giản (điểm vẫn được giữ)' : 'Làm tiếp ở chế độ Nâng cao →') + '</button></div>' +
     '<div style="margin-top:14px;text-align:center"><button class="btn pri" id="btn-sangay">Ghi tên bạn khác</button></div>';
+  if (NC) capChamHien(NC).forEach(function (i) {
+    moiCauHien(i, function (_, j) {
+      if (document.getElementById('btn-' + cauK(i, j))) ganCauQuiz(i, j);
+    });
+  });
   document.getElementById('btn-sangay').onclick = veCong;
   document.getElementById('btn-che-do').onclick = function () { datNC(!NC); };
 }
@@ -6439,47 +6500,26 @@ function tuKiem() {
     if (keyCham().length !== TONG_CHAM || keyCham()[0] !== 'nc-cap-4-0') kq.err.push('keyCham ở chế độ nâng cao sai: ' + keyCham()[0]);
     if (capCua(4).ds === CAP[4].ds) kq.err.push('capCua(4) vẫn trỏ thẳng ngân hàng thường');
     so++;
-    /* GỢI Ý ẨN HẾT nhưng KHUNG KÉO THẢ VẪN CÒN */
-    [0, 1, 2, 3, 4, 5].forEach(function (j) {
-      var h = veCau(4, j), v = vanKeo(cauCua(4, j), 4, j);
-      if (h.indexOf('Dấu hiệu:') >= 0) kq.err.push('NÂNG CAO Bài 4.' + (j + 1) + ': còn chữ Dấu hiệu trên đề');
-      if (v.nhan !== LOI_NC) kq.err.push('NÂNG CAO Bài 4.' + (j + 1) + ': nhãn khay thẻ còn giải nghĩa phép tính');
-      if (nhanThe(1, { so: [1] }, cauCua(4, j)) !== LOI_NC) kq.err.push('NÂNG CAO: nhanThe còn gợi ý cách tính');
-      if ((h.match(/class="drop/g) || []).length < 3) kq.err.push('NÂNG CAO Bài 4.' + (j + 1) + ': mất khung ô để kéo vào');
-      if ((h.match(/draggable="true"/g) || []).length < 3) kq.err.push('NÂNG CAO Bài 4.' + (j + 1) + ': mất thẻ kéo được trong lời đề');
-      if (!/type="number"/.test(h)) kq.err.push('NÂNG CAO Bài 4.' + (j + 1) + ': mất ô điền đáp số');
-    });
-    NC = false;
-    if (veCau(4, 0).indexOf('Dấu hiệu:') < 0) kq.err.push('Đề thường mất chữ Dấu hiệu — tắt công tắc mà gợi ý không về');
-    if (vanKeo(CAP[4].ds[0], 4, 0).nhan === LOI_NC) kq.err.push('Đề thường mà nhãn khay thẻ vẫn là chữ của nâng cao');
-    so++;
-    /* ĐỀ NÂNG CAO PHẢI LÀ CHỮ THƯỜNG — thầy chốt 27/10: "không khoanh tròn gợi ý 120 · thùng to ·
-       thùng bé nữa, viết như đề bình thường, bé phải tự tìm trong đề mà kéo xuống". Đo từng câu:
-       mọi thẻ trong lời đề phải mang lớp `thuong`, và BỎ HẾT THẺ thì câu còn nguyên văn như sách. */
-    NC = true;
+    /* Chế độ tự giải: đề nguyên văn, không gợi ý trước khi làm, không lộ số khi sai. */
     for (var vi = 1; vi <= 7; vi++) {
-      if (!CAPN[vi]) { kq.err.push('Cấp ' + vi + ': nâng cao chưa có ngân hàng đề'); continue; }
-      CAPN[vi].ds.forEach(function (nq, j) {
-        var nh = 'NÂNG CAO Bài ' + vi + '.' + (j + 1), v = vanKeo(nq, vi, j), van = lamVan(nq).text;
-        var lop = v.de.match(/class="keo[^"]*"/g) || [];
-        if (!lop.length) { kq.err.push(nh + ': lời đề không còn thẻ kéo được nào'); return; }
-        lop.forEach(function (t) {
-          if (t.indexOf('thuong') < 0) kq.err.push(nh + ': còn thẻ khoanh tròn trong đề nâng cao (' + t + ')');
-        });
-        /* Bỏ thẻ ra thì câu phải còn NGUYÊN VĂN như sách. Thẻ chờ trong .cumkeo bị CSS ẩn hẳn
-           (display:none) nên không được tính — cấp 2 ghi hai thẻ cùng một chỗ, đếm cả hai là "thừa" số. */
-        var xoong = document.createElement('div');
-        xoong.innerHTML = v.de;
-        [].slice.call(xoong.querySelectorAll('.cumkeo .keo.cho')).forEach(function (e) { e.parentNode.removeChild(e); });
-        var thu = String(xoong.textContent || '').replace(/\s+/g, ' ').trim(), vanN = van.replace(/\s+/g, ' ').trim();
-        /* Duoc noi them mot mang " Goi thanh ngan la ..., thanh dai la ..." o cuoi (de khong goi ten thanh nao),
-           nhung PHAI MO DAU bang dung cau cua sach — khong duoc dem them so hay dung hoi chu. */
-        if (thu.indexOf(vanN) !== 0) kq.err.push(nh + ': bỏ hết thẻ ra thì câu không còn nguyên văn như sách');
+      CAPN[vi].ds.forEach(function (q, j) {
+        var nh = 'NÂNG CAO Bài ' + vi + '.' + (j + 1), h = veCau(vi, j);
+        if (h.indexOf('<div class="qvan">' + vanDeNC(q) + '</div>') < 0)
+          kq.err.push(nh + ': đề không còn nguyên văn');
+        if (/draggable=|class="drop|class="sodo|<summary>|class="qhu|Dấu hiệu:|th-bay/.test(h))
+          kq.err.push(nh + ': còn sơ đồ, phép tính hoặc gợi ý dựng sẵn');
+        if (!/type="number"/.test(h)) kq.err.push(nh + ': mất ô nhập kết quả');
+        var sai = phanHoi(q, q.ans + 1, false, vi, j);
+        if (sai.indexOf('Thử bước này:') < 0 || /[0-9]/.test(sai.replace(/<[^>]+>/g, '')) || /<details|đáp án đúng/i.test(sai))
+          kq.err.push(nh + ': lời gợi sau khi sai phải ngắn và không lộ số');
+        if ((q.dk.chuVi != null || q.dk.nuaChuVi != null) && (sai.match(/<polygon/g) || []).length !== 2)
+          kq.err.push(nh + ': lời gợi chu vi mất một trong hai hình');
       });
     }
+    so++;
     NC = false;
-    if (/class="keo[^"]*thuong/.test(vanKeo(CAP[4].ds[0], 4, 0).de)) kq.err.push('Đề thường bị in chữ thường — em không còn thấy thẻ để kéo');
-    if (!/class="keo[" ]/.test(vanKeo(CAP[4].ds[0], 4, 0).de)) kq.err.push('Đề thường mất vòng thẻ — tắt công tắc mà thẻ không hiện lại');
+    if (veCau(4, 0).indexOf('Dấu hiệu:') < 0 || !/class="drop/.test(veCau(4, 0)))
+      kq.err.push('Đề Đơn giản mất khung kéo thả');
     so++;
     /* DÒNG SHEET: dấu (nâng cao) nằm trong cột CÓ SẴN, cột Cấp vẫn là SỐ để thầy lọc */
     var gia = {};
