@@ -482,6 +482,9 @@
   .th-hinh figure { flex: 1 1 145px; margin: 0; text-align: center; }
   .th-hinh svg { display: block; width: min(100%, 220px); margin: 0 auto; }
   .th-hinh figcaption { font-weight: 800; }
+  body:not([data-lesson-mode="advanced"]) #nc-roster,
+  body[data-lesson-mode="advanced"] #name-gate { display: none !important; }
+  #nc-roster .chip[aria-pressed="true"] { border-color: #166534; background: #dcfce7; }
   .nc-switch { position: relative; font: inherit; font-weight: 900; color: #4C1D95; background: #fff; border: 2px solid #7C3AED; border-radius: 999px; padding: 7px 16px 7px 56px; cursor: pointer; }
   .nc-switch::before { content: ""; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 18px; border-radius: 999px; background: #E9D5FF; box-shadow: inset 0 0 0 2px #A78BFA; }
   .nc-switch::after { content: ""; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border-radius: 50%; background: #7C3AED; }
@@ -813,6 +816,11 @@
         <div class="nc-loi" id="nc-loi"></div>
       </div>
   <div id="self-test-alert" class="selftest hidden"></div>
+
+  <section class="gate" id="nc-roster" aria-labelledby="nc-roster-title">
+    <h2 class="h2" id="nc-roster-title">Chọn tên để làm Nâng cao</h2>
+    <div class="chips" id="nc-roster-chips"></div>
+  </section>
 
   <!-- ================= SƠ ĐỒ TƯ DUY ================= -->
   <section id="muc-0" class="card" data-study>
@@ -1930,6 +1938,7 @@ function veNC() {
     ? 'Tự giải trước. Nếu chưa đúng, em sẽ được chỉ một bước để thử lại.'
     : 'Học bài cơ bản với sơ đồ kéo thả. Bật Nâng cao để tự giải bài có dữ kiện ẩn.';
   document.body.setAttribute('data-lesson-mode', NC ? 'advanced' : 'simple');
+  capNhatTenNC();
   capNhatDemCauCham();
   capNhatTu();
   if (dock) dock.style.display = NC ? 'none' : '';
@@ -3821,11 +3830,13 @@ function findRoster(raw) {
 function luuBai() {
   try {
     if (!runState) { localStorage.removeItem(KHO); return false; }
-    localStorage.setItem(KHO, JSON.stringify({
+    var banLuu = JSON.stringify({
       ver: BAN_CAU,
       ten: runState.label, attempts: runState.attempts, cap: activeCap, nhap: nhap, nc: NC,
       nop: nopChDo, baoCao: baoCaoChDo, nopCap: capDaNop, baoCaoCap: baoCaoCap
-    }));
+    });
+    localStorage.setItem(khoCuaHocSinh(runState.key), banLuu);
+    localStorage.setItem(KHO, banLuu);
     renderDiemLuu();
     return true;
   } catch (e) { return false; }
@@ -3839,10 +3850,16 @@ function xoaBai() {
    nằm TRONG #practice-wrap — nên em mở trang lên mà chưa bấm tên thì không thấy điểm ở đâu.
    Khối #diem-luu đứng ngoài cổng tên và đọc THẲNG kho giữ bài. Không gọi moLaiBai() để lấy
    số: hàm đó ghi đè runState/NÂNG CAO giữa lúc em đang nhìn, trang chỉ được vẽ lại bằng dữ liệu. */
-function docKho() {
+function khoCuaHocSinh(key) { return KHO + ':hoc-sinh:' + key; }
+function docKho(kho) {
   var s = null;
-  try { s = JSON.parse(localStorage.getItem(KHO) || 'null'); } catch (e) { return null; }
+  try { s = JSON.parse(localStorage.getItem(kho || KHO) || 'null'); } catch (e) { return null; }
   return s && s.attempts ? s : null;
+}
+function docBaiCua(kid) {
+  var s = docKho(khoCuaHocSinh(kid.key)) || docKho();
+  var chu = s && findRoster(s.ten);
+  return chu && chu.key === kid.key ? s : null;
 }
 function diemLuuHomNay() {
   var o;
@@ -3896,10 +3913,9 @@ function renderDiemLuu() {
     (d.nc ? ' (đề nâng cao)' : '') + ' · tổng ' + tongSao + '/' + (d.capsHien.length * 3) +
     ' sao. Trang giữ điểm trong máy em, mở lại vẫn thấy nguyên.</p>' + dsDong.join('');
 }
-function moLaiBai() {
-  var s = null;
-  try { s = JSON.parse(localStorage.getItem(KHO) || 'null'); } catch (e) { xoaBai(); return false; }
-  if (!s || !s.attempts) { xoaBai(); return false; }
+function moLaiBai(s) {
+  s = s || docKho();
+  if (!s || !s.attempts) return false;
   var kid = findRoster(s.ten);
   if (!kid) { xoaBai(); return false; }
   // Ngân hàng câu hỏi đổi (số câu chấm 16 → 24): phiếu nháp cũ phải bỏ, nếu không máy chấm
@@ -4831,6 +4847,7 @@ function showReport(kid, rec) {
 }
 
 function veCong() {
+  if (runState) gomNhap();
   runState = null; nhap = {}; activeCap = 1;
   nopChDo = {}; baoCaoChDo = {}; capDaNop = {}; baoCaoCap = {};
   NC = false; veNC();
@@ -4845,9 +4862,36 @@ function veCong() {
   renderGate();
 }
 
+function capNhatTenNC() {
+  var box = document.getElementById('nc-roster-chips');
+  if (!box) return;
+  [].forEach.call(box.querySelectorAll('button[data-key]'), function (b) {
+    b.setAttribute('aria-pressed', runState && runState.key === b.getAttribute('data-key') ? 'true' : 'false');
+  });
+}
+function hienBaiHocSinhNC() {
+  var bao = document.getElementById('report-wrap');
+  var el = bao.classList.contains('hidden') ? document.getElementById('practice-wrap') : bao;
+  if (el && !el.classList.contains('hidden')) el.scrollIntoView({ block: 'start' });
+}
 function renderGate() {
   capNhatDemCauCham();
   var g = document.getElementById('roster-chips');
+  var top = document.getElementById('nc-roster-chips');
+  top.innerHTML = ROSTER.map(function (kid) {
+    return '<button type="button" class="chip" data-key="' + kid.key + '">' + kid.label + '<img src="' + kid.anh + '" alt=""></button>';
+  }).join('');
+  [].forEach.call(top.querySelectorAll('button[data-key]'), function (b) {
+    b.onclick = function () {
+      var key = b.getAttribute('data-key');
+      var kid = ROSTER.find(function (it) { return it.key === key; });
+      if (!NC || !kid) return;
+      document.getElementById('name-input').value = kid.label;
+      batDau();
+      hienBaiHocSinhNC();
+    };
+  });
+  capNhatTenNC();
   g.innerHTML = ROSTER.map(function (kid) {
     return '<button class="chip" data-ten="' + kid.label + '">' + kid.label + '<img src="' + kid.anh + '" alt=""></button>';
   }).join('');
@@ -4871,6 +4915,13 @@ function batDau() {
     return;
   }
   err.innerText = '';
+  if (runState && runState.key === kid.key) return;
+  if (runState) gomNhap();
+  var daLuu = docBaiCua(kid);
+  if (daLuu) {
+    daLuu.nc = NC;
+    if (moLaiBai(daLuu)) { luuBai(); return; }
+  }
   runState = { key: kid.key, label: kid.label, attempts: {} };
   nhap = {}; nopChDo = {}; baoCaoChDo = {}; activeCap = 1;
   capDaNop = {}; baoCaoCap = {};
