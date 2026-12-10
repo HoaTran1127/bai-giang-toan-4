@@ -1936,8 +1936,7 @@ function veNC() {
     ? 'Có bài giấu tổng, giấu hiệu và bài nhiều bước. Mở Gợi ý khi cần; chọn lại để về Đơn giản.'
     : 'Chỉ học bài cơ bản. Bật Nâng cao để xem bài có dữ kiện ẩn và gợi ý.';
   document.body.setAttribute('data-lesson-mode', NC ? 'advanced' : 'simple');
-  var sl = document.getElementById('graded-total');
-  if (sl) sl.textContent = String(keyCham().length);
+  capNhatDemCauCham();
   capNhatTu();
   if (dock) dock.style.display = NC ? 'none' : '';
 }
@@ -3759,8 +3758,28 @@ function keyCham() {
   return k;
 }
 var TONG_CHAM = GRADED.reduce(function (n, i) { return n + CAP[i].ds.length; }, 0);
-function daGhiNhan() {
-  return keyCham().filter(function (k) { return !!runState.attempts[k]; }).length;
+/* Các cấp đã chốt giữ nguyên số câu của biên lai, kể cả bài cũ. */
+function demCauCham() {
+  var tong = 0, daLam = 0;
+  capChamHien(NC).forEach(function (i) {
+    var b = capDaNop[mucK(i)] && baoCaoCap[mucK(i)];
+    if (b && Number.isInteger(b.total) && b.total > 0) {
+      tong += b.total;
+      daLam += b.total;
+      return;
+    }
+    var keys = keysCapi(i);
+    tong += keys.length;
+    if (runState) daLam += keys.filter(function (k) { return !!runState.attempts[k]; }).length;
+  });
+  return { tong: tong, daLam: daLam };
+}
+function daGhiNhan() { return demCauCham().daLam; }
+function capNhatDemCauCham() {
+  var sl = document.getElementById('graded-total'), pl = document.getElementById('progress-line');
+  var d = demCauCham(), rec = nopCua() && baoCaoCua();
+  if (sl) sl.textContent = String(rec ? rec.total : d.tong);
+  if (pl && runState) pl.innerText = 'Đã ghi nhận ' + d.daLam + '/' + d.tong + ' câu được chấm';
 }
 function keysCapi(i) {
   var k = [];
@@ -4530,6 +4549,7 @@ function chamCau(i, j) {
     luuBai();
     // Cấp này vừa kín câu -> gửi ngay MỘT dòng về bảng điểm. Em không phải chờ làm đủ bốn cấp.
     if (daXongCap(i)) nopCap(i); else updateSubmitBar();
+    capNhatDemCauCham();
     if (card) card.scrollIntoView({ block: 'nearest' });
     return;
   }
@@ -4556,8 +4576,7 @@ function veTabs() {
       luuBai();
     };
   }
-  var pl = document.getElementById('progress-line');
-  if (pl && runState) pl.innerText = 'Đã ghi nhận ' + daGhiNhan() + '/' + keyCham().length + ' câu được chấm';
+  capNhatDemCauCham();
 }
 
 function dongTrangThaiCaps() {
@@ -4776,7 +4795,7 @@ function veCong() {
 }
 
 function renderGate() {
-  document.getElementById('graded-total').innerText = String(keyCham().length);
+  capNhatDemCauCham();
   var g = document.getElementById('roster-chips');
   g.innerHTML = ROSTER.map(function (kid) {
     return '<button class="chip" data-ten="' + kid.label + '">' + kid.label + '<img src="' + kid.anh + '" alt=""></button>';
