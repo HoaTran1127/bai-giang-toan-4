@@ -949,7 +949,7 @@
       <div class="num green">7</div>
       <div>
         <h2 class="h2 green">LUYỆN TẬP — <span class="math" id="graded-total">24</span> CÂU THI CHẤM SAO, CÒN LẠI LÀ CÂU ÔN</h2>
-        <p class="hint"><span data-simple-only>Kéo tên và số xuống sơ đồ. Rê chuột lên một số trong đề, hoặc dùng Tab tới số đó: ô nhận số sẽ <b>nháy nháy</b>.</span> <span data-nc-only>Tự vẽ sơ đồ trên giấy nháp nếu cần. Hướng dẫn chỉ xuất hiện khi em trả lời sai.</span> Cấp chấm chỉ tính điểm lần đầu; làm xong cấp thì điểm được gửi.</p>
+        <p class="hint"><span data-simple-only>Kéo tên và số xuống sơ đồ. Rê chuột lên một số trong đề, hoặc dùng Tab tới số đó: ô nhận số sẽ <b>nháy nháy</b>.</span> <span data-nc-only>Tự vẽ sơ đồ trên giấy nháp nếu cần. Hướng dẫn chỉ xuất hiện khi em trả lời sai.</span> Cấp chấm chỉ tính điểm lần đầu. Làm xong cấp, trang lưu điểm trên máy và thử gửi về thầy.</p>
       </div>
     </div>
 
@@ -3896,7 +3896,7 @@ function renderDiemLuu() {
       tongSao += b.stars;
       return '<p class="luu-dong luu-da">Cấp ' + i + (d.nc ? ' (nâng cao)' : '') + ' · đã nộp · <span class="math">' +
         b.correct + '/' + b.total + '</span> câu đúng · ' + b.stars + '★ · ' +
-        (b.sent ? 'đã về bảng điểm của thầy' : 'vẫn nằm trong máy em, chưa gửi được') + '</p>';
+        (b.sent ? 'đã thử gửi; chưa xác nhận thầy nhận được' : 'vẫn nằm trong máy em, chưa gửi được') + '</p>';
     }
     var ids = chiSoHien(i, d.nc), soCau = ids.length, lam = 0, dung = 0;
     ids.forEach(function (j) {
@@ -4625,7 +4625,7 @@ function veTabs() {
   var g = document.getElementById('level-tabs'), html = '';
   capHien(NC).forEach(function (i) {
     html += '<button class="lv' + (laCapCham(i) ? ' graded' : '') + (i === activeCap ? ' active' : '') + '" data-cap="' + i + '">' +
-      'Cấp ' + i + (laCapCham(i) ? (capDaNop[mucK(i)] ? ' · đã gửi' : ' · chấm') : ' · ôn') + '</button>';
+      'Cấp ' + i + (laCapCham(i) ? (capDaNop[mucK(i)] ? ' · đã lưu' : ' · chấm') : ' · ôn') + '</button>';
   });
   g.innerHTML = html;
   var bs = g.querySelectorAll('.lv');
@@ -4652,7 +4652,7 @@ function updateSubmitBar() {
   var bar = document.getElementById('submit-bar');
   if (!bar || !runState) return;
   if (nopCua()) {
-    bar.innerHTML = '<div class="lv-head" style="text-align:center">Em đã nộp đủ các cấp chấm — muốn làm lại thì nhờ thầy xoá dòng của em trên bảng điểm.</div>';
+    bar.innerHTML = '<div class="lv-head" style="text-align:center">Em đã hoàn thành các cấp chấm. Điểm lần đầu được giữ trên máy này.</div>';
     return;
   }
   var i = activeCap, strip = '<div class="qdh" style="margin-top:8px;text-align:center">' + dongTrangThaiCaps() + '</div>';
@@ -4662,9 +4662,9 @@ function updateSubmitBar() {
   }
   if (capDaNop[mucK(i)] && baoCaoCap[mucK(i)]) {   /* nháp cũ/sứt có thể thiếu biên lai — đừng để trang chết */
     var b = baoCaoCap[mucK(i)], tiep = capChamHien(NC).filter(function (x) { return !capDaNop[mucK(x)]; })[0];
-    bar.innerHTML = '<div class="kq-line" style="border-color:var(--green);background:#DCFCE7"><b>Cấp ' + i + ' đã gửi về bảng điểm của thầy:</b> ' +
+    bar.innerHTML = '<div class="kq-line" style="border-color:var(--green);background:#DCFCE7"><b>Cấp ' + i + ' đã lưu điểm trên máy:</b> ' +
       b.correct + '/' + b.total + ' câu đúng · ' + saoText(b.stars, 3) + ' (' + b.stars + '/3 sao)' +
-      (b.sent ? '' : ' <span class="qdh">— bài này chưa gắn link bảng điểm nên kết quả chưa đi được</span>') + '</div>' +
+      (b.sent ? ' <span class="qdh">· Đã thử gửi, chưa xác nhận thầy nhận được.</span>' : ' <span class="qdh">· Chưa gửi được về thầy.</span>') + '</div>' +
       (tiep ? '<div style="text-align:center;margin-top:8px"><button class="btn pri" id="btn-tiep">Sang Cấp ' + tiep + ' làm tiếp →</button></div>' : '') +
       strip;
     var nt = document.getElementById('btn-tiep');
@@ -4674,7 +4674,7 @@ function updateSubmitBar() {
   var con = conCauCuaCap(i);
   if (con > 0) {
     bar.innerHTML = '<div class="kq-line" style="border-color:var(--orange);background:#FEF3C7">Em còn <b>' + con +
-      '</b> câu ở Cấp ' + i + ' chưa bấm Kiểm tra. Làm xong cấp này là kết quả gửi về thầy ngay, em không phải ngồi làm cả bốn cấp một lúc. Mỗi câu chỉ được ghi nhận <b>1 lần</b>.</div>' + strip;
+      '</b> câu ở Cấp ' + i + ' chưa bấm Kiểm tra. Làm xong cấp này, trang lưu điểm và thử gửi về thầy; em không cần làm cả bốn cấp một lúc. Mỗi câu chỉ được ghi nhận <b>1 lần</b>.</div>' + strip;
   } else {
     bar.innerHTML = '<div style="text-align:center"><button class="btn warm" id="btn-nop">Gửi kết quả Cấp ' + i + ' về thầy</button>' +
       '<div class="qdh" style="margin-top:6px">Cấp này đã kín câu nhưng trang chưa gửi được (em mở lại nháp cũ) — bấm một cái là xong.</div></div>' + strip;
@@ -4818,7 +4818,7 @@ function showReport(kid, rec) {
     var b = rec.caps[mucK(i)];
     if (!b) return '';
     return 'Cấp ' + i + ': ' + b.correct + '/' + b.total + ' · ' + saoText(b.stars, 3) +
-      ' · ' + (b.sent ? 'đã gửi về bảng điểm' : 'chưa gửi được');
+      ' · ' + (b.sent ? 'đã thử gửi' : 'chưa gửi được');
   }).join('<br>') + '</div>' : '';
   wrap.innerHTML = '<div class="report">' +
     '<img src="' + kid.anh + '" alt="">' +
@@ -4827,9 +4827,9 @@ function showReport(kid, rec) {
     '<div class="qdh" style="text-align:center">Tổng kết lúc ' + rec.ngay + ' · ' + rec.stars + ' sao trên tối đa ' + maxSao + ' sao (mỗi cấp tối đa 3 sao)</div>' +
     dongCaps +
     '<div id="send-status">' + (rec.sent
-      ? '✅ Mỗi cấp đã gửi riêng một dòng về bảng điểm của thầy.'
-      : '⚠ Bài giảng này chưa gắn link bảng điểm nên kết quả CHƯA gửi đi được. Em đưa màn hình này cho thầy xem nhé.') + '</div>' +
-    '<div style="text-align:center;margin-top:10px"><span class="sb sb-g">Đã nộp — mỗi bạn chỉ làm 1 lần</span></div>' +
+      ? 'Điểm đã lưu trên máy. Trang đã thử gửi từng cấp, nhưng chưa xác nhận thầy nhận được.'
+      : '⚠ Có cấp chưa gửi được. Điểm vẫn lưu trên máy; em có thể đưa màn hình này cho thầy xem.') + '</div>' +
+    '<div style="text-align:center;margin-top:10px"><span class="sb sb-g">Đã lưu điểm lần đầu</span></div>' +
     '</div>' +
     (mistakes
       ? '<div class="qdh" style="margin:12px 0 6px">' + (NC ? 'Thử lại các câu chưa đúng (không đổi điểm lần đầu):' : 'Lời chữa của thầy cho từng câu em sai:') + '</div>' + mistakes
@@ -4903,7 +4903,7 @@ function renderGate() {
     };
   }
   document.getElementById('gate-send').innerHTML = SEND_READY
-    ? 'Điểm tự gửi khi em làm xong một cấp chấm.'
+    ? 'Làm xong mỗi cấp chấm, trang lưu điểm trên máy và tự thử gửi về thầy.'
     : '⚠ Thầy chưa gắn link bảng điểm vào bài này, nên kết quả sẽ không gửi được. Em vẫn làm và đọc điểm trên màn hình.';
 }
 
