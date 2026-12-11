@@ -2349,7 +2349,7 @@ var SEND_READY = FORM_ENDPOINT.indexOf('http') === 0;
 var LEVELS = {
   1: { title: 'Cấp 1: Thứ tự trên thang', hint: 'Ôn — nhìn cái thang ở Mục 1 mà trả lời.', graded: false,
     qs: [
-      { q: 'Đứng ngay SAU m (đi xuống) là ...', ans: 'dm', exp: 'Sau m là héc-tô-mét.', cat: 'Mèo quên: đi xuống là bậc thấp hơn!' },
+      { q: 'Đứng ngay SAU m (đi xuống) là ...', ans: 'dm', exp: 'Sau m là <b>dm</b> (đề-xi-mét).', cat: 'Mèo quên: đi xuống là bậc thấp hơn!' },
       { q: 'Đứng ngay TRƯỚC m (đi lên) là ...', ans: 'dam', exp: 'Trước m là <b>dam</b>.' },
       { q: 'Đơn vị độ dài LỚN nhất là ...', ans: 'km', exp: '<b>km</b> đứng đầu thang.' },
       { q: 'Đơn vị độ dài NHỎ nhất là ...', ans: 'mm', exp: '<b>mm</b> đứng cuối thang.' },
@@ -2395,12 +2395,12 @@ var LEVELS = {
     qs: [
       { q: '2 tấn 5 tạ = … tạ', ans: 25, exp: '2 tấn = 20 tạ. 20 + 5 = <b>25</b>.', parts: [{ val: 2, unit: 'tan' }, { val: 5, unit: 'ta' }], target: 'ta', cat: 'Mèo cộng thẳng 2 + 5 = 7!' },
       { q: '1 m 20 cm = … cm', ans: 120, exp: '1 m = 100 cm. 100 + 20 = <b>120</b>.', parts: [{ val: 1, unit: 'm' }, { val: 20, unit: 'cm' }], target: 'cm' },
-      { q: '3 kg 45 g = … g', ans: 3045, exp: '3 kg = 3 000 g. 3 000 + 45 = <b>3 045</b>.', parts: [{ val: 3, unit: 'kg' }, { val: 45, unit: 'g' }], target: 'g', cat: 'Mèo viết 3 450 — quên 45 g chỉ thêm 2 chữ số!' },
+      { q: '3 kg 45 g = … g', ans: 3045, exp: '3 kg = 3 000 g. 3 000 + 45 = <b>3 045</b>.', parts: [{ val: 3, unit: 'kg' }, { val: 45, unit: 'g' }], target: 'g', cat: 'Mèo viết 3 450 g. Phải cộng 3 000 g với 45 g, không ghép các chữ số tùy ý.' },
       { q: '5 km 7 hm = … hm', ans: 57, exp: '5 km = 50 hm. 50 + 7 = <b>57</b>.', parts: [{ val: 5, unit: 'km' }, { val: 7, unit: 'hm' }], target: 'hm' },
       { q: '7 tạ 5 kg = … kg', ans: 705, exp: '7 tạ = 700 kg. 700 + 5 = <b>705</b>.', parts: [{ val: 7, unit: 'ta' }, { val: 5, unit: 'kg' }], target: 'kg', cat: 'Mèo viết 75 — quên 7 tạ là 700 kg!' },
       { q: '2 km 5 m = … m', ans: 2005, exp: '2 km = 2 000 m. 2 000 + 5 = <b>2 005</b>.', parts: [{ val: 2, unit: 'km' }, { val: 5, unit: 'm' }], target: 'm', cat: 'Mèo viết 25 — hai chữ số 0 ở giữa bị quên!' },
       { q: '4 m 5 cm = … cm', ans: 405, exp: '4 m = 400 cm. 400 + 5 = <b>405</b>.', parts: [{ val: 4, unit: 'm' }, { val: 5, unit: 'cm' }], target: 'cm' },
-      { q: '8 kg 30 g = … g', ans: 8030, exp: '8 kg = 8 000 g. 8 000 + 30 = <b>8 030</b>.', parts: [{ val: 8, unit: 'kg' }, { val: 30, unit: 'g' }], target: 'g', cat: 'Mèo viết 8 300 — 30 g chỉ thêm 2 chữ số!' },
+      { q: '8 kg 30 g = … g', ans: 8030, exp: '8 kg = 8 000 g. 8 000 + 30 = <b>8 030</b>.', parts: [{ val: 8, unit: 'kg' }, { val: 30, unit: 'g' }], target: 'g', cat: 'Mèo viết 8 300 g. Phải cộng 8 000 g với 30 g, không ghép các chữ số tùy ý.' },
       { q: '3 km 2 hm 5 dam = … dam', ans: 325, exp: '3 km = 300 dam, 2 hm = 20 dam. 300 + 20 + 5 = <b>325 dam</b>.', parts: [{ val: 3, unit: 'km' }, { val: 2, unit: 'hm' }, { val: 5, unit: 'dam' }], target: 'dam' },
       { q: '2 tấn 4 tạ 50 kg = … kg', ans: 2450, exp: '2 tấn = 2 000 kg, 4 tạ = 400 kg. 2 000 + 400 + 50 = <b>2 450 kg</b>.', parts: [{ val: 2, unit: 'tan' }, { val: 4, unit: 'ta' }, { val: 50, unit: 'kg' }], target: 'kg' }
     ] },
@@ -2723,7 +2723,7 @@ Object.keys(UFAM).forEach(function (key) {
   UFAM[key].units.forEach(function (x, i) { if (!NHALOC[x.k]) NHALOC[x.k] = { fam: key, i: i }; });
 });
 function donViTrong(chu) {
-  var t = ' ' + String(chu).toLowerCase() + ' ', keys = Object.keys(NHALOC).sort(function (a, b) {
+  var t = ' ' + normValDonVi(chu, true) + ' ', keys = Object.keys(NHALOC).sort(function (a, b) {
     return b.length - a.length;
   }), i;
   for (i = 0; i < keys.length; i++) {
@@ -2821,12 +2821,17 @@ function soDoNhay(qq, loai) {
 }
 function feedbackHtml(qq, at) {
   if (at.ok) return '<div class="okmsg"><span style="font-size:20px">✓</span><span>Chính xác! ' + qq.exp + '</span></div>' + soDoNhay(qq, 'ok');
-  var dung = qq.tach ? dapAnIn(qq) : (fmt(String(qq.ans)) + (qq.target ? ' ' + labelOf(qq.target) : (qq.outLabel ? ' ' + qq.outLabel : '')));
+  var dung = qq.tach ? dapAnIn(qq) : (typeof qq.ans === 'string' && NHALOC[qq.ans] ? labelOf(qq.ans) : fmt(String(qq.ans)) + (qq.target ? ' ' + labelOf(qq.target) : (qq.outLabel ? ' ' + qq.outLabel : '')));
   return '<div class="okmsg" style="background:#FDF2F2;border-color:var(--red);color:var(--red)"><span style="font-size:20px">✗</span>' +
     '<span>Đáp số đúng là <b>' + dung + '</b>.' + (qq.exp ? ' ' + qq.exp : '') + '</span></div>' +
     diagHtml(qq, correctOf(qq), at.val) + soDoNhay(qq, 'sai');
 }
 function normVal(v) { return String(v).trim().toLowerCase().replace(/,/g, '.').replace(/\s/g, ''); }
+/* Chấp nhận đúng ký hiệu trên bảng: dm², dm^2, dm2 và yến/yen. */
+function normValDonVi(v, giuKhoangTrang) {
+  var s = String(v).toLowerCase().replace(/\^\s*2|²/g, '2').replace(/yến/g, 'yen');
+  return giuKhoangTrang ? s : normVal(s);
+}
 function checkAnswer(k) {
   var p = k.split('-'), li = +p[1], qi = +p[2];
   var qq = LEVELS[li].qs[qi], inp = document.getElementById('in-' + k);
@@ -2844,7 +2849,7 @@ function checkAnswer(k) {
     if (!val) return;
     var ok = /^\d+$/.test(String(qq.ans))
       ? parseFloat(val) === parseFloat(String(qq.ans))
-      : val === normVal(qq.ans);
+      : normValDonVi(inp.value) === normValDonVi(qq.ans);
     runState.attempts[k] = { val: inp.value.trim(), ok: ok };
     delete nhap[k];
   }
